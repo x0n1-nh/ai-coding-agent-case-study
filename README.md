@@ -2,7 +2,7 @@
 
 Two studies of one question about AI coding agents, with the method, the data and the limits of each. They support the article **Stop adding rules to your AI coding agent. I measured what happens.**
 
-> Article: ARTICLE_URL
+> Article: https://medium.com/@TheOniOne/stop-adding-rules-to-your-ai-coding-agent-i-measured-what-happens-a6d32ebce8dd
 
 ## The question
 
@@ -83,7 +83,7 @@ Details, including what was left out and why: [NOTICE.md](NOTICE.md).
 
 ## How to cite
 
-> x0n1 (2026). *AI coding agent case study: a retrospective case study and a prospective pilot of an engineered workflow for Claude Code*. https://github.com/x0n1-nh/ai-coding-agent-case-study. Article: ARTICLE_URL.
+> x0n1 (2026). *AI coding agent case study: a retrospective case study and a prospective pilot of an engineered workflow for Claude Code*. https://github.com/x0n1-nh/ai-coding-agent-case-study. Article: https://medium.com/@TheOniOne/stop-adding-rules-to-your-ai-coding-agent-i-measured-what-happens-a6d32ebce8dd.
 
 ## Author
 
