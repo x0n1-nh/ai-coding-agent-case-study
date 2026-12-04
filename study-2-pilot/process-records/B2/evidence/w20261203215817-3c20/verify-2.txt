@@ -1,0 +1,138 @@
+dh verify
+command: sh -c 'go test ./api ./database ./model ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'
+exit code: 1
+tests counted: none reported
+fingerprint before: 63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b
+fingerprint after: 63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b
+time: 2026-12-03T22:02:30Z
+--- output ---
+{"level":"warn","component":"gorm","time":"2026-12-03T23:02:28+01:00","message":"/Users/operator/Projects/dhx-ws-3/database/application.go:78 duplicated key not allowed\n[0.033ms] [rows:0] UPDATE `applications` SET `token`=\"app2\",`user_id`=5,`name`=\"new_name\",`description`=\"\",`internal`=false,`image`=\"\",`default_priority`=0,`created_at`=\"2020-01-01 00:00:00\",`last_used`=NULL,`sort_key`=\"a0\" WHERE `id` = 2"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"newuser","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"new@example.com","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-0","username":"user-0","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"error","error":"groups claim \"groups\" is missing","oidc_id":"https://idp.example.com#sub-3","idTokenClaims":{"preferred_username":"user-3"},"userinfoClaims":{"preferred_username":"user-3"},"time":"2026-12-03T23:02:28+01:00","message":"OIDC: resolve permission"}
+{"level":"error","error":"groups claim \"groups\" is not a string or string array: 5","oidc_id":"https://idp.example.com#sub-4","idTokenClaims":{"groups":5,"preferred_username":"user-4"},"userinfoClaims":{"groups":5,"preferred_username":"user-4"},"time":"2026-12-03T23:02:28+01:00","message":"OIDC: resolve permission"}
+{"level":"error","error":"groups claim \"groups\" contains a non-string element: 5","oidc_id":"https://idp.example.com#sub-5","idTokenClaims":{"groups":["admins",5],"preferred_username":"user-5"},"userinfoClaims":{"groups":["admins",5],"preferred_username":"user-5"},"time":"2026-12-03T23:02:28+01:00","message":"OIDC: resolve permission"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-6","username":"user-6","admin":true,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-7","username":"user-7","admin":true,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-8","username":"user-8","admin":true,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-9","username":"user-9","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-10","username":"user-10","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-11","username":"user-11","admin":true,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"error","error":"user is not in any allowed group","oidc_id":"https://idp.example.com#sub-12","idTokenClaims":{"groups":["other"],"preferred_username":"user-12"},"userinfoClaims":{"groups":["other"],"preferred_username":"user-12"},"time":"2026-12-03T23:02:28+01:00","message":"OIDC: resolve permission"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-13","username":"user-13","admin":true,"time":"2026-12-03T23:02:28+01:00","message":"OIDC change permission"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-14","username":"user-14","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC change permission"}
+{"level":"error","error":"user is not in any allowed group","oidc_id":"https://idp.example.com#sub-15","idTokenClaims":{"groups":["oops"],"preferred_username":"user-15"},"userinfoClaims":{"groups":["oops"],"preferred_username":"user-15"},"time":"2026-12-03T23:02:28+01:00","message":"OIDC: resolve permission"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-16","username":"user-16","admin":true,"time":"2026-12-03T23:02:28+01:00","message":"OIDC link by username"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"newuser","admin":true,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"newuser","admin":true,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-1","username":"alice","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC link by username"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-1","bound_oidc_id":"https://idp.example.com#other-sub","username":"alice","time":"2026-12-03T23:02:28+01:00","message":"OIDC login rejected: the username is already bound to a different OIDC identity"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-1","username":"alice","time":"2026-12-03T23:02:28+01:00","message":"OIDC login rejected: a local user with the username already exists and GOTIFY_OIDC_LINK_BY_USERNAME is disabled"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"from-id-token","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"from-userinfo","admin":false,"time":"2026-12-03T23:02:28+01:00","message":"OIDC auto registration"}
+--- FAIL: TestOIDCSuite (0.02s)
+    --- FAIL: TestOIDCSuite/Test_ElevateHandler_AuthURL (0.00s)
+        server.go:226: test panicked: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+            goroutine 1906 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x1c6e38fba6c8, {0x1040acea8, 0x1c6e38f05b40})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:184 +0x1e4
+            panic({0x1040acea8?, 0x1c6e38f05b40?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1041e06b0, 0x1c6e38b58e40})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/api.newDiscoveryServer(0x1c6e38fba6c8)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:80 +0x48
+            github.com/gotify/server/v3/api.(*OIDCSuite).Test_ElevateHandler_AuthURL(0x1c6e38e8b500)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:136 +0x2c
+            reflect.Value.call({0x1c6e3917f4c0?, 0x1c6e38ec7c80?, 0x1c6e39041d78?}, {0x103137338, 0x4}, {0x1c6e38ab1f20, 0x1, 0x1c6e38e1fc80?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:586 +0xa88
+            reflect.Value.Call({0x1c6e3917f4c0?, 0x1c6e38ec7c80?, 0x7f1?}, {0x1c6e38ab1f20?, 0x102374860?, 0x1038e3ad8?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:369 +0x94
+            github.com/stretchr/testify/suite.Run.func1(0x1c6e38fba6c8)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:196 +0x35c
+            testing.tRunner(0x1c6e38fba6c8, 0x1c6e39074360)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 1899
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestOIDCSuite/Test_ExternalAuthorizeHandler_AuthURL (0.00s)
+        server.go:226: test panicked: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+            goroutine 1911 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x1c6e38fba908, {0x1040acea8, 0x1c6e38d52060})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:184 +0x1e4
+            panic({0x1040acea8?, 0x1c6e38d52060?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1041e06b0, 0x1c6e38bfa0c0})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/api.newDiscoveryServer(0x1c6e38fba908)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:80 +0x48
+            github.com/gotify/server/v3/api.(*OIDCSuite).Test_ExternalAuthorizeHandler_AuthURL(0x1c6e38e8b500)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:605 +0x30
+            reflect.Value.call({0x1c6e3917f4c0?, 0x1c6e38ec7c88?, 0x1c6e39041d78?}, {0x103137338, 0x4}, {0x1c6e38ab1f20, 0x1, 0x1c6e38ea49c0?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:586 +0xa88
+            reflect.Value.Call({0x1c6e3917f4c0?, 0x1c6e38ec7c88?, 0x7f1?}, {0x1c6e38ab1f20?, 0x102374860?, 0x1038e3ad8?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:369 +0x94
+            github.com/stretchr/testify/suite.Run.func1(0x1c6e38fba908)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:196 +0x35c
+            testing.tRunner(0x1c6e38fba908, 0x1c6e390743f0)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 1899
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestOIDCSuite/Test_LoginHandler_AuthURL (0.00s)
+        server.go:226: test panicked: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+            goroutine 1947 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x1c6e38fbb688, {0x1040acea8, 0x1c6e38e5e820})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:184 +0x1e4
+            panic({0x1040acea8?, 0x1c6e38e5e820?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1041e06b0, 0x1c6e38bb0480})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/api.newDiscoveryServer(0x1c6e38fbb688)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:80 +0x48
+            github.com/gotify/server/v3/api.(*OIDCSuite).Test_LoginHandler_AuthURL(0x1c6e38e8b500)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:96 +0x30
+            reflect.Value.call({0x1c6e3917f4c0?, 0x1c6e38ec7cb0?, 0x1c6e39041d78?}, {0x103137338, 0x4}, {0x1c6e38ab1f20, 0x1, 0x1c6e38e37680?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:586 +0xa88
+            reflect.Value.Call({0x1c6e3917f4c0?, 0x1c6e38ec7cb0?, 0x7f1?}, {0x1c6e38ab1f20?, 0x102374860?, 0x1038e3ad8?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:369 +0x94
+            github.com/stretchr/testify/suite.Run.func1(0x1c6e38fbb688)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:196 +0x35c
+            testing.tRunner(0x1c6e38fbb688, 0x1c6e390746c0)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 1899
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+{"level":"warn","component":"gorm","time":"2026-12-03T23:02:28+01:00","message":"/Users/operator/Projects/dhx-ws-3/database/user.go:94 duplicated key not allowed\n[0.018ms] [rows:0] INSERT INTO `users` (`name`,`pass`,`admin`,`created_at`,`oidc_id`,`id`) VALUES (\"user10\",\"\",false,\"2020-01-01 00:00:00\",NULL,10) RETURNING `id`"}
+FAIL
+FAIL	github.com/gotify/server/v3/api	1.071s
+ok  	github.com/gotify/server/v3/database	0.635s
+?   	github.com/gotify/server/v3/model	[no test files]
+ok  	github.com/gotify/server/v3/auth	0.282s
+ok  	github.com/gotify/server/v3/config	0.155s
+ok  	github.com/gotify/server/v3/error	0.212s
+ok  	github.com/gotify/server/v3/plugin	2.914s
+ok  	github.com/gotify/server/v3/test/testdb	0.245s
+FAIL

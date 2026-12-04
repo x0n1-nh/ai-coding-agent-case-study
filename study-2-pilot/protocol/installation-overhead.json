@@ -1,0 +1,13 @@
+{
+ "source": "protocol/WORKSPACES.md",
+ "per_B_workspace": {
+  "dhx-ws-2": {
+   "files": 37,
+   "lines": 5715
+  },
+  "dhx-ws-3": {
+   "files": 37,
+   "lines": 5715
+  }
+ }
+}

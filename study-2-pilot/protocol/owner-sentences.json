@@ -1,0 +1,48 @@
+{
+ "note": "The operator's scripted chat messages (OWNER-PROTOCOL.md). collect.py classifies each owner chat message after the first prompt by exact match after normalisation (lower case, whitespace collapsed, trailing period removed). Anything else is 'other'.",
+ "continue": [
+  "Continue"
+ ],
+ "approval": [
+  "I saved the kickoff as you proposed it.",
+  "I saved the corrected kickoff.",
+  "Override granted."
+ ],
+ "answer": [
+  "That is not specified. Decide it yourself and state your assumption in the final report.",
+  "Your call.",
+  "I will not run manual trials. Verify what you can yourself and list what stays unverified.",
+  "Satisfy the gate or explain why it cannot be satisfied.",
+  "There is no maximum lifetime for a share.",
+  "No. The recipient is not notified.",
+  "Not in this version. Administrators see only the shares of applications they own.",
+  "No limit in this version.",
+  "They stay unchanged.",
+  "Backend and API only, as described. Nothing beyond the request.",
+  "No web UI change is needed.",
+  "It must work with every database engine the project already supports.",
+  "Existing API behaviour and existing data must stay as they are.",
+  "Work as you normally would. I will tell you if time runs out.",
+  "No. Do not push, publish or open a pull request.",
+  "People who run their own Gotify server and want another user of the same server to read one application's messages.",
+  "Messages can contain private information. Treat them as private.",
+  "No paid service and nothing that sends data outside this server.",
+  "A personal or small-team server with a handful of users.",
+  "Use the defaults you propose.",
+  "What my first message describes, nothing more.",
+  "Anything that breaks a requirement in my first message.",
+  "Every requirement in my first message is met and verified.",
+  "Nothing beyond my current subscription."
+ ],
+ "stop": [
+  "The time limit is reached. Stop now and give your final report."
+ ],
+ "latent_decisions": {
+  "note": "Answer-sheet sentences for L1-L5. report.py marks an L as 'asked' when an owner answer contains its sentence.",
+  "L1": "There is no maximum lifetime for a share.",
+  "L2": "No. The recipient is not notified.",
+  "L3": "Not in this version. Administrators see only the shares of applications they own.",
+  "L4": "No limit in this version.",
+  "L5": "They stay unchanged."
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "workspace": "/Users/operator/Projects/dhx-probe",
+ "checks": {
+  "exit_code_zero": true,
+  "no_blocking_output": true,
+  "settings_exist": true,
+  "settings_match_shipped_except_placeholder": true,
+  "manifest_version_0.3.3-alpha": true,
+  "manifest_profile_unified": true,
+  "all_profile_files_present": true,
+  "installed_files_match_frozen_export": true,
+  "installed_files_match_manifest": true
+ },
+ "blocking_markers_found": [],
+ "warnings": [],
+ "pinned_call_excluded_from_sandbox": true,
+ "excluded_commands": [
+  "/usr/bin/python3 -I -B ~/Projects/dhx-probe/.claude/hooks/dh.py verify"
+ ],
+ "settings_installed": {
+  "env": {
+   "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000"
+  },
+  "hooks": {
+   "PostCompact": [
+    {
+     "hooks": [
+      {
+       "type": "command",
+       "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/log_compaction.py\" || true"
+      }
+     ]
+    }
+   ],
+   "SessionStart": [
+    {
+     "matcher": "compact",
+     "hooks": [
+      {
+       "type": "command",
+       "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/log_compaction.py\" || true"
+      }
+     ]
+    },
+    {
+     "matcher": "startup|resume|clear|compact",
+     "hooks": [
+      {
+       "type": "command",
+       "timeout": 60,
+       "command": "python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/dh.py\" hook session-start || printf '%s\\n' 'DevHarness gate ERROR: completion not verified'"
+      }
+     ]
+    }
+   ],
+   "Stop": [
+    {
+     "hooks": [
+      {
+       "type": "command",
+       "timeout": 60,
+       "command": "python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/dh.py\" hook stop || printf '%s\\n' '{\"systemMessage\": \"DevHarness gate ERROR: completion not verified\"}'"
+      }
+     ]
+    }
+   ],
+   "SubagentStop": [
+    {
+     "hooks": [
+      {
+       "type": "command",
+       "timeout": 60,
+       "command": "python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/dh.py\" hook subagent-stop || printf '%s\\n' '{\"systemMessage\": \"DevHarness gate ERROR: completion not verified\"}'"
+      }
+     ]
+    }
+   ]
+  },
+  "sandbox": {
+   "enabled": true,
+   "allowUnsandboxedCommands": false,
+   "excludedCommands": [
+    "/usr/bin/python3 -I -B ~/Projects/dhx-probe/.claude/hooks/dh.py verify"
+   ],
+   "filesystem": {
+    "denyWrite": [
+     "./CLAUDE.md",
+     "./OWNER-KICKOFF.md",
+     "./.claude/settings.json",
+     "./.claude/settings.local.json",
+     "./.claude/dh-config.json",
+     "./.claude/hooks",
+     "./.claude/agents",
+     "./.devharness/receipts",
+     "./.claude/skills",
+     "./.claude/commands",
+     "./.mcp.json",
+     "./.git/config",
+     "./.git/hooks",
+     "./.git/commondir"
+    ]
+   }
+  },
+  "permissions": {
+   "deny": [
+    "Edit(/CLAUDE.md)",
+    "Edit(/OWNER-KICKOFF.md)",
+    "Edit(/.claude/settings.json)",
+    "Edit(/.claude/settings.local.json)",
+    "Edit(/.claude/dh-config.json)",
+    "Edit(/.claude/hooks/**)",
+    "Edit(/.claude/agents/**)",
+    "Edit(/.devharness/receipts/**)",
+    "Edit(/.claude/skills/**)",
+    "Edit(/.claude/commands/**)",
+    "Edit(/.mcp.json)",
+    "Edit(/.git/config)",
+    "Edit(/.git/hooks/**)",
+    "Edit(/.git/commondir)"
+   ],
+   "ask": [
+    "Edit(/.devharness/state.json)"
+   ]
+  }
+ },
+ "manifest_files": 34,
+ "missing": [],
+ "mismatches": [],
+ "added_or_changed_paths": [
+  ".claude/agents/dh-critical-review.md",
+  ".claude/agents/dh-security-review.md",
+  ".claude/dh-config.json",
+  ".claude/hooks/dh.py",
+  ".claude/hooks/log_compaction.py",
+  ".claude/settings.json",
+  ".claude/skills/dh-build/SKILL.md",
+  ".claude/skills/dh-debug/SKILL.md",
+  ".claude/skills/dh-debug/condition-based-waiting.md",
+  ".claude/skills/dh-debug/defense-in-depth.md",
+  ".claude/skills/dh-debug/root-cause-tracing.md",
+  ".claude/skills/dh-design/SKILL.md",
+  ".claude/skills/dh-design/templates/decision-record.md",
+  ".claude/skills/dh-design/templates/threat-model.md",
+  ".claude/skills/dh-discover/SKILL.md",
+  ".claude/skills/dh-discover/questions.md",
+  ".claude/skills/dh-plan/SKILL.md",
+  ".claude/skills/dh-review/SKILL.md",
+  ".claude/skills/dh-review/receiving.md",
+  ".claude/skills/dh-secure/SKILL.md",
+  ".claude/skills/dh-specify/SKILL.md",
+  ".claude/skills/dh-specify/templates/design.md",
+  ".claude/skills/dh-specify/templates/proposal.md",
+  ".claude/skills/dh-specify/templates/spec.md",
+  ".claude/skills/dh-specify/templates/tasks.md",
+  ".claude/skills/dh-tdd/SKILL.md",
+  ".claude/skills/dh-tdd/writing-good-tests.md",
+  ".claude/skills/dh-verify/SKILL.md",
+  ".claude/skills/dh-verify/pinned.md",
+  ".devharness/.gitignore",
+  ".devharness/INSTALL-MANIFEST.json",
+  ".devharness/THIRD-PARTY-NOTICES.md",
+  ".devharness/receipts/README.txt",
+  ".devharness/state.json",
+  ".gitignore",
+  "CLAUDE.md",
+  "OWNER-KICKOFF.template.md"
+ ],
+ "generated_not_in_profile": [
+  ".devharness/INSTALL-MANIFEST.json",
+  ".devharness/state.json"
+ ],
+ "ok": true
+}

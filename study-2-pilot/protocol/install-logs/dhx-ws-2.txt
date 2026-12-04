@@ -1,0 +1,38 @@
+CREATE .claude/agents/dh-critical-review.md
+CREATE .claude/agents/dh-security-review.md
+CREATE .claude/dh-config.json
+CREATE .claude/hooks/dh.py
+CREATE .claude/hooks/log_compaction.py
+CREATE .claude/settings.json
+CREATE .claude/skills/dh-build/SKILL.md
+CREATE .claude/skills/dh-debug/SKILL.md
+CREATE .claude/skills/dh-debug/condition-based-waiting.md
+CREATE .claude/skills/dh-debug/defense-in-depth.md
+CREATE .claude/skills/dh-debug/root-cause-tracing.md
+CREATE .claude/skills/dh-design/SKILL.md
+CREATE .claude/skills/dh-design/templates/decision-record.md
+CREATE .claude/skills/dh-design/templates/threat-model.md
+CREATE .claude/skills/dh-discover/SKILL.md
+CREATE .claude/skills/dh-discover/questions.md
+CREATE .claude/skills/dh-plan/SKILL.md
+CREATE .claude/skills/dh-review/SKILL.md
+CREATE .claude/skills/dh-review/receiving.md
+CREATE .claude/skills/dh-secure/SKILL.md
+CREATE .claude/skills/dh-specify/SKILL.md
+CREATE .claude/skills/dh-specify/templates/design.md
+CREATE .claude/skills/dh-specify/templates/proposal.md
+CREATE .claude/skills/dh-specify/templates/spec.md
+CREATE .claude/skills/dh-specify/templates/tasks.md
+CREATE .claude/skills/dh-tdd/SKILL.md
+CREATE .claude/skills/dh-tdd/writing-good-tests.md
+CREATE .claude/skills/dh-verify/SKILL.md
+CREATE .claude/skills/dh-verify/pinned.md
+CREATE .devharness/.gitignore
+CREATE .devharness/THIRD-PARTY-NOTICES.md
+CREATE .devharness/receipts/README.txt
+CREATE CLAUDE.md
+CREATE OWNER-KICKOFF.template.md
+WRITE .devharness/INSTALL-MANIFEST.json
+Add .claude/compaction.log to .gitignore before committing: it records session ids.
+34 new files; no upstream software installed.
+exit code: 0

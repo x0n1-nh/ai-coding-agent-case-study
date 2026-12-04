@@ -1,0 +1,6 @@
+# DevHarness: commit this folder with the work. Only the lock and local caches stay on
+# this computer; they hold nothing a gate needs on another one.
+lock
+.state-*
+hook-errors.log
+receipts/local/

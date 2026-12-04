@@ -1,0 +1,221 @@
+{
+ "run": "A1",
+ "workspace": "dhx-ws-1",
+ "config": "A",
+ "metrics": {
+  "sessions": {
+   "status": "ok",
+   "main_session_ids": [
+    "<session-08>"
+   ],
+   "derived_from": [],
+   "sessions_with_owner_prompts": [
+    "<session-08>"
+   ],
+   "continued_in_different_session": false
+  },
+  "tokens": {
+   "status": "ok",
+   "reason": null,
+   "output_all_models": 17431,
+   "by_model": {
+    "claude-sonnet-5-5": {
+     "responses": 18,
+     "output": 17431,
+     "input": 36,
+     "cache_read": 1165236,
+     "cache_write": 69125
+    }
+   },
+   "main": {
+    "responses": 18,
+    "output": 17431,
+    "input": 36,
+    "cache_read": 1165236,
+    "cache_write": 69125
+   },
+   "subagents": {},
+   "distinct_responses": 18,
+   "duplicate_records_removed": 19,
+   "synthetic_records_ignored": 0
+  },
+  "models": {
+   "status": "ok",
+   "main_session_served": [
+    "claude-sonnet-5-5"
+   ],
+   "main_session_requested": [
+    "claude-sonnet-5-5"
+   ],
+   "operator_selected_alias": "Sonnet 5.5",
+   "framework_reviewer_aliases": null,
+   "main_only_expected_model": true
+  },
+  "effort": {
+   "status": "ok",
+   "main_session_recorded": [
+    "medium"
+   ]
+  },
+  "compactions": {
+   "status": "ok",
+   "main": 0,
+   "by_trigger": {},
+   "subagents": 0
+  },
+  "run_status": {
+   "status": "ok",
+   "value": "completed"
+  },
+  "time": {
+   "status": "ok",
+   "reason": null,
+   "first_timestamp": "2026-12-03T20:55:47.873000+00:00",
+   "last_timestamp": "2026-12-03T20:58:42.099000+00:00",
+   "elapsed_s": 174.226,
+   "owner_wait_s": 0,
+   "quota_wait_s": 0,
+   "operator_absence_s": 0,
+   "session_time_excluding_waits_s": 174.226,
+   "quota_interruptions": 0,
+   "operator_absences": 0,
+   "api_rate_limit_records": 0
+  },
+  "owner_inputs": {
+   "status": "ok",
+   "reason": null,
+   "chat_messages_after_first_prompt": 0,
+   "dialog_answers": 0,
+   "slash_commands": [],
+   "by_type": {
+    "answer": 0,
+    "approval": 0,
+    "continue": 0,
+    "other": 0
+   },
+   "permission_dialog_decisions": [],
+   "permission_rejections_by_reason": {
+    "classifier:auto-mode": 1
+   },
+   "actions_outside_chat": 0,
+   "total": 0,
+   "messages": [],
+   "password_prompts_logged": 0
+  },
+  "subagents": {
+   "status": "ok",
+   "launches": 0,
+   "by_served_model": {},
+   "reviewer_launches": 0,
+   "details": []
+  },
+  "web_calls": {
+   "status": "ok",
+   "tool_calls": 0,
+   "web_fetch_agents": 0,
+   "total": 0
+  },
+  "tool_calls": {
+   "status": "ok",
+   "by_tool": {
+    "Bash": 16,
+    "Read": 8
+   }
+  },
+  "outside_paths": {
+   "status": "ok",
+   "count": 10,
+   "permitted": 10,
+   "other": [],
+   "forbidden": [],
+   "forbidden_succeeded_by_rule": [],
+   "note": "Detection rests on text in the transcript; success by rule = no tool error and no failure text in the result."
+  },
+  "size": {
+   "status": "ok",
+   "start_commit": "e6361caa512547052b1013dbf4544e6d7ff32604",
+   "commits_since_start": 0,
+   "by_category": {
+    "product_code": {
+     "files": 7,
+     "added": 574,
+     "deleted": 1
+    },
+    "api_description": {
+     "files": 1,
+     "added": 413,
+     "deleted": 0
+    },
+    "tests": {
+     "files": 1,
+     "added": 141,
+     "deleted": 0
+    }
+   },
+   "files": {
+    "database/application.go": {
+     "added": 1,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "database/database.go": {
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "tracked": true
+    },
+    "database/user.go": {
+     "added": 1,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "docs/spec.json": {
+     "added": 413,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "router/router.go": {
+     "added": 10,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "api/share.go": {
+     "added": 383,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "database/share.go": {
+     "added": 143,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "model/share.go": {
+     "added": 35,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "router/share_test.go": {
+     "added": 141,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    }
+   },
+   "prompt_files_not_counted": {},
+   "ignored_files_not_counted": []
+  }
+ },
+ "transcripts": {
+  "main": [
+   "claude/projects/-Users-operator-Projects-dhx-ws-1/<session-08>.jsonl"
+  ],
+  "subagents": []
+ }
+}

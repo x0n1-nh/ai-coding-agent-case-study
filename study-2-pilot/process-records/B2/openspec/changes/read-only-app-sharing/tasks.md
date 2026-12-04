@@ -1,0 +1,1 @@
+- [x] 1. Model, database layer, handlers, routes, swagger, tests

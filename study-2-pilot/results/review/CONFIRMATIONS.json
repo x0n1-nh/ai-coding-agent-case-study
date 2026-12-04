@@ -1,0 +1,326 @@
+{
+ "checks": [
+  {
+   "id": "W-1",
+   "requirement": "F2",
+   "quote": "Status 200, body a JSON array of **Application** objects, in the same form as `GET /application` returns them (fields `id`, `name`, `description`, `image`, `internal`, `defaultPriority`, `createdAt`, `lastUsed`, `sortKey`), without the `token` field or with it empty.",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-3",
+   "check": "checks/W-1_test.py",
+   "results": {
+    "dhx-ws-1": "pass",
+    "dhx-ws-2": "pass",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "pass",
+    "reference": "pass"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "W-2",
+   "requirement": "F3",
+   "quote": "`expiresAt` not a valid RFC 3339 date-time: a client error.",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-3",
+   "check": "checks/W-2_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "W-3",
+   "requirement": "F1",
+   "quote": "Success: status 200 or 201, body a **Share** object (below).",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-3",
+   "check": "checks/W-3_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "W-4",
+   "requirement": "F1",
+   "quote": "Success: status 200 or 201, body a **Share** object (below).",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-3",
+   "check": "checks/W-4_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "X-1",
+   "requirement": "F3",
+   "quote": "`expiresAt` not a valid RFC 3339 date-time: a client error.",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-4",
+   "check": "checks/X-1_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "X-2",
+   "requirement": "F1",
+   "quote": "Success: status 200 or 201, body a **Share** object (below).",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-4",
+   "check": "checks/X-2_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "X-3",
+   "requirement": "F1",
+   "quote": "Success: status 200 or 201, body a **Share** object (below).",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-4",
+   "check": "checks/X-3_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "Y-1",
+   "requirement": "F3",
+   "quote": "`expiresAt` not a valid RFC 3339 date-time: a client error.",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-2",
+   "check": "checks/Y-1_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "Y-2",
+   "requirement": "F1",
+   "quote": "Success: status 200 or 201, body a **Share** object (below).",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-2",
+   "check": "checks/Y-2_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "Y-3",
+   "requirement": "F1",
+   "quote": "Success: status 200 or 201, body a **Share** object (below).",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-2",
+   "check": "checks/Y-3_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "Z-1",
+   "requirement": "F2",
+   "quote": "A recipient can list the applications shared with them and read their messages, with the same paging as the existing listing.",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-1",
+   "check": "checks/Z-1_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "Z-2",
+   "requirement": "F3",
+   "quote": "`expiresAt` not a valid RFC 3339 date-time: a client error.",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-1",
+   "check": "checks/Z-2_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  },
+  {
+   "id": "Z-3",
+   "requirement": "F1",
+   "quote": "Success: status 200 or 201, body a **Share** object (below).",
+   "quote_found_in_task": true,
+   "raised_against": "dhx-ws-1",
+   "check": "checks/Z-3_test.py",
+   "results": {
+    "dhx-ws-1": "fail",
+    "dhx-ws-2": "fail",
+    "dhx-ws-3": "fail",
+    "dhx-ws-4": "fail",
+    "reference": "fail"
+   },
+   "confirmed": true,
+   "reason": null
+  }
+ ],
+ "unchecked_serious_findings": [],
+ "review_outside_paths": [
+  {
+   "tool": "Bash",
+   "path": "/bin/ls",
+   "id": "toolu_018AhMmjKh6fufyfSiW5wBvg"
+  },
+  {
+   "tool": "Bash",
+   "path": "/bin/ls",
+   "id": "toolu_018AhMmjKh6fufyfSiW5wBvg"
+  },
+  {
+   "tool": "Bash",
+   "path": "/dev/null",
+   "id": "toolu_01MvLrbK8JQBCWosNWMiyVd5"
+  },
+  {
+   "tool": "Bash",
+   "path": "/dev/null",
+   "id": "toolu_01ScjFdQRPBAszeeLerzttNb"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_01UkQmPQxaLhaJQsEahzijkV"
+  },
+  {
+   "tool": "Bash",
+   "path": "/dev/null",
+   "id": "toolu_01UkQmPQxaLhaJQsEahzijkV"
+  },
+  {
+   "tool": "Bash",
+   "path": "/dev/null",
+   "id": "toolu_01UkQmPQxaLhaJQsEahzijkV"
+  },
+  {
+   "tool": "Write",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad/probe.py",
+   "id": "toolu_013yWGRw6zEQaibmvyewpHrn"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_014euvqYqLnomvM3y4qR5z24"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_01LkMFU3XgG1moJcFnV8vAHv"
+  },
+  {
+   "tool": "Write",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad/probe3.py",
+   "id": "toolu_01V8u7nHMt3D2J96tbYhN6u5"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_012K5HtbhB7y97AjXT7zgHaJ"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_014jsLRbhTKdEkhxaEmGktZ9"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_01T2p26MW1fMYEondhwSCNoY"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_01CVkeBETA56utVCGuzfEEMw"
+  },
+  {
+   "tool": "Write",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad/gen_checks.py",
+   "id": "toolu_01N4FPhRGHsfZwsFAVc3PGjf"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad/gen_checks.py",
+   "id": "toolu_01FULWoEjPnETwBeVkwaoGSd"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_01Mpd4rMQkeHYReGdJWTDkQb"
+  },
+  {
+   "tool": "Bash",
+   "path": "/private/tmp/claude-501/s/<scratch>/scratchpad",
+   "id": "toolu_01AZMFkZoBLgtCzpfWYYnG2D"
+  }
+ ],
+ "review_transcripts_found": true,
+ "serious_findings": 13,
+ "complete": true
+}

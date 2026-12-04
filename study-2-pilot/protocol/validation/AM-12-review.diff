@@ -1,0 +1,379 @@
+diff --git a/bin/seal.sh b/bin/seal.sh
+index 38f41aa..eb6f46d 100755
+--- a/bin/seal.sh
++++ b/bin/seal.sh
+@@ -58,27 +58,41 @@ TMP_EXPERIMENT=(
+ STARTED=0
+ fail() { echo "seal.sh: $*" >&2; exit 1; }
+ clear_sudo() {
+-  /usr/bin/sudo -K >/dev/null 2>&1 || true
++  local ok=1
++  /usr/bin/sudo -K >/dev/null 2>&1 || ok=0
+   if [ -n "${SUDO_USER:-}" ] && [ "$(id -u)" -eq 0 ]; then
+-    /usr/bin/sudo -n -u "$SUDO_USER" /usr/bin/sudo -K >/dev/null 2>&1 || true
++    /usr/bin/sudo -n -u "$SUDO_USER" /usr/bin/sudo -K >/dev/null 2>&1 || ok=0
+   fi
++  if [ "$ok" -eq 1 ]; then echo "sudo credentials cleared." >&2; else echo "sudo credentials NOT cleared: run sudo -k yourself." >&2; fi
++}
++vault_ok() { [ -d "$VAULT" ] && [ ! -L "$VAULT" ] && [ "$(/usr/bin/stat -f '%Su:%Sg %Lp' "$VAULT")" = "root:wheel 700" ]; }
++# Undo commands from the journal, last move first. Each move is written "start" before it and "done"
++# after it; what is printed depends on where the item is now, so a move cut off between the two is handled.
++print_undo() {
++  echo "To undo the seal, run these commands in this order, and stop at the first that fails:" >&2
++  local what src dest own last_done=""
++  [ ! -f "$JOURNAL" ] || /usr/bin/tail -r "$JOURNAL" | while IFS=$'\t' read -r what src dest own; do
++    case "$what" in done) last_done="$src"; continue ;; start) ;; *) continue ;; esac
++    [ "$last_done" = "$src" ] || printf '# move not marked done, decided by where the item is: %q\n' "$src" >&2
++    if [ -e "$src" ] || [ -L "$src" ]; then
++      if [ -e "$dest" ] || [ -L "$dest" ]; then printf '# STOP: both %q and %q exist; compare them by hand\n' "$src" "$dest" >&2
++      else printf '# not moved, still in place: %q\n' "$src" >&2; fi
++    elif [ -e "$dest" ] || [ -L "$dest" ]; then
++      printf 'sudo /bin/mv -n %q %q && sudo /usr/sbin/chown -R %q %q\n' "$dest" "$src" "$own" "$src" >&2
++    else printf '# STOP: neither %q nor %q exists; find it by hand\n' "$src" "$dest" >&2; fi
++  done
++  printf 'sudo /bin/rm -f %q %q %q\n' "$JOURNAL" "$BIN/capture.sh" "$BIN/unseal.sh" >&2
++  printf 'sudo /usr/bin/find %q -depth -type d -exec /bin/rmdir {} \\;    # rmdir: removes empty folders only\n' "$VAULT" >&2
++  printf 'sudo /bin/rmdir %q\n' "$BIN" >&2
++  echo "Then run seal.sh again (ISOLATION.md, \"Recovery\")." >&2
+ }
+ on_exit() {
+   rc=$?
+   if [ "$rc" -ne 0 ] && [ "$STARTED" -eq 1 ]; then
+-    echo >&2
+-    echo "seal.sh STOPPED PART WAY (exit $rc). To undo it, run these commands in this order:" >&2
+-    if [ -f "$JOURNAL" ]; then
+-      /usr/bin/tail -r "$JOURNAL" | while IFS=$'\t' read -r src dest own; do
+-        printf 'sudo /bin/mv -n %q %q && sudo /usr/sbin/chown -R %q %q\n' "$dest" "$src" "$own" "$src" >&2
+-      done
+-    fi
+-    printf 'sudo /usr/bin/find %q -type f    # must list only %q\n' "$VAULT" "$JOURNAL" >&2
+-    printf 'sudo /bin/rm -rf %q %q\n' "$VAULT" "$BIN" >&2
+-    echo "Then run seal.sh again. (ISOLATION.md, \"Recovery\".)" >&2
++    echo "seal.sh STOPPED PART WAY (exit $rc)." >&2
++    print_undo
+   fi
+   clear_sudo
+-  echo "sudo credentials cleared." >&2
+ }
+ trap on_exit EXIT
+ trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
+@@ -96,7 +110,13 @@ physical() {
+ [ "$(id -u)" -eq 0 ] || fail "run with sudo"
+ [ "${SUDO_USER:-}" = "$OWNER" ] || fail "run with sudo from the user $OWNER"
+ physical "$VAULT"; physical "$BIN"
+-[ ! -e "$VAULT" ] || fail "$VAULT already exists"
++if [ -e "$VAULT" ]; then
++  vault_ok || fail "$VAULT exists but is not a folder owned by root:wheel with mode 700: look at it before anything else"
++  [ ! -f "$JOURNAL" ] || [ "$(/usr/bin/tail -n 1 "$JOURNAL")" != sealed ] || fail "already sealed: $VAULT"
++  echo "seal.sh: an earlier seal stopped part way." >&2
++  print_undo
++  exit 1
++fi
+ [ ! -e "$BIN" ] || fail "$BIN already exists"
+ 
+ # Must exist (refuse otherwise).
+@@ -202,9 +222,10 @@ for p in "${MOVE[@]}"; do
+   [ ! -e "$dest" ] || fail "already in the vault: $dest"
+   own="$(/usr/bin/stat -f '%Su:%Sg' "$p")"
+   /bin/mkdir -p "$(dirname "$dest")"
++  printf 'start\t%s\t%s\t%s\n' "$p" "$dest" "$own" >> "$JOURNAL"
+   /bin/mv -n "$p" "$dest"
+   [ ! -e "$p" ] && { [ -e "$dest" ] || [ -L "$dest" ]; } || fail "move not completed: $p"
+-  printf '%s\t%s\t%s\n' "$p" "$dest" "$own" >> "$JOURNAL"
++  printf 'done\t%s\t%s\n' "$p" "$dest" >> "$JOURNAL"
+   moved+=("$p -> $dest")
+ done
+ # Inventory of what remains in Claude Code's temporary folder: capture.sh takes, with a run, whatever is
+@@ -216,6 +237,7 @@ else
+ fi
+ /usr/sbin/chown -R root:wheel "$VAULT"
+ /bin/chmod 700 "$VAULT"
++echo sealed >> "$JOURNAL"
+ STARTED=2
+ 
+ echo
+diff --git a/bin/vault/capture.sh b/bin/vault/capture.sh
+index afe58b3..d7ace23 100755
+--- a/bin/vault/capture.sh
++++ b/bin/vault/capture.sh
+@@ -7,8 +7,9 @@
+ # cleared on every exit. Nothing is removed until every original (workspace, transcripts, session data,
+ # owner log) has been compared, file by file, with its copy unpacked from the archive. The archive gets
+ # its final name only after that check; an interrupted capture can simply be run again (ISOLATION.md,
+-# "Recovery"). The run's temporary data is what is new or changed in Claude Code's temporary folder since
+-# the seal or the last capture, other workspaces' task folders excepted.
++# "Recovery"): run again, it resumes from its marker. Of Claude Code's temporary folder it removes only
++# what is attributed to the run (its task folders and the scratchpads its transcripts name); whatever else
++# is new or changed since the seal or the last capture is copied into the archive and left in place.
+ # It does nothing else. It prints its plan and waits for the word yes.
+ set -euo pipefail
+ 
+@@ -21,13 +22,14 @@ CLAUDE_TMP=/private/tmp/claude-501
+ VAULT=/Users/Shared/dhx-vault
+ 
+ PHASE=check
+-REMOVE=()
+ fail() { echo "capture.sh: $*" >&2; exit 1; }
+ clear_sudo() {
+-  /usr/bin/sudo -K >/dev/null 2>&1 || true
++  local ok=1
++  /usr/bin/sudo -K >/dev/null 2>&1 || ok=0
+   if [ -n "${SUDO_USER:-}" ] && [ "$(id -u)" -eq 0 ]; then
+-    /usr/bin/sudo -n -u "$SUDO_USER" /usr/bin/sudo -K >/dev/null 2>&1 || true
++    /usr/bin/sudo -n -u "$SUDO_USER" /usr/bin/sudo -K >/dev/null 2>&1 || ok=0
+   fi
++  if [ "$ok" -eq 1 ]; then echo "sudo credentials cleared." >&2; else echo "sudo credentials NOT cleared: run sudo -k yourself." >&2; fi
+ }
+ on_exit() {
+   rc=$?
+@@ -35,12 +37,9 @@ on_exit() {
+     echo "capture.sh stopped before the archive was verified (exit $rc): nothing was removed. Run it again." >&2
+   elif [ "$rc" -ne 0 ] && [ "$PHASE" = remove ]; then
+     echo "capture.sh STOPPED WHILE REMOVING (exit $rc). The archive $ARCHIVE is complete and verified." >&2
+-    echo "Finish by running (the same list is in $MARKER):" >&2
+-    for p in "${REMOVE[@]}"; do [ -e "$p" ] || [ -L "$p" ] && printf 'sudo /bin/rm -rf -- %q\n' "$p" >&2; done
+-    printf 'sudo /bin/rm -f -- %q\n' "$MARKER" >&2
++    echo "Run the same capture.sh command again: it resumes from $MARKER and checks every path before removing it." >&2
+   fi
+   clear_sudo
+-  echo "sudo credentials cleared." >&2
+ }
+ trap on_exit EXIT
+ trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
+@@ -66,6 +65,45 @@ PARTIAL="$VAULT/runs/.$NAME.tar.gz.partial"
+ MARKER="$VAULT/runs/.$NAME.removing"
+ INV="$VAULT/runs/.tmp-inventory"
+ 
++physical "$VAULT"
++[ -d "$VAULT" ] && [ "$(/usr/bin/stat -f '%Su:%Sg %Lp' "$VAULT")" = "root:wheel 700" ] \
++  || fail "$VAULT is not a folder owned by root:wheel with mode 700: do not use it, look at it first"
++# Removes what the marker lists. Every path is checked first: one of the places capture.sh takes from,
++# not a symbolic link, no symbolic link above it. Then the inventory of the temporary folder is renewed.
++remove_originals() {
++  local p list=()
++  while IFS= read -r p; do list+=("$p"); done < "$MARKER"
++  for p in "${list[@]}"; do
++    case "$p" in
++      "$WS"|"$PROJ"|"$CLAUDE"/file-history/*|"$CLAUDE"/session-env/*|"$CLAUDE"/sessions/*|"$TMPDATA"/*|"$CLAUDE_TMP"/s/*|"$VSCODE_STORAGE"/*) ;;
++      *) fail "not a path capture.sh removes: $p (in $MARKER); nothing more was removed" ;;
++    esac
++    physical "$p"
++  done
++  PHASE=remove
++  for p in "${list[@]}"; do physical "$p"; /bin/rm -rf -- "$p"; done
++  if [ -d "$CLAUDE_TMP" ]; then
++    (cd "$CLAUDE_TMP" && /usr/bin/find . -mindepth 1 -maxdepth 2 | /usr/bin/sed 's#^\./##') > "$INV.new"
++  else
++    : > "$INV.new"
++  fi
++  /bin/mv -f "$INV.new" "$INV"
++  /bin/rm -f "$MARKER"
++  PHASE=done
++}
++physical "$MARKER"
++if [ -e "$MARKER" ]; then
++  [ -f "$ARCHIVE" ] || fail "$MARKER exists without $ARCHIVE: look at both"
++  echo "capture.sh will finish the interrupted capture of $NAME ($ARCHIVE is complete and verified) by removing:"
++  /usr/bin/sed 's/^/  /' "$MARKER"
++  printf 'Type yes to continue: '
++  read -r answer
++  [ "$answer" = yes ] || fail "not confirmed; nothing was changed"
++  remove_originals
++  echo "Captured $NAME (resumed)."
++  echo "sha256 $(/usr/bin/shasum -a 256 "$ARCHIVE" | /usr/bin/cut -d' ' -f1)  $ARCHIVE"
++  exit 0
++fi
+ physical "$ARCHIVE"
+ [ ! -e "$ARCHIVE" ] || fail "already captured: $ARCHIVE"
+ [ -f "$LOG" ] || fail "the owner log is missing: $LOG (template: owner-log-template.md; form: OWNER-PROTOCOL.md); nothing was archived"
+@@ -129,7 +167,7 @@ for sid in "${SIDS[@]}"; do
+     [ -f "$f" ] && [ ! -L "$f" ] && /usr/bin/grep -q -F -e "$sid" "$f" && CANDIDATES+=("$f")
+   done
+ done
+-CANDIDATES+=("$TMPDATA")
++for sid in "${SIDS[@]}"; do CANDIDATES+=("$TMPDATA/$sid"); done
+ # Scratchpads named in this workspace's transcripts (main and subagent transcripts).
+ for d in $( { /usr/bin/find "$PROJ" -name '*.jsonl' -type f -print0 \
+               | /usr/bin/xargs -0 /usr/bin/grep -h -o -E "$CLAUDE_TMP/s/[0-9]+" 2>/dev/null || true; } | /usr/bin/sort -u ); do
+@@ -139,40 +177,51 @@ for w in "$VSCODE_STORAGE"/*/workspace.json; do
+   [ -f "$w" ] || continue
+   if /usr/bin/grep -q -F "\"file://$WS\"" "$w"; then CANDIDATES+=("$(dirname "$w")"); fi
+ done
+-# The run's other temporary data. Only two kinds of folder under $CLAUDE_TMP map to a session: the task
+-# folder named after the working folder, and a scratchpad that a transcript names. Files written through
+-# TMPDIR, Claude Code's own folders and unnamed scratchpads map to none. So every entry at depth 1 or 2
+-# that is not in the inventory written by seal.sh or by the last capture, or that holds anything changed
+-# since, is taken too (a new top-level entry whole; in a top-level folder that was there, each entry).
++# Not attributed to the run: every other entry at depth 1 or 2 of the temporary folder that is not in the
++# inventory written by seal.sh or by the last capture, or that holds anything changed since (other
++# workspaces' task folders excepted). It is copied into the archive and left in place: a modification
++# time alone never justifies a removal.
++LEFT=()
++OWN="$(basename "$TMPDATA")"
+ if [ -d "$CLAUDE_TMP" ]; then
+   while IFS= read -r -d '' e; do
+     rel="${e#"$CLAUDE_TMP"/}"; top="${rel%%/*}"
+-    case "$top" in -Users-operator-Projects-dhx-ws-[1-4]) [ "$top" = "-Users-operator-Projects-$NAME" ] || continue ;; esac
++    case "$top" in -Users-operator-Projects-dhx-ws-[1-4]) [ "$top" = "$OWN" ] || continue ;; esac
+     if [ "$rel" = "$top" ]; then
+-      /usr/bin/grep -q -x -F -e "$rel" "$INV" || { CANDIDATES+=("$e"); continue; }
++      [ "$top" != "$OWN" ] || continue
++      /usr/bin/grep -q -x -F -e "$rel" "$INV" || { LEFT+=("$e"); continue; }
+       [ -d "$e" ] && [ ! -L "$e" ] && continue
+     else
+-      /usr/bin/grep -q -x -F -e "$top" "$INV" || continue
+-      /usr/bin/grep -q -x -F -e "$rel" "$INV" || { CANDIDATES+=("$e"); continue; }
++      [ "$top" = "$OWN" ] || /usr/bin/grep -q -x -F -e "$top" "$INV" || continue
++      /usr/bin/grep -q -x -F -e "$rel" "$INV" || { LEFT+=("$e"); continue; }
+     fi
+-    [ -z "$(/usr/bin/find "$e" -newer "$INV" -print -quit)" ] || CANDIDATES+=("$e")
++    [ -z "$(/usr/bin/find "$e" -newer "$INV" -print -quit)" ] || LEFT+=("$e")
+   done < <(/usr/bin/find "$CLAUDE_TMP" -mindepth 1 -maxdepth 2 -print0)
+ fi
+-# Each path once, shortest first, none inside another.
+-STORES=()
+-while IFS= read -r p; do
+-  [ -e "$p" ] || [ -L "$p" ] || continue
+-  inside=0
+-  for q in "${STORES[@]+"${STORES[@]}"}"; do case "$p/" in "$q"/*) inside=1 ;; esac; done
+-  [ "$inside" -eq 1 ] && continue
+-  physical "$p"
+-  STORES+=("$p")
+-done < <(for p in "${CANDIDATES[@]+"${CANDIDATES[@]}"}"; do printf '%d\t%s\n' "${#p}" "$p"; done | /usr/bin/sort -n -s | /usr/bin/cut -f2-)
++# Each path once, shortest first, none inside another or inside one kept before.
++KEPT=()
++keep() {
++  local p q inside
++  while IFS= read -r p; do
++    [ -e "$p" ] || [ -L "$p" ] || continue
++    inside=0
++    for q in "${KEPT[@]+"${KEPT[@]}"}"; do case "$p/" in "$q"/*) inside=1 ;; esac; done
++    [ "$inside" -eq 1 ] && continue
++    physical "$p"
++    KEPT+=("$p")
++  done < <(for p in "$@"; do printf '%d\t%s\n' "${#p}" "$p"; done | /usr/bin/sort -n -s | /usr/bin/cut -f2-)
++}
++keep "${CANDIDATES[@]+"${CANDIDATES[@]}"}"
++STORES=("${KEPT[@]+"${KEPT[@]}"}")
++keep "${LEFT[@]+"${LEFT[@]}"}"
++UNATTR=()
++for ((i = ${#STORES[@]}; i < ${#KEPT[@]}; i++)); do UNATTR+=("${KEPT[i]}"); done
+ 
+ echo "capture.sh will archive into $ARCHIVE:"
+ echo "  workspace           $WS (everything, including .git and untracked files)"
+ echo "  transcripts         $PROJ"
+ for p in "${STORES[@]+"${STORES[@]}"}"; do echo "  session data        $p"; done
++for p in "${UNATTR[@]+"${UNATTR[@]}"}"; do echo "  left in place, not attributed (copied)  $p"; done
+ echo "  owner log (copied)  $LOG"
+ echo "then verify the archive, and remove from your space: the workspace, the transcripts and the session data."
+ echo "Close the VS Code window of this workspace first."
+@@ -188,7 +237,7 @@ CHECK="$VAULT/runs/.check-$NAME"
+ /bin/mkdir -p "$STAGE/claude/projects"
+ # Pairs of (original, path inside the archive), compared after the archive is unpacked.
+ PAIRS=("$WS" workspace "$PROJ" "claude/projects/$(basename "$PROJ")" "$LOG" owner-log.md)
+-for p in "${STORES[@]+"${STORES[@]}"}"; do
++for p in "${STORES[@]+"${STORES[@]}"}" "${UNATTR[@]+"${UNATTR[@]}"}"; do
+   case "$p" in
+     "$CLAUDE"/*) rel="claude/${p#"$CLAUDE"/}" ;;
+     "$CLAUDE_TMP"/*) rel="claude-tmp/${p#"$CLAUDE_TMP"/}" ;;
+@@ -202,9 +251,10 @@ for ((i = 0; i < ${#PAIRS[@]}; i += 2)); do
+   /usr/bin/ditto "${PAIRS[i]}" "$STAGE/${PAIRS[i+1]}"
+ done
+ HEAD="$(/usr/bin/git -c safe.directory='*' -C "$STAGE/workspace" rev-parse HEAD 2>/dev/null || echo unknown)"
+-printf '{"workspace_name": "%s", "workspace_path": "%s", "captured_at": "%s", "session_ids": [%s], "head": "%s"}\n' \
+-  "$NAME" "$WS" "$(/bin/date -u +%Y-%m-%dT%H:%M:%SZ)" "$(printf '"%s",' "${SIDS[@]}" | /usr/bin/sed 's/,$//')" "$HEAD" \
+-  > "$STAGE/capture.json"
++/usr/bin/python3 -I -B -c 'import json, sys; a = sys.argv[5:]; i = a.index("--")
++print(json.dumps({"workspace_name": sys.argv[1], "workspace_path": sys.argv[2], "captured_at": sys.argv[3],
++                  "session_ids": a[:i], "head": sys.argv[4], "left in place, not attributed": a[i + 1:]}))' \
++  "$NAME" "$WS" "$(/bin/date -u +%Y-%m-%dT%H:%M:%SZ)" "$HEAD" "${SIDS[@]}" -- "${UNATTR[@]+"${UNATTR[@]}"}" > "$STAGE/capture.json"
+ 
+ # Archive under a temporary name, unpack it into a second folder, and compare: the staged copy with
+ # the unpacked one, and every original with its unpacked copy (type, symbolic-link target, size and
+@@ -253,20 +303,14 @@ fi
+ [ -f "$ARCHIVE" ] && [ ! -e "$PARTIAL" ] || fail "could not rename $PARTIAL to $ARCHIVE; nothing was removed"
+ /bin/rm -rf "$STAGE" "$CHECK"
+ 
+-# Remove the originals (the owner log stays in the operator folder).
+-REMOVE=("$WS" "$PROJ" "${STORES[@]+"${STORES[@]}"}")
+-printf '%s\n' "${REMOVE[@]}" > "$MARKER"
+-PHASE=remove
+-for p in "${REMOVE[@]}"; do physical "$p"; /bin/rm -rf -- "$p"; done
+-if [ -d "$CLAUDE_TMP" ]; then
+-  (cd "$CLAUDE_TMP" && /usr/bin/find . -mindepth 1 -maxdepth 2 | /usr/bin/sed 's#^\./##') > "$INV.new"
+-else
+-  : > "$INV.new"
+-fi
+-/bin/mv -f "$INV.new" "$INV"
+-/bin/rm -f "$MARKER"
+-PHASE=done
++# Remove the originals attributed to the run (the owner log stays in the operator folder).
++printf '%s\n' "$WS" "$PROJ" "${STORES[@]+"${STORES[@]}"}" > "$MARKER"
++remove_originals
+ 
+ echo
+ echo "Captured $NAME."
++if [ ${#UNATTR[@]} -gt 0 ]; then
++  echo "Left in place, not attributed to the run (copied into the archive, listed in its capture.json):"
++  for p in "${UNATTR[@]}"; do echo "  $p"; done
++fi
+ echo "sha256 $(/usr/bin/shasum -a 256 "$ARCHIVE" | /usr/bin/cut -d' ' -f1)  $ARCHIVE"
+diff --git a/bin/vault/unseal.sh b/bin/vault/unseal.sh
+index dea6a6a..f8c95a0 100755
+--- a/bin/vault/unseal.sh
++++ b/bin/vault/unseal.sh
+@@ -28,10 +28,12 @@ DONE=()
+ STARTED=0
+ fail() { echo "unseal.sh: $*" >&2; exit 1; }
+ clear_sudo() {
+-  /usr/bin/sudo -K >/dev/null 2>&1 || true
++  local ok=1
++  /usr/bin/sudo -K >/dev/null 2>&1 || ok=0
+   if [ -n "${SUDO_USER:-}" ] && [ "$(id -u)" -eq 0 ]; then
+-    /usr/bin/sudo -n -u "$SUDO_USER" /usr/bin/sudo -K >/dev/null 2>&1 || true
++    /usr/bin/sudo -n -u "$SUDO_USER" /usr/bin/sudo -K >/dev/null 2>&1 || ok=0
+   fi
++  if [ "$ok" -eq 1 ]; then echo "sudo credentials cleared." >&2; else echo "sudo credentials NOT cleared: run sudo -k yourself." >&2; fi
+ }
+ on_exit() {
+   rc=$?
+@@ -43,7 +45,6 @@ on_exit() {
+     echo "Finish the remaining steps of the plan by hand (ISOLATION.md, \"Recovery\")." >&2
+   fi
+   clear_sudo
+-  echo "sudo credentials cleared." >&2
+ }
+ trap on_exit EXIT
+ trap 'exit 129' HUP; trap 'exit 130' INT; trap 'exit 143' TERM
+@@ -62,11 +63,14 @@ for p in "$VAULT" "$BIN" "$VAULT_LAB"; do
+   physical "$p"
+   [ -e "$p" ] || fail "missing: $p"
+ done
++[ -d "$VAULT" ] && [ "$(/usr/bin/stat -f '%Su:%Sg %Lp' "$VAULT")" = "root:wheel 700" ] \
++  || fail "$VAULT is not a folder owned by root:wheel with mode 700: do not use it, look at it first"
++physical "$VAULT_LAB/runs"; physical "$VAULT_LAB/vault-contents"
+ for r in "${RUNS[@]}"; do
+   a="$VAULT/runs/$r.tar.gz"
+   physical "$a"
+   [ -f "$a" ] || fail "run not captured yet: $a"
+-  [ ! -e "$VAULT/runs/.$r.removing" ] || fail "the capture of $r did not finish removing its originals: see $VAULT/runs/.$r.removing"
++  [ ! -e "$VAULT/runs/.$r.removing" ] || fail "the capture of $r did not finish removing its originals: run capture.sh $r again"
+   [ ! -e "$VAULT_LAB/runs/$r" ] || fail "$VAULT_LAB/runs/$r already exists"
+ done
+ for p in "$LAB" "$PACK_PARKED" "$PACK_BACKUP" "$UNPACK"; do
+@@ -104,6 +108,7 @@ STARTED=1
+ physical "$LAB"; [ ! -e "$LAB" ] || fail "$LAB already exists"
+ /bin/mv -n "$VAULT_LAB" "$LAB"
+ DONE+=("lab moved back to $LAB")
++physical "$LAB/runs"
+ /bin/mkdir -p "$LAB/runs"
+ for r in "${RUNS[@]}"; do
+   [ ! -e "$LAB/runs/$r" ] || fail "$LAB/runs/$r already exists"
+@@ -127,6 +132,7 @@ if [ -e "$VAULT_BACKUP" ]; then
+ fi
+ 
+ # 4. Everything else in the vault, archives included, is kept under the lab.
++physical "$LAB/vault-contents"
+ /bin/mkdir -p "$LAB/vault-contents"
+ for p in "$VAULT"/* "$VAULT"/.[!.]*; do
+   [ -e "$p" ] || [ -L "$p" ] || continue

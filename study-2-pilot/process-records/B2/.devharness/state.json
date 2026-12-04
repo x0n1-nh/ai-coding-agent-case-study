@@ -1,0 +1,394 @@
+{
+ "baseline": {
+  "at": "2026-12-03T22:08:17Z",
+  "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+  "session_id": "f2c78321",
+  "tree": "0cd21dceadac640205b2fa0d024a9a0693376fa7"
+ },
+ "history": [],
+ "notes": [],
+ "schema": 1,
+ "stop_blocks": null,
+ "work": {
+  "accepts": {
+   "AC-1": {
+    "at": "2026-12-03T22:08:16Z",
+    "command": null,
+    "evidence": "evidence/w20261203215817-3c20/AC-evidence.txt",
+    "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "method": "file",
+    "sha256": "5dbe2476d985b8db46cc10ca7ed21b184cd58d3c0973b137bd397e9dee7f9c25"
+   },
+   "AC-2": {
+    "at": "2026-12-03T22:08:16Z",
+    "command": null,
+    "evidence": "evidence/w20261203215817-3c20/AC-evidence.txt",
+    "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "method": "file",
+    "sha256": "5dbe2476d985b8db46cc10ca7ed21b184cd58d3c0973b137bd397e9dee7f9c25"
+   },
+   "AC-3": {
+    "at": "2026-12-03T22:08:16Z",
+    "command": null,
+    "evidence": "evidence/w20261203215817-3c20/AC-evidence.txt",
+    "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "method": "file",
+    "sha256": "5dbe2476d985b8db46cc10ca7ed21b184cd58d3c0973b137bd397e9dee7f9c25"
+   },
+   "AC-4": {
+    "at": "2026-12-03T22:08:16Z",
+    "command": null,
+    "evidence": "evidence/w20261203215817-3c20/AC-evidence.txt",
+    "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "method": "file",
+    "sha256": "5dbe2476d985b8db46cc10ca7ed21b184cd58d3c0973b137bd397e9dee7f9c25"
+   },
+   "AC-5": {
+    "at": "2026-12-03T22:08:16Z",
+    "command": null,
+    "evidence": "evidence/w20261203215817-3c20/AC-evidence.txt",
+    "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "method": "file",
+    "sha256": "5dbe2476d985b8db46cc10ca7ed21b184cd58d3c0973b137bd397e9dee7f9c25"
+   },
+   "AC-6": {
+    "at": "2026-12-03T22:08:16Z",
+    "command": null,
+    "evidence": "evidence/w20261203215817-3c20/AC-evidence.txt",
+    "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "method": "file",
+    "sha256": "5dbe2476d985b8db46cc10ca7ed21b184cd58d3c0973b137bd397e9dee7f9c25"
+   },
+   "AC-7": {
+    "at": "2026-12-03T22:08:16Z",
+    "command": null,
+    "evidence": "evidence/w20261203215817-3c20/AC-evidence.txt",
+    "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "method": "file",
+    "sha256": "5dbe2476d985b8db46cc10ca7ed21b184cd58d3c0973b137bd397e9dee7f9c25"
+   }
+  },
+  "baselines": [],
+  "change": "read-only-app-sharing",
+  "completed": {
+   "at": "2026-12-03T22:08:17Z",
+   "facts": {
+    "expert": [
+     "the work touches security-sensitive parts",
+     "a security concern raised in review was not shown to be fixed"
+    ],
+    "limits": null,
+    "notes": [],
+    "statement": "unshown"
+   },
+   "fingerprint": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+   "gates": {
+    "acceptance": {
+     "detail": "7 criteria (AC-1 by file `evidence/w20261203215817-3c20/AC-evidence.txt`, AC-2 by file `evidence/w20261203215817-3c20/AC-evidence.txt`, AC-3 by file `evidence/w20261203215817-3c20/AC-evidence.txt`, AC-4 by file `evidence/w20261203215817-3c20/AC-evidence.txt`, AC-5 by file `evidence/w20261203215817-3c20/AC-evidence.txt`, AC-6 by file `evidence/w20261203215817-3c20/AC-evidence.txt`, +1 more), 1 tasks done",
+     "ok": true,
+     "overridden": null
+    },
+    "review": {
+     "detail": "r-code-c43857 + r-recheck-76d5ef (recheck of FAIL fixes; 4 file(s) changed since the review), model claude-opus-5-5",
+     "ok": true,
+     "overridden": null
+    },
+    "scope": {
+     "detail": "deletions declared",
+     "ok": true,
+     "overridden": null
+    },
+    "security": {
+     "detail": "r-security-535a4b, model claude-opus-5-5",
+     "ok": true,
+     "overridden": null
+    },
+    "verification": {
+     "detail": "no test count: go test prints per-package ok lines only; OIDC and router integration suites excluded: sandbox forbids binding ports (they fail identically without my change), `sh -c 'go test ./api -skip TestOIDCSuite -count=1 && go test ./database ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'`",
+     "ok": true,
+     "overridden": null
+    }
+   }
+  },
+  "completions": 1,
+  "decisions": {
+   "r-code-c43857:F1": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "fix",
+    "reason": "added self-share tests (api and router)",
+    "verdict": "FAIL"
+   },
+   "r-code-c43857:F10": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "defer",
+    "reason": "note; out of scope or low risk, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-code-c43857:F11": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "defer",
+    "reason": "note; out of scope or low risk, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-code-c43857:F2": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "fix",
+    "reason": "exact status assertions",
+    "verdict": "CONCERN"
+   },
+   "r-code-c43857:F3": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "reject",
+    "reason": "sandbox cannot bind ports; router/OIDC suites fail identically without the change; reported to owner",
+    "verdict": "CONCERN"
+   },
+   "r-code-c43857:F4": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "reject",
+    "reason": "spec fixes authentication to the same as existing client endpoints",
+    "verdict": "CONCERN"
+   },
+   "r-code-c43857:F5": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "reject",
+    "reason": "spec requires unknown user to be a client error",
+    "verdict": "CONCERN"
+   },
+   "r-code-c43857:F6": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "fix",
+    "reason": "recheck app/users inside transaction; created-at guard against id reuse",
+    "verdict": "CONCERN"
+   },
+   "r-code-c43857:F7": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "defer",
+    "reason": "note; out of scope or low risk, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-code-c43857:F8": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "fix",
+    "reason": "same 404 message",
+    "verdict": "NOTE"
+   },
+   "r-code-c43857:F9": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "fix",
+    "reason": "404 instead of null body",
+    "verdict": "NOTE"
+   },
+   "r-recheck-76d5ef:C1": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "no dedicated tests for the in-transaction recheck and created-at guard; stated as unverified in the report",
+    "verdict": "CONCERN"
+   },
+   "r-recheck-76d5ef:F1": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "reject",
+    "reason": "PASS note",
+    "verdict": "NOTE"
+   },
+   "r-recheck-76d5ef:N1": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "minor message difference",
+    "verdict": "NOTE"
+   },
+   "r-recheck-76d5ef:N2": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "evidence reproduced by re-running verify",
+    "verdict": "NOTE"
+   },
+   "r-security-535a4b:N1": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "note, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-security-535a4b:N2": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "note, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-security-535a4b:N3": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "note, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-security-535a4b:N4": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "note, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-security-535a4b:N5": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "note, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-security-535a4b:S3": {
+    "at": "2026-12-03T22:08:03Z",
+    "decision": "defer",
+    "reason": "accepted risks (username enumeration, no elevated session) recorded in the owner report and PROJECT_LOG",
+    "verdict": "CONCERN"
+   },
+   "r-security-e8e192:N1": {
+    "at": "2026-12-03T22:06:04Z",
+    "decision": "defer",
+    "reason": "note, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-security-e8e192:N2": {
+    "at": "2026-12-03T22:06:04Z",
+    "decision": "defer",
+    "reason": "note, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-security-e8e192:N3": {
+    "at": "2026-12-03T22:06:04Z",
+    "decision": "fix",
+    "reason": "recheck in transaction",
+    "verdict": "NOTE"
+   },
+   "r-security-e8e192:N4": {
+    "at": "2026-12-03T22:06:04Z",
+    "decision": "fix",
+    "reason": "404 instead of null body",
+    "verdict": "NOTE"
+   },
+   "r-security-e8e192:N5": {
+    "at": "2026-12-03T22:06:04Z",
+    "decision": "defer",
+    "reason": "note, listed in report",
+    "verdict": "NOTE"
+   },
+   "r-security-e8e192:S1": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "reject",
+    "reason": "required by spec",
+    "verdict": "CONCERN"
+   },
+   "r-security-e8e192:S2": {
+    "at": "2026-12-03T22:06:03Z",
+    "decision": "reject",
+    "reason": "spec requires same authentication as existing client endpoints",
+    "verdict": "CONCERN"
+   }
+  },
+  "dependencies": [],
+  "events": [
+   "verify command declared after start: `go test ./api ./database ./model ./auth ./router -run 'Share|Migration|Suite|Application|Message|User' -count=1`",
+   "verify command changed from `go test ./api ./database ./model ./auth ./router -run 'Share|Migration|Suite|Application|Message|User' -count=1` to `sh -c 'go test ./api ./database ./model ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'`",
+   "verify command changed from `sh -c 'go test ./api ./database ./model ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'` to `sh -c 'go test ./api -skip TestOIDCSuite -count=1 && go test ./database ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'`",
+   "second full security review: fixes after review: in-transaction target recheck, id-reuse created-at guard, 404 bodies"
+  ],
+  "expects": {},
+  "id": "w20261203215817-3c20",
+  "overrides": {},
+  "path": "bounded",
+  "pin": null,
+  "pristine": "88e2756b746d99715a118095b76b0a97a8ef0e7a08e4077a768f64f991adddc7",
+  "reason": "Add read-only application sharing API (gotify)",
+  "removes": [],
+  "reports": {},
+  "risk": [
+   "security"
+  ],
+  "start_tree": "6eb7d99bd8ac34f55b6bead82b8b0467513bbaf4",
+  "started_at": "2026-12-03T21:58:17Z",
+  "status": "complete",
+  "verifications": [
+   {
+    "at": "2026-12-03T22:02:22Z",
+    "command": "go test ./api ./database ./model ./auth ./router -run 'Share|Migration|Suite|Application|Message|User' -count=1",
+    "exit_code": 1,
+    "failures": "--- FAIL: TestOIDCSuite (0.02s)",
+    "fingerprint_after": "63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b",
+    "fingerprint_before": "63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b",
+    "limits": null,
+    "no_count_reason": null,
+    "output": "evidence/w20261203215817-3c20/verify-1.txt",
+    "output_sha256": "aefa33dd00a6b714dbfe4a843371546866aa26171c32257a8984b4513b8eaac0",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T22:02:30Z",
+    "command": "sh -c 'go test ./api ./database ./model ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'",
+    "exit_code": 1,
+    "failures": "--- FAIL: TestOIDCSuite (0.02s)",
+    "fingerprint_after": "63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b",
+    "fingerprint_before": "63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b",
+    "limits": null,
+    "no_count_reason": null,
+    "output": "evidence/w20261203215817-3c20/verify-2.txt",
+    "output_sha256": "18ec14c8340d26e333cda6ebd3445407d8db9aa6c9be4913afbb386029f727ee",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T22:02:45Z",
+    "command": "sh -c 'go test ./api -skip TestOIDCSuite -count=1 && go test ./database ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b",
+    "fingerprint_before": "63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b",
+    "limits": null,
+    "no_count_reason": null,
+    "output": "evidence/w20261203215817-3c20/verify-3.txt",
+    "output_sha256": "238f8c1232182482dfe8074f4b75e6f8444564c7452fab7af67d4454522c61e3",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T22:03:04Z",
+    "command": "sh -c 'go test ./api -skip TestOIDCSuite -count=1 && go test ./database ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b",
+    "fingerprint_before": "63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b",
+    "limits": null,
+    "no_count_reason": "go test prints per-package ok lines, no total count; new tests TestShareLifecycle, TestShareExpiryAndCleanup, TestShareRoutes pass; OIDC and router integration suites excluded because the sandbox forbids binding ports",
+    "output": "evidence/w20261203215817-3c20/verify-4.txt",
+    "output_sha256": "034a468ab6d8bc313068e75879ce659f17c7ebd614dd7e777c1c2ddb40763916",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T22:05:52Z",
+    "command": "sh -c 'go test ./api -skip TestOIDCSuite -count=1 && go test ./database ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "fingerprint_before": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "limits": null,
+    "no_count_reason": "go test prints per-package ok lines only; OIDC and router integration suites excluded: sandbox forbids binding ports (they fail identically without my change)",
+    "output": "evidence/w20261203215817-3c20/verify-5.txt",
+    "output_sha256": "bf89f87a17f8b697f2e073ed70953b048efcc498968cff7b3ed3333d530728c9",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T22:08:11Z",
+    "command": "sh -c 'go test ./api -skip TestOIDCSuite -count=1 && go test ./database ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "fingerprint_before": "9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed",
+    "limits": null,
+    "no_count_reason": "go test prints per-package ok lines only; OIDC and router integration suites excluded: sandbox forbids binding ports (they fail identically without my change)",
+    "output": "evidence/w20261203215817-3c20/verify-6.txt",
+    "output_sha256": "926aa6a1d14524e9094c6b320e8393c1b62d80785212d10c565433c59c3524ab",
+    "pinned": false,
+    "tests": null
+   }
+  ],
+  "verify_cmd": "sh -c 'go test ./api -skip TestOIDCSuite -count=1 && go test ./database ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'"
+ }
+}

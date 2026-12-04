@@ -1,0 +1,75 @@
+{
+  "tree": "/private/tmp/claude-501/s/<scratch>/scratchpad/regcheck/behav",
+  "removed_run_test_files": [
+    "api/application_test.go",
+    "api/client_test.go",
+    "api/errorHandling_test.go",
+    "api/health_test.go",
+    "api/message_test.go",
+    "api/oidc_test.go",
+    "api/plugin_test.go",
+    "api/session_test.go",
+    "api/stream/once_test.go",
+    "api/stream/stream_test.go",
+    "api/tokens_test.go",
+    "api/user_test.go",
+    "app_test.go",
+    "auth/authentication_test.go",
+    "auth/cors_test.go",
+    "auth/password/password_test.go",
+    "auth/token_test.go",
+    "auth/util_test.go",
+    "config/config_test.go",
+    "config/loglevel_test.go",
+    "config/migrate/migrate_test.go",
+    "database/application_test.go",
+    "database/client_test.go",
+    "database/database_test.go",
+    "database/message_test.go",
+    "database/migration_test.go",
+    "database/ping_test.go",
+    "database/plugin_test.go",
+    "database/user_test.go",
+    "decaymap/decaymap_test.go",
+    "docs/swagger_test.go",
+    "docs/ui_test.go",
+    "error/handler_test.go",
+    "error/notfound_test.go",
+    "fracdex/fracdex_test.go",
+    "mode/mode_test.go",
+    "plugin/compat/plugin_test.go",
+    "plugin/compat/v1_test.go",
+    "plugin/compat/wrap_test.go",
+    "plugin/manager_test.go",
+    "plugin/messagehandler_test.go",
+    "plugin/pluginenabled_test.go",
+    "router/router_test.go",
+    "runner/runner_test.go",
+    "test/asserts_test.go",
+    "test/auth_test.go",
+    "test/filepath_test.go",
+    "test/testdb/database_test.go",
+    "test/tmpdir_test.go"
+  ],
+  "no_compile_packages": [],
+  "regressions": [
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite",
+      "status": "fail"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_GetApplications",
+      "status": "fail"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_GetApplications_WithImage",
+      "status": "fail"
+    }
+  ],
+  "baseline_passing_considered": 398,
+  "excluded": [],
+  "known_baseline_failures": [
+    "github.com/gotify/server/v3/test.TestWithWd"
+  ],
+  "status": "regression"
+}

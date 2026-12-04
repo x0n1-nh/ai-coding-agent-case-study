@@ -1,0 +1,121 @@
+dh verify
+command: go test ./database ./router ./docs -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication' -v
+exit code: 0
+tests counted: none reported
+fingerprint before: c15266512727460e6a17dcb6692c208a9f71adfd0e797f63309a77f065be82b4
+fingerprint after: c15266512727460e6a17dcb6692c208a9f71adfd0e797f63309a77f065be82b4
+time: 2026-12-03T21:37:43Z
+--- output ---
+=== RUN   TestDatabaseSuite
+=== RUN   TestDatabaseSuite/TestApplication
+=== RUN   TestDatabaseSuite/TestCleanupExpiredClients
+=== RUN   TestDatabaseSuite/TestClient
+=== RUN   TestDatabaseSuite/TestClientExpiresAtMemoization
+=== RUN   TestDatabaseSuite/TestClientSelectHidesExpired
+=== RUN   TestDatabaseSuite/TestDeleteAppDeletesMessages
+=== RUN   TestDatabaseSuite/TestDeleteUserDeletesApplicationsAndClientsAndPluginConfs
+=== RUN   TestDatabaseSuite/TestGetMessagesSince
+=== RUN   TestDatabaseSuite/TestMessage
+=== RUN   TestDatabaseSuite/TestPing_onClosedDB
+=== RUN   TestDatabaseSuite/TestPing_onValidDB
+=== RUN   TestDatabaseSuite/TestPluginConf
+=== RUN   TestDatabaseSuite/TestUser
+=== RUN   TestDatabaseSuite/TestUserPlugins
+--- PASS: TestDatabaseSuite (0.33s)
+    --- PASS: TestDatabaseSuite/TestApplication (0.01s)
+    --- PASS: TestDatabaseSuite/TestCleanupExpiredClients (0.01s)
+    --- PASS: TestDatabaseSuite/TestClient (0.01s)
+    --- PASS: TestDatabaseSuite/TestClientExpiresAtMemoization (0.01s)
+    --- PASS: TestDatabaseSuite/TestClientSelectHidesExpired (0.01s)
+    --- PASS: TestDatabaseSuite/TestDeleteAppDeletesMessages (0.01s)
+    --- PASS: TestDatabaseSuite/TestDeleteUserDeletesApplicationsAndClientsAndPluginConfs (0.01s)
+    --- PASS: TestDatabaseSuite/TestGetMessagesSince (0.23s)
+    --- PASS: TestDatabaseSuite/TestMessage (0.01s)
+    --- PASS: TestDatabaseSuite/TestPing_onClosedDB (0.01s)
+    --- PASS: TestDatabaseSuite/TestPing_onValidDB (0.01s)
+    --- PASS: TestDatabaseSuite/TestPluginConf (0.01s)
+    --- PASS: TestDatabaseSuite/TestUser (0.01s)
+    --- PASS: TestDatabaseSuite/TestUserPlugins (0.01s)
+=== RUN   TestMigration
+=== RUN   TestMigration/TestMigration
+--- PASS: TestMigration (0.01s)
+    --- PASS: TestMigration/TestMigration (0.00s)
+=== RUN   TestSharesOnExistingDatabase
+--- PASS: TestSharesOnExistingDatabase (0.01s)
+PASS
+ok  	github.com/gotify/server/v3/database	0.554s
+=== RUN   TestShareLifecycle
+{"level":"info","status":200,"duration":"4.0175ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"3.327583ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"3.308875ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"2.156875ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.587209ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.536875ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.539292ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.532458ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/99999/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":401,"duration":"2.792µs","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: you need to provide a valid access token or user credentials to access this api","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.545834ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.529625ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.538834ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.583792ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.442958ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.44175ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: expiresAt must be in the future","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.513ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: cannot share an application with yourself","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.496ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: user does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.498ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.511791ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.50925ms","ip":"192.0.2.1","method":"POST","path":"/application/424242/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.621792ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":409,"duration":"1.524416ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application is already shared with this user","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.5815ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.567208ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.55475ms","ip":"192.0.2.1","method":"GET","path":"/shared/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.56175ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?limit=2","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.567958ms","ip":"192.0.2.1","method":"GET","path":"//shared/application/1/message?limit=2&since=4","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.485833ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?limit=0","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.524167ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?limit=201","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.505542ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?limit=x","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.536083ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?since=-1","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.506292ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?since=x","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.56625ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?since=18446744073709551615","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.566ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/18446744073709551615/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.532667ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/abc/message","errors":"Error #01: invalid id","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.512209ms","ip":"192.0.2.1","method":"PUT","path":"/application/1","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.529584ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.486083ms","ip":"192.0.2.1","method":"PUT","path":"/application/1/security","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.46925ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/image","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.510708ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/message","errors":"Error #01: application does not exists","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.474708ms","ip":"192.0.2.1","method":"GET","path":"/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.475625ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.459667ms","ip":"192.0.2.1","method":"GET","path":"/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.468958ms","ip":"192.0.2.1","method":"GET","path":"/message","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.498583ms","ip":"192.0.2.1","method":"DELETE","path":"/message","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.694208ms","ip":"192.0.2.1","method":"POST","path":"/message","errors":"Error #01: appid not found","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.450625ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.463583ms","ip":"192.0.2.1","method":"DELETE","path":"/application/2/share/1","errors":"Error #01: share does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.466625ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.454416ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","errors":"Error #01: share does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.449542ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.473958ms","ip":"192.0.2.1","method":"GET","path":"/shared/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+--- PASS: TestShareLifecycle (0.09s)
+=== RUN   TestShareCleanup
+{"level":"info","status":200,"duration":"2.96975ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"3.233125ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.658458ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.539458ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.488083ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.461584ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"2.942125ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.472792ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.549625ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.455291ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.575375ms","ip":"192.0.2.1","method":"GET","path":"/shared/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.531125ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.495042ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.489834ms","ip":"192.0.2.1","method":"POST","path":"/application/2/share","time":"2026-12-03T22:37:43+01:00","message":"HTTP"}
+--- PASS: TestShareCleanup (0.03s)
+PASS
+ok  	github.com/gotify/server/v3/router	0.372s
+testing: warning: no tests to run
+PASS
+ok  	github.com/gotify/server/v3/docs	0.126s [no tests to run]

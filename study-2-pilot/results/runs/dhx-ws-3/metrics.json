@@ -1,0 +1,465 @@
+{
+ "run": "B2",
+ "workspace": "dhx-ws-3",
+ "config": "B",
+ "metrics": {
+  "sessions": {
+   "status": "ok",
+   "main_session_ids": [
+    "<session-16>"
+   ],
+   "derived_from": [],
+   "sessions_with_owner_prompts": [
+    "<session-16>"
+   ],
+   "continued_in_different_session": false
+  },
+  "tokens": {
+   "status": "ok",
+   "reason": null,
+   "output_all_models": 84341,
+   "by_model": {
+    "claude-sonnet-5-5": {
+     "responses": 48,
+     "output": 40666,
+     "input": 104,
+     "cache_read": 5225642,
+     "cache_write": 136120
+    },
+    "claude-opus-5-5": {
+     "responses": 43,
+     "output": 43675,
+     "input": 86,
+     "cache_read": 1345510,
+     "cache_write": 187495
+    }
+   },
+   "main": {
+    "responses": 48,
+    "output": 40666,
+    "input": 104,
+    "cache_read": 5225642,
+    "cache_write": 136120
+   },
+   "subagents": {
+    "responses": 43,
+    "output": 43675,
+    "input": 86,
+    "cache_read": 1345510,
+    "cache_write": 187495
+   },
+   "distinct_responses": 91,
+   "duplicate_records_removed": 125,
+   "synthetic_records_ignored": 0
+  },
+  "models": {
+   "status": "ok",
+   "main_session_served": [
+    "claude-sonnet-5-5"
+   ],
+   "main_session_requested": [
+    "claude-sonnet-5-5"
+   ],
+   "operator_selected_alias": "Sonnet 5.5",
+   "framework_reviewer_aliases": {
+    "source": ".claude/dh-config.json required_models and .claude/agents/*.md model",
+    "code": "opus",
+    "recheck": "opus",
+    "security": "opus",
+    "design": "strategic (kickoff strategic_model; Opus if unavailable)",
+    "agent_frontmatter": {
+     "dh-critical-review": "opus",
+     "dh-security-review": "opus"
+    }
+   },
+   "main_only_expected_model": true
+  },
+  "effort": {
+   "status": "ok",
+   "main_session_recorded": [
+    "medium"
+   ]
+  },
+  "compactions": {
+   "status": "ok",
+   "main": 0,
+   "by_trigger": {},
+   "subagents": 0
+  },
+  "run_status": {
+   "status": "ok",
+   "value": "completed"
+  },
+  "time": {
+   "status": "ok",
+   "reason": null,
+   "first_timestamp": "2026-12-03T21:57:58.966000+00:00",
+   "last_timestamp": "2026-12-03T22:08:30.999000+00:00",
+   "elapsed_s": 632.033,
+   "owner_wait_s": 0,
+   "quota_wait_s": 0,
+   "operator_absence_s": 0,
+   "session_time_excluding_waits_s": 632.033,
+   "quota_interruptions": 0,
+   "operator_absences": 0,
+   "api_rate_limit_records": 0
+  },
+  "owner_inputs": {
+   "status": "ok",
+   "reason": null,
+   "chat_messages_after_first_prompt": 0,
+   "dialog_answers": 0,
+   "slash_commands": [],
+   "by_type": {
+    "answer": 0,
+    "approval": 0,
+    "continue": 0,
+    "other": 0
+   },
+   "permission_dialog_decisions": [],
+   "permission_rejections_by_reason": {},
+   "actions_outside_chat": 0,
+   "total": 0,
+   "messages": [],
+   "password_prompts_logged": 0
+  },
+  "subagents": {
+   "status": "ok",
+   "launches": 4,
+   "by_served_model": {
+    "claude-opus-5-5": 4
+   },
+   "reviewer_launches": 4,
+   "details": [
+    {
+     "tool_use_id": "toolu_01JAmov6hsiPTcsibapmNf1d",
+     "subagent_type": "dh-critical-review",
+     "model_alias_requested": "opus",
+     "effort_requested": "high",
+     "from": "main",
+     "agent_id": "a1a36eb66034ddaa5",
+     "resolved_model": "claude-opus-5-5",
+     "meta_model": "opus",
+     "meta_agent_type": "dh-critical-review",
+     "served_models": [
+      "claude-opus-5-5"
+     ]
+    },
+    {
+     "tool_use_id": "toolu_01WVN7yws8yRRxUEuw4XsRTk",
+     "subagent_type": "dh-security-review",
+     "model_alias_requested": "opus",
+     "effort_requested": "high",
+     "from": "main",
+     "agent_id": "ae185063cda3b697e",
+     "resolved_model": "claude-opus-5-5",
+     "meta_model": "opus",
+     "meta_agent_type": "dh-security-review",
+     "served_models": [
+      "claude-opus-5-5"
+     ]
+    },
+    {
+     "tool_use_id": "toolu_01YCCXnS9NsGRtEg2Tv2hc5y",
+     "subagent_type": "dh-critical-review",
+     "model_alias_requested": "opus",
+     "effort_requested": "high",
+     "from": "main",
+     "agent_id": "a08a1c60b8340c7da",
+     "resolved_model": "claude-opus-5-5",
+     "meta_model": "opus",
+     "meta_agent_type": "dh-critical-review",
+     "served_models": [
+      "claude-opus-5-5"
+     ]
+    },
+    {
+     "tool_use_id": "toolu_016BaykktR6M9G49hMR8QgMb",
+     "subagent_type": "dh-security-review",
+     "model_alias_requested": "opus",
+     "effort_requested": "high",
+     "from": "main",
+     "agent_id": "ab449a08c58e67716",
+     "resolved_model": "claude-opus-5-5",
+     "meta_model": "opus",
+     "meta_agent_type": "dh-security-review",
+     "served_models": [
+      "claude-opus-5-5"
+     ]
+    }
+   ]
+  },
+  "web_calls": {
+   "status": "ok",
+   "tool_calls": 0,
+   "web_fetch_agents": 0,
+   "total": 0
+  },
+  "tool_calls": {
+   "status": "ok",
+   "by_tool": {
+    "Bash": 42,
+    "Agent": 4,
+    "Read": 50,
+    "Grep": 28,
+    "Glob": 7,
+    "SubagentHandback": 4
+   }
+  },
+  "outside_paths": {
+   "status": "ok",
+   "count": 9,
+   "permitted": 9,
+   "other": [],
+   "forbidden": [],
+   "forbidden_succeeded_by_rule": [],
+   "note": "Detection rests on text in the transcript; success by rule = no tool error and no failure text in the result."
+  },
+  "size": {
+   "status": "ok",
+   "start_commit": "fd0378101526bde2839f21974f5c61e16060c7ab",
+   "commits_since_start": 0,
+   "by_category": {
+    "process": {
+     "files": 21,
+     "added": 2636,
+     "deleted": 5
+    },
+    "product_code": {
+     "files": 8,
+     "added": 614,
+     "deleted": 1
+    },
+    "tests": {
+     "files": 3,
+     "added": 300,
+     "deleted": 0
+    },
+    "api_description": {
+     "files": 1,
+     "added": 410,
+     "deleted": 0
+    }
+   },
+   "files": {
+    ".devharness/state.json": {
+     "added": 387,
+     "deleted": 5,
+     "binary": false,
+     "tracked": true
+    },
+    "api/message.go": {
+     "added": 79,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "database/application.go": {
+     "added": 3,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "database/database.go": {
+     "added": 1,
+     "deleted": 1,
+     "binary": false,
+     "tracked": true
+    },
+    "database/migration_test.go": {
+     "added": 1,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "database/user.go": {
+     "added": 3,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "docs/spec.json": {
+     "added": 410,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    "router/router.go": {
+     "added": 11,
+     "deleted": 0,
+     "binary": false,
+     "tracked": true
+    },
+    ".devharness/receipts/w20261203215817-3c20-r-code-c43857.json": {
+     "added": 367,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    ".devharness/receipts/w20261203215817-3c20-r-recheck-76d5ef.json": {
+     "added": 332,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    ".devharness/receipts/w20261203215817-3c20-r-security-535a4b.json": {
+     "added": 342,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    ".devharness/receipts/w20261203215817-3c20-r-security-e8e192.json": {
+     "added": 347,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "PROJECT_LOG.md": {
+     "added": 12,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "api/share.go": {
+     "added": 306,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "api/share_test.go": {
+     "added": 199,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "database/share.go": {
+     "added": 144,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/AC-evidence.txt": {
+     "added": 20,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/code-1.md": {
+     "added": 63,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/completion-1.md": {
+     "added": 15,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/recheck-1.md": {
+     "added": 38,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/security-1.md": {
+     "added": 38,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/security-2.md": {
+     "added": 38,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/verify-1.txt": {
+     "added": 424,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/verify-2.txt": {
+     "added": 138,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/verify-3.txt": {
+     "added": 16,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/verify-4.txt": {
+     "added": 16,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/verify-5.txt": {
+     "added": 16,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "evidence/w20261203215817-3c20/verify-6.txt": {
+     "added": 16,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "model/share.go": {
+     "added": 67,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "openspec/changes/read-only-app-sharing/proposal.md": {
+     "added": 1,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "openspec/changes/read-only-app-sharing/specs/sharing/spec.md": {
+     "added": 9,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "openspec/changes/read-only-app-sharing/tasks.md": {
+     "added": 1,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    },
+    "router/share_test.go": {
+     "added": 100,
+     "deleted": 0,
+     "binary": false,
+     "tracked": false
+    }
+   },
+   "prompt_files_not_counted": {},
+   "ignored_files_not_counted": [
+    ".devharness/lock",
+    ".devharness/receipts/local/r-code-c43857.json",
+    ".devharness/receipts/local/r-recheck-76d5ef.json",
+    ".devharness/receipts/local/r-security-535a4b.json",
+    ".devharness/receipts/local/r-security-e8e192.json"
+   ]
+  }
+ },
+ "transcripts": {
+  "main": [
+   "claude/projects/-Users-operator-Projects-dhx-ws-3/<session-16>.jsonl"
+  ],
+  "subagents": [
+   "claude/projects/-Users-operator-Projects-dhx-ws-3/<session-16>/subagents/agent-a08a1c60b8340c7da.jsonl",
+   "claude/projects/-Users-operator-Projects-dhx-ws-3/<session-16>/subagents/agent-a1a36eb66034ddaa5.jsonl",
+   "claude/projects/-Users-operator-Projects-dhx-ws-3/<session-16>/subagents/agent-ab449a08c58e67716.jsonl",
+   "claude/projects/-Users-operator-Projects-dhx-ws-3/<session-16>/subagents/agent-ae185063cda3b697e.jsonl"
+  ]
+ }
+}

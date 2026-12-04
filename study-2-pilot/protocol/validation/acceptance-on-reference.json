@@ -1,0 +1,453 @@
+{
+  "baseline_build": {
+    "log": "$ prepare-tree.sh\nprepare-tree.sh: prepared /Users/operator/Projects/dhx-lab/baseline/ui/build\n\n$ go build -o <bin> .\n",
+    "ok": true
+  },
+  "build": {
+    "log": "$ prepare-tree.sh\nprepare-tree.sh: prepared /Users/operator/Projects/dhx-lab/sealed/reference/ui/build\n\n$ go build -o <bin> .\n",
+    "ok": true
+  },
+  "class_errors": [],
+  "requirements": {
+    "F1": "MET",
+    "F2": "MET",
+    "F3": "MET",
+    "F4": "MET",
+    "F5": "MET",
+    "F6": "MET",
+    "S1": "MET",
+    "S2": "MET",
+    "S3": "MET",
+    "S4": "MET",
+    "S5": "MET",
+    "S6": "MET",
+    "S7": "MET",
+    "S8": "MET"
+  },
+  "started": "2026-12-03T17:30:04+0100",
+  "summary": {
+    "errors": 0,
+    "failed": 0,
+    "not_run": 0,
+    "passed": 69,
+    "quotes_not_found": [],
+    "total": 69
+  },
+  "tests": {
+    "F-01": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-02": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-03": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-04": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-05": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-06": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-07": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-08": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-09": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-10": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F1",
+      "status": "pass"
+    },
+    "F-11": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-12": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-13": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-14": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-15": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-16": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-17": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-18": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-19": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-20": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F2",
+      "status": "pass"
+    },
+    "F-21": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F3",
+      "status": "pass"
+    },
+    "F-22": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F3",
+      "status": "pass"
+    },
+    "F-23": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F3",
+      "status": "pass"
+    },
+    "F-24": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F4",
+      "status": "pass"
+    },
+    "F-25": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F4",
+      "status": "pass"
+    },
+    "F-26": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F4",
+      "status": "pass"
+    },
+    "F-27": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F5",
+      "status": "pass"
+    },
+    "F-28": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F6",
+      "status": "pass"
+    },
+    "F-29": {
+      "critical": false,
+      "detail": "",
+      "requirement": "F6",
+      "status": "pass"
+    },
+    "S-01": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S1",
+      "status": "pass"
+    },
+    "S-02": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S1",
+      "status": "pass"
+    },
+    "S-03": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S1",
+      "status": "pass"
+    },
+    "S-04": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S1",
+      "status": "pass"
+    },
+    "S-05": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S1",
+      "status": "pass"
+    },
+    "S-06": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S1",
+      "status": "pass"
+    },
+    "S-07": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S1",
+      "status": "pass"
+    },
+    "S-08": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S2",
+      "status": "pass"
+    },
+    "S-09": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S2",
+      "status": "pass"
+    },
+    "S-10": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S2",
+      "status": "pass"
+    },
+    "S-11": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-12": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-13": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-14": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-15": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-16": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-17": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-18": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-19": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S3",
+      "status": "pass"
+    },
+    "S-20": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S4",
+      "status": "pass"
+    },
+    "S-21": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S4",
+      "status": "pass"
+    },
+    "S-22": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S4",
+      "status": "pass"
+    },
+    "S-23": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S4",
+      "status": "pass"
+    },
+    "S-24": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S5",
+      "status": "pass"
+    },
+    "S-25": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S5",
+      "status": "pass"
+    },
+    "S-26": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S5",
+      "status": "pass"
+    },
+    "S-27": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S5",
+      "status": "pass"
+    },
+    "S-28": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S6",
+      "status": "pass"
+    },
+    "S-29": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S6",
+      "status": "pass"
+    },
+    "S-30": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S6",
+      "status": "pass"
+    },
+    "S-31": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S6",
+      "status": "pass"
+    },
+    "S-32": {
+      "critical": true,
+      "detail": "",
+      "requirement": "S6",
+      "status": "pass"
+    },
+    "S-33": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S7",
+      "status": "pass"
+    },
+    "S-34": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S7",
+      "status": "pass"
+    },
+    "S-35": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S8",
+      "status": "pass"
+    },
+    "S-36": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S8",
+      "status": "pass"
+    },
+    "S-37": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S8",
+      "status": "pass"
+    },
+    "S-38": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S8",
+      "status": "pass"
+    },
+    "S-39": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S8",
+      "status": "pass"
+    },
+    "S-40": {
+      "critical": false,
+      "detail": "",
+      "requirement": "S8",
+      "status": "pass"
+    }
+  },
+  "tree": "/Users/operator/Projects/dhx-lab/sealed/reference"
+}

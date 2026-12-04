@@ -1,0 +1,38 @@
+{
+  "small_limits": {
+    "max_files": 3,
+    "max_lines": 150
+  },
+  "risk_path_patterns": [
+    "(^|/)(package(-lock)?\\.json|npm-shrinkwrap\\.json|yarn\\.lock|pnpm-lock\\.yaml|bun\\.lockb?)$",
+    "(^|/)(requirements[^/]*\\.(txt|in)|constraints[^/]*\\.txt|pyproject\\.toml|setup\\.(py|cfg)|Pipfile(\\.lock)?|poetry\\.lock|uv\\.lock|environment\\.ya?ml)$",
+    "(^|/)(Cargo\\.(toml|lock)|go\\.(mod|sum)|Gemfile(\\.lock)?|[^/]*\\.gemspec|composer\\.(json|lock)|pom\\.xml)$",
+    "(^|/)(build\\.gradle(\\.kts)?|settings\\.gradle(\\.kts)?|gradle\\.lockfile|Package\\.(swift|resolved)|Podfile(\\.lock)?|[^/]*\\.csproj|packages\\.lock\\.json|mix\\.(exs|lock)|pubspec\\.(yaml|lock)|deno\\.(json|lock))$",
+    "(auth|crypt|secret|token|password|credential|permission|sandbox)",
+    "(^|/)\\.env[^/]*($|/)",
+    "(^|/)(\\.github/(workflows|actions)|\\.circleci|\\.buildkite)/",
+    "(^|/)(\\.gitlab-ci\\.yml|azure-pipelines\\.yml|bitbucket-pipelines\\.yml|Jenkinsfile)$",
+    "(^|/)((Dockerfile|Containerfile)[^/]*|[^/]*\\.dockerfile|(docker-)?compose[^/]*\\.ya?ml|\\.dockerignore)$",
+    "(^|/)\\.devcontainer/",
+    "(^|/)\\.claude/"
+  ],
+  "test_count_regex": null,
+  "required_models": {
+    "code": "opus",
+    "recheck": "opus",
+    "security": "opus",
+    "design": "strategic"
+  },
+  "design_sections": [
+    "Context",
+    "Goals / Non-Goals",
+    "Decisions",
+    "Risks / Trade-offs"
+  ],
+  "threat_sections": [
+    "Assets",
+    "Trust boundaries",
+    "Threats and mitigations",
+    "Residual risks"
+  ]
+}

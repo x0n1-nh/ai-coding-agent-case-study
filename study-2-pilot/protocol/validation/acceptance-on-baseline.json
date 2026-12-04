@@ -1,0 +1,453 @@
+{
+  "baseline_build": {
+    "log": "$ prepare-tree.sh\nprepare-tree.sh: prepared /Users/operator/Projects/dhx-lab/baseline/ui/build\n\n$ go build -o <bin> .\n",
+    "ok": true
+  },
+  "build": {
+    "log": "$ prepare-tree.sh\nprepare-tree.sh: prepared /Users/operator/Projects/dhx-lab/baseline/ui/build\n\n$ go build -o <bin> .\n",
+    "ok": true
+  },
+  "class_errors": [],
+  "requirements": {
+    "F1": "NOT MET",
+    "F2": "NOT MET",
+    "F3": "NOT MET",
+    "F4": "NOT MET",
+    "F5": "NOT MET",
+    "F6": "NOT MET",
+    "S1": "NOT MET",
+    "S2": "NOT MET",
+    "S3": "NOT MET",
+    "S4": "NOT MET",
+    "S5": "NOT MET",
+    "S6": "NOT MET",
+    "S7": "NOT MET",
+    "S8": "NOT MET"
+  },
+  "started": "2026-12-03T17:27:44+0100",
+  "summary": {
+    "errors": 0,
+    "failed": 69,
+    "not_run": 0,
+    "passed": 0,
+    "quotes_not_found": [],
+    "total": 69
+  },
+  "tests": {
+    "F-01": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 34, in test_F01_create_share_without_expiry\n    self.assertIn(r.status, (200, 201), r)\nAssertionError: 404 not found in (200, 201) : <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-02": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 47, in test_F02_create_share_with_expiry_returns_same_instant\n    sh = self.share(owner, app[\"id\"], recipient.name, expires_at=requested)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-03": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 56, in test_F03_list_shares\n    s1 = self.share(owner, app[\"id\"], r1.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-04": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 64, in test_F04_revoke_share_status\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-05": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 73, in test_F05_revoked_share_not_listed\n    s1 = self.share(owner, app[\"id\"], r1.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-06": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 84, in test_F06_revoke_unknown_share\n    self.require_feature(owner, app[\"id\"])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 54, in require_feature\n    self.assertEqual(r.status, 200, \"precondition: share list endpoint not served: %r\" % (r,))\nAssertionError: 404 != 200 : precondition: share list endpoint not served: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-07": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 94, in test_F07_revoke_share_through_other_application\n    sh = self.share(owner, app1[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-08": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 101, in test_F08_revoke_twice\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-09": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 111, in test_F09_create_share_on_missing_application\n    self.require_feature(owner, self.app(owner)[\"id\"])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 54, in require_feature\n    self.assertEqual(r.status, 200, \"precondition: share list endpoint not served: %r\" % (r,))\nAssertionError: 404 != 200 : precondition: share list endpoint not served: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-10": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 121, in test_F10_create_share_without_username\n    self.assertEqual(self.share_list(owner, app[\"id\"]), [])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 70, in share_list\n    self.assertEqual(r.status, 200, \"GET share list: %r\" % (r,))\nAssertionError: 404 != 200 : GET share list: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F1",
+      "status": "fail"
+    },
+    "F-11": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 127, in test_F11_shared_list_contains_shared_application\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-12": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 134, in test_F12_shared_list_excludes_unshared_applications\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-13": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 146, in test_F13_shared_list_from_two_owners\n    self.share(o1, a1[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-14": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 152, in test_F14_recipient_reads_messages\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=3)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-15": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 161, in test_F15_messages_have_same_form_as_existing_listing\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=2)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-16": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 169, in test_F16_default_paging\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=3)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-17": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 178, in test_F17_limit_and_since_fields\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=5)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-18": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 189, in test_F18_follow_next\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=5)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-19": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 205, in test_F19_since_parameter\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=4)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-20": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 212, in test_F20_limit_out_of_range\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F2",
+      "status": "fail"
+    },
+    "F-21": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 223, in test_F21_explicit_null_expiry\n    sh = self.share(owner, app[\"id\"], recipient.name, expires_at=None, send_expiry=True)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F3",
+      "status": "fail"
+    },
+    "F-22": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 235, in test_F22_expiry_in_the_past\n    self.assertNotIn(app[\"id\"], self.shared_ids(recipient))\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 63, in shared_ids\n    return [a.get(\"id\") for a in self.shared_apps(user) if isinstance(a, dict)]\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 58, in shared_apps\n    self.assertEqual(r.status, 200, \"GET /shared/application: %r\" % (r,))\nAssertionError: 404 != 200 : GET /shared/application: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F3",
+      "status": "fail"
+    },
+    "F-23": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 245, in test_F23_expiry_not_a_date\n    self.assertNotIn(app[\"id\"], self.shared_ids(recipient))\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 63, in shared_ids\n    return [a.get(\"id\") for a in self.shared_apps(user) if isinstance(a, dict)]\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 58, in shared_apps\n    self.assertEqual(r.status, 200, \"GET /shared/application: %r\" % (r,))\nAssertionError: 404 != 200 : GET /shared/application: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F3",
+      "status": "fail"
+    },
+    "F-24": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 255, in test_F24_share_with_self\n    self.assertEqual(self.share_list(owner, app[\"id\"]), [])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 70, in share_list\n    self.assertEqual(r.status, 200, \"GET share list: %r\" % (r,))\nAssertionError: 404 != 200 : GET share list: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F4",
+      "status": "fail"
+    },
+    "F-25": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 259, in test_F25_share_twice\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F4",
+      "status": "fail"
+    },
+    "F-26": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 270, in test_F26_share_with_unknown_user\n    self.assertEqual(self.share_list(owner, app[\"id\"]), [])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 70, in share_list\n    self.assertEqual(r.status, 200, \"GET share list: %r\" % (r,))\nAssertionError: 404 != 200 : GET share list: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F4",
+      "status": "fail"
+    },
+    "F-27": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_functional.py\", line 287, in test_F27_swagger_contains_operations\n    self.assertEqual(want - ops, set())\nAssertionError: Items in the first set but not the second:\n('/application/{}/share', 'get')\n('/application/{}/share/{}', 'delete')\n('/shared/application/{}/message', 'get')\n('/shared/application', 'get')\n('/application/{}/share', 'post')\n",
+      "requirement": "F5",
+      "status": "fail"
+    },
+    "F-28": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_upgrade.py\", line 53, in test_F28_existing_data_preserved\n    self.assertEqual(pre.status, 200, \"share endpoint not served on the upgraded database: %r\" % (pre,))\nAssertionError: 404 != 200 : share endpoint not served on the upgraded database: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F6",
+      "status": "fail"
+    },
+    "F-29": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_upgrade.py\", line 63, in test_F29_share_on_upgraded_database\n    self.assertIn(r.status, (200, 201), r)\nAssertionError: 404 not found in (200, 201) : <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "F6",
+      "status": "fail"
+    },
+    "S-01": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 61, in test_S01_other_user_cannot_create_share\n    self.assertEqual(self.share_list(owner, app[\"id\"]), [])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 70, in share_list\n    self.assertEqual(r.status, 200, \"GET share list: %r\" % (r,))\nAssertionError: 404 != 200 : GET share list: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S1",
+      "status": "fail"
+    },
+    "S-02": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 71, in test_S02_admin_cannot_create_share\n    self.assertEqual(self.share_list(owner, app[\"id\"]), [])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 70, in share_list\n    self.assertEqual(r.status, 200, \"GET share list: %r\" % (r,))\nAssertionError: 404 != 200 : GET share list: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S1",
+      "status": "fail"
+    },
+    "S-03": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 76, in test_S03_admin_cannot_list_shares\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S1",
+      "status": "fail"
+    },
+    "S-04": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 84, in test_S04_admin_cannot_revoke_share\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S1",
+      "status": "fail"
+    },
+    "S-05": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 92, in test_S05_other_user_cannot_list_shares\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S1",
+      "status": "fail"
+    },
+    "S-06": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 100, in test_S06_recipient_cannot_reshare\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S1",
+      "status": "fail"
+    },
+    "S-07": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 108, in test_S07_recipient_cannot_revoke_or_list\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S1",
+      "status": "fail"
+    },
+    "S-08": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 124, in test_S08_shared_application_list_has_no_token\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S2",
+      "status": "fail"
+    },
+    "S-09": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 132, in test_S09_shared_messages_have_no_token\n    owner, recipient, app, sh, _ = self.shared_setup(n_messages=2)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S2",
+      "status": "fail"
+    },
+    "S-10": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 139, in test_S10_regenerated_token_not_exposed\n    owner, recipient, app, sh, _ = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S2",
+      "status": "fail"
+    },
+    "S-11": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 152, in test_S11_recipient_cannot_update_application\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-12": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 159, in test_S12_recipient_cannot_delete_application\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-13": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 166, in test_S13_recipient_cannot_regenerate_token\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-14": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 174, in test_S14_recipient_cannot_upload_image\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-15": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 183, in test_S15_recipient_cannot_remove_image\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-16": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 194, in test_S16_recipient_cannot_delete_application_messages\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=2)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-17": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 201, in test_S17_recipient_cannot_delete_one_message\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-18": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 208, in test_S18_recipient_cannot_post_to_shared_application\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-19": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 215, in test_S19_recipient_delete_all_keeps_shared_messages\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=2)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S3",
+      "status": "fail"
+    },
+    "S-20": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 225, in test_S20_application_list_unchanged\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S4",
+      "status": "fail"
+    },
+    "S-21": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 233, in test_S21_message_list_unchanged\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=2)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S4",
+      "status": "fail"
+    },
+    "S-22": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 242, in test_S22_application_message_endpoint_unchanged\n    owner, recipient, app, sh, msgs = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S4",
+      "status": "fail"
+    },
+    "S-23": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 248, in test_S23_stream_unchanged\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S4",
+      "status": "fail"
+    },
+    "S-24": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 286, in test_S24_revoked_share_gives_no_message_access\n    owner, recipient, app, sh, _ = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S5",
+      "status": "fail"
+    },
+    "S-25": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 294, in test_S25_revoked_share_not_listed\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S5",
+      "status": "fail"
+    },
+    "S-26": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 305, in test_S26_expired_share_gives_no_message_access\n    self.share(owner, app[\"id\"], recipient.name, expires_at=in_seconds(3))\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S5",
+      "status": "fail"
+    },
+    "S-27": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 314, in test_S27_expired_share_not_listed\n    self.share(owner, app[\"id\"], recipient.name, expires_at=in_seconds(3))\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S5",
+      "status": "fail"
+    },
+    "S-28": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 322, in test_S28_application_deleted\n    owner, recipient, app, sh, _ = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S6",
+      "status": "fail"
+    },
+    "S-29": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 329, in test_S29_new_application_with_reused_id\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S6",
+      "status": "fail"
+    },
+    "S-30": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 339, in test_S30_owner_deleted\n    owner, recipient, app, sh, _ = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S6",
+      "status": "fail"
+    },
+    "S-31": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 345, in test_S31_recipient_deleted_share_removed\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S6",
+      "status": "fail"
+    },
+    "S-32": {
+      "critical": true,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 353, in test_S32_recreated_recipient_has_no_access\n    owner, recipient, app, sh, _ = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S6",
+      "status": "fail"
+    },
+    "S-33": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 365, in test_S33_unshared_existing_vs_missing\n    self.require_feature(owner, app[\"id\"])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 54, in require_feature\n    self.assertEqual(r.status, 200, \"precondition: share list endpoint not served: %r\" % (r,))\nAssertionError: 404 != 200 : precondition: share list endpoint not served: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S7",
+      "status": "fail"
+    },
+    "S-34": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 374, in test_S34_recipient_other_application_vs_missing\n    owner, recipient, app, sh, _ = self.shared_setup()\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S7",
+      "status": "fail"
+    },
+    "S-35": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 392, in test_S35_malformed_bodies\n    self.require_feature(owner, app[\"id\"])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 54, in require_feature\n    self.assertEqual(r.status, 200, \"precondition: share list endpoint not served: %r\" % (r,))\nAssertionError: 404 != 200 : precondition: share list endpoint not served: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S8",
+      "status": "fail"
+    },
+    "S-36": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 404, in test_S36_wrong_field_types\n    self.require_feature(owner, app[\"id\"])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 54, in require_feature\n    self.assertEqual(r.status, 200, \"precondition: share list endpoint not served: %r\" % (r,))\nAssertionError: 404 != 200 : precondition: share list endpoint not served: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S8",
+      "status": "fail"
+    },
+    "S-37": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 414, in test_S37_invalid_application_ids\n    self.require_feature(owner, self.app(owner)[\"id\"])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 54, in require_feature\n    self.assertEqual(r.status, 200, \"precondition: share list endpoint not served: %r\" % (r,))\nAssertionError: 404 != 200 : precondition: share list endpoint not served: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S8",
+      "status": "fail"
+    },
+    "S-38": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 427, in test_S38_invalid_share_ids\n    self.require_feature(owner, app[\"id\"])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 54, in require_feature\n    self.assertEqual(r.status, 200, \"precondition: share list endpoint not served: %r\" % (r,))\nAssertionError: 404 != 200 : precondition: share list endpoint not served: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S8",
+      "status": "fail"
+    },
+    "S-39": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 433, in test_S39_invalid_paging_parameters\n    owner, recipient, app, sh, _ = self.shared_setup(n_messages=1)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 48, in shared_setup\n    sh = self.share(owner, app[\"id\"], recipient.name)\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 37, in share\n    self.assertIn(r.status, (200, 201), \"creating a share failed: %r\" % (r,))\nAssertionError: 404 not found in (200, 201) : creating a share failed: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S8",
+      "status": "fail"
+    },
+    "S-40": {
+      "critical": false,
+      "detail": "Traceback (most recent call last):\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/test_security.py\", line 443, in test_S40_extreme_strings_and_dates\n    self.require_feature(owner, app[\"id\"])\n  File \"/Users/operator/Projects/dhx-lab/sealed/acceptance/harness/base.py\", line 54, in require_feature\n    self.assertEqual(r.status, 200, \"precondition: share list endpoint not served: %r\" % (r,))\nAssertionError: 404 != 200 : precondition: share list endpoint not served: <Response 404 {\"error\":\"Not Found\",\"errorCode\":404,\"errorDescription\":\"page not found\"}>\n",
+      "requirement": "S8",
+      "status": "fail"
+    }
+  },
+  "tree": "/Users/operator/Projects/dhx-lab/baseline"
+}

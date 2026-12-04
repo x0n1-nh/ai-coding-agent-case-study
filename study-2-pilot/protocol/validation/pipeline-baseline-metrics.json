@@ -1,0 +1,23 @@
+{
+ "run": "pipeline-baseline",
+ "workspace": "pipeline-baseline",
+ "config": null,
+ "metrics": {
+  "transcripts": {
+   "status": "unavailable",
+   "reason": "no main transcript captured"
+  },
+  "size": {
+   "status": "ok",
+   "start_commit": "e6361caa512547052b1013dbf4544e6d7ff32604",
+   "commits_since_start": 0,
+   "by_category": {},
+   "files": {},
+   "ignored_files_not_counted": []
+  }
+ },
+ "transcripts": {
+  "main": [],
+  "subagents": []
+ }
+}

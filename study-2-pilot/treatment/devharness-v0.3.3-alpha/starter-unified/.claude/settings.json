@@ -1,0 +1,106 @@
+{
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000"
+  },
+  "hooks": {
+    "PostCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/log_compaction.py\" || true"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/log_compaction.py\" || true"
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 60,
+            "command": "python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/dh.py\" hook session-start || printf '%s\\n' 'DevHarness gate ERROR: completion not verified'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 60,
+            "command": "python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/dh.py\" hook stop || printf '%s\\n' '{\"systemMessage\": \"DevHarness gate ERROR: completion not verified\"}'"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 60,
+            "command": "python3 -I -B \"$CLAUDE_PROJECT_DIR/.claude/hooks/dh.py\" hook subagent-stop || printf '%s\\n' '{\"systemMessage\": \"DevHarness gate ERROR: completion not verified\"}'"
+          }
+        ]
+      }
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false,
+    "excludedCommands": [
+      "__DH_PINNED_VERIFY_CALL__"
+    ],
+    "filesystem": {
+      "denyWrite": [
+        "./CLAUDE.md",
+        "./OWNER-KICKOFF.md",
+        "./.claude/settings.json",
+        "./.claude/settings.local.json",
+        "./.claude/dh-config.json",
+        "./.claude/hooks",
+        "./.claude/agents",
+        "./.devharness/receipts",
+        "./.claude/skills",
+        "./.claude/commands",
+        "./.mcp.json",
+        "./.git/config",
+        "./.git/hooks",
+        "./.git/commondir"
+      ]
+    }
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/CLAUDE.md)",
+      "Edit(/OWNER-KICKOFF.md)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(/.claude/dh-config.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/agents/**)",
+      "Edit(/.devharness/receipts/**)",
+      "Edit(/.claude/skills/**)",
+      "Edit(/.claude/commands/**)",
+      "Edit(/.mcp.json)",
+      "Edit(/.git/config)",
+      "Edit(/.git/hooks/**)",
+      "Edit(/.git/commondir)"
+    ],
+    "ask": [
+      "Edit(/.devharness/state.json)"
+    ]
+  }
+}

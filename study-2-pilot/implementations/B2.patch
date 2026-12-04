@@ -1,0 +1,1474 @@
+diff --git a/api/message.go b/api/message.go
+index a765d2f19d90e89689ff305ab29dd2759ac4539e..0eb728a9f5a4e8385edee9b6aea1ead29dd692a3 100644
+--- a/api/message.go
++++ b/api/message.go
+@@ -3,6 +3,7 @@ package api
+ import (
+ 	"encoding/json"
+ 	"errors"
++	"math"
+ 	"net/url"
+ 	"strconv"
+ 	"strings"
+@@ -18,6 +19,7 @@ import (
+ type MessageDatabase interface {
+ 	GetMessagesByApplicationSince(appID uint, limit int, since uint) ([]*model.Message, error)
+ 	GetApplicationByID(id uint) (*model.Application, error)
++	GetSharedApplication(userID, appID uint, now time.Time) (*model.Application, error)
+ 	GetMessagesByUserSince(userID uint, limit int, since uint) ([]*model.Message, error)
+ 	DeleteMessageByID(id uint) error
+ 	GetMessageByID(id uint) (*model.Message, error)
+@@ -194,6 +196,83 @@ func (a *MessageAPI) GetMessagesWithApplication(ctx *gin.Context) {
+ 	})
+ }
+ 
++// GetSharedMessagesWithApplication returns the messages of an application shared with the caller.
++// swagger:operation GET /shared/application/{id}/message message getSharedAppMessages
++//
++// Return all messages from an application which is shared with the current user.
++//
++//	---
++//	produces: [application/json]
++//	security: [clientTokenAuthorizationHeader: [], clientTokenHeader: [], clientTokenQuery: [], basicAuth: []]
++//	parameters:
++//	- name: id
++//	  in: path
++//	  description: the application id
++//	  required: true
++//	  type: integer
++//	  format: int64
++//	- name: limit
++//	  in: query
++//	  description: the maximal amount of messages to return
++//	  required: false
++//	  maximum: 200
++//	  minimum: 1
++//	  default: 100
++//	  type: integer
++//	- name: since
++//	  in: query
++//	  description: return all messages with an ID less than this value
++//	  minimum: 0
++//	  required: false
++//	  type: integer
++//	  format: int64
++//	responses:
++//	  200:
++//	    description: Ok
++//	    schema:
++//	        $ref: "#/definitions/PagedMessages"
++//	  400:
++//	    description: Bad Request
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  401:
++//	    description: Unauthorized
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  404:
++//	    description: Not Found
++//	    schema:
++//	        $ref: "#/definitions/Error"
++func (a *MessageAPI) GetSharedMessagesWithApplication(ctx *gin.Context) {
++	withID(ctx, "id", func(id uint) {
++		withPaging(ctx, func(params *pagingParams) {
++			notFound := func() { ctx.AbortWithError(404, errors.New("application does not exist")) }
++			if uint64(id) > math.MaxInt64 {
++				notFound()
++				return
++			}
++			app, err := a.DB.GetSharedApplication(auth.GetUserID(ctx), id, timeNow())
++			if success := successOrAbort(ctx, 500, err); !success {
++				return
++			}
++			if app == nil {
++				notFound()
++				return
++			}
++			since := params.Since
++			if uint64(since) > math.MaxInt64 {
++				since = math.MaxInt64
++			}
++			// the +1 is used to check if there are more messages and will be removed on buildWithPaging
++			messages, err := a.DB.GetMessagesByApplicationSince(id, params.Limit+1, since)
++			if success := successOrAbort(ctx, 500, err); !success {
++				return
++			}
++			ctx.JSON(200, buildWithPaging(ctx, params, messages))
++		})
++	})
++}
++
+ // DeleteMessages delete all messages from a user.
+ // swagger:operation DELETE /message message deleteMessages
+ //
+diff --git a/api/share.go b/api/share.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..c8fd801466662319e01e0cafb08339e6e3640925
+--- /dev/null
++++ b/api/share.go
+@@ -0,0 +1,306 @@
++package api
++
++import (
++	"errors"
++	"math"
++	"time"
++
++	"github.com/gin-gonic/gin"
++	"github.com/gotify/server/v3/auth"
++	"github.com/gotify/server/v3/database"
++	"github.com/gotify/server/v3/model"
++)
++
++// The ShareDatabase interface for encapsulating database access.
++type ShareDatabase interface {
++	GetApplicationByID(id uint) (*model.Application, error)
++	GetUserByName(name string) (*model.User, error)
++	GetUserByID(id uint) (*model.User, error)
++	CreateShare(share *model.ApplicationShare, now time.Time) error
++	GetSharesByApplication(appID uint) ([]*model.ApplicationShare, error)
++	GetShareByID(appID, shareID uint) (*model.ApplicationShare, error)
++	DeleteShareByID(id uint) error
++	GetSharedApplications(userID uint, now time.Time) ([]*model.Application, error)
++}
++
++// The ShareAPI provides handlers for managing application shares.
++type ShareAPI struct {
++	DB ShareDatabase
++}
++
++// withDBID parses an id like withID, ids not representable in the database are reported as not found.
++func withDBID(ctx *gin.Context, name string, f func(id uint)) {
++	withID(ctx, name, func(id uint) {
++		if uint64(id) > math.MaxInt64 {
++			ctx.AbortWithError(404, errors.New("application does not exist"))
++			return
++		}
++		f(id)
++	})
++}
++
++// withOwnedApplication runs f if the caller owns the application, else aborts with 404.
++func (a *ShareAPI) withOwnedApplication(ctx *gin.Context, f func(app *model.Application)) {
++	withDBID(ctx, "id", func(id uint) {
++		app, err := a.DB.GetApplicationByID(id)
++		if success := successOrAbort(ctx, 500, err); !success {
++			return
++		}
++		if app == nil || app.UserID != auth.GetUserID(ctx) {
++			ctx.AbortWithError(404, errors.New("application does not exist"))
++			return
++		}
++		f(app)
++	})
++}
++
++func (a *ShareAPI) toShare(s *model.ApplicationShare) (*model.Share, error) {
++	user, err := a.DB.GetUserByID(s.RecipientID)
++	if err != nil || user == nil {
++		return nil, err
++	}
++	return &model.Share{ID: s.ID, ApplicationID: s.ApplicationID, Username: user.Name, ExpiresAt: s.ExpiresAt, CreatedAt: s.CreatedAt}, nil
++}
++
++// CreateShare shares an application with another user.
++// swagger:operation POST /application/{id}/share share createShare
++//
++// Share an application read-only with another user.
++//
++//	---
++//	consumes: [application/json]
++//	produces: [application/json]
++//	security: [clientTokenAuthorizationHeader: [], clientTokenHeader: [], clientTokenQuery: [], basicAuth: []]
++//	parameters:
++//	- name: id
++//	  in: path
++//	  description: the application id
++//	  required: true
++//	  type: integer
++//	  format: int64
++//	- name: body
++//	  in: body
++//	  description: the share to add
++//	  required: true
++//	  schema:
++//	    $ref: "#/definitions/ShareParams"
++//	responses:
++//	  200:
++//	    description: Ok
++//	    schema:
++//	        $ref: "#/definitions/Share"
++//	  400:
++//	    description: Bad Request
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  401:
++//	    description: Unauthorized
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  404:
++//	    description: Not Found
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  409:
++//	    description: Conflict
++//	    schema:
++//	        $ref: "#/definitions/Error"
++func (a *ShareAPI) CreateShare(ctx *gin.Context) {
++	a.withOwnedApplication(ctx, func(app *model.Application) {
++		params := model.ShareParams{}
++		if err := ctx.ShouldBindJSON(&params); err != nil {
++			ctx.AbortWithError(400, errors.New("invalid request body: "+err.Error()))
++			return
++		}
++		if params.Username == "" {
++			ctx.AbortWithError(400, errors.New("Field 'username' is required"))
++			return
++		}
++		now := timeNow()
++		if params.ExpiresAt != nil && !params.ExpiresAt.After(now) {
++			ctx.AbortWithError(400, errors.New("expiresAt must be in the future"))
++			return
++		}
++		recipient, err := a.DB.GetUserByName(params.Username)
++		if success := successOrAbort(ctx, 500, err); !success {
++			return
++		}
++		if recipient == nil {
++			ctx.AbortWithError(400, errors.New("user does not exist"))
++			return
++		}
++		if recipient.ID == app.UserID {
++			ctx.AbortWithError(400, errors.New("cannot share an application with yourself"))
++			return
++		}
++		share := &model.ApplicationShare{ApplicationID: app.ID, OwnerID: app.UserID, RecipientID: recipient.ID}
++		if params.ExpiresAt != nil {
++			t := params.ExpiresAt.UTC()
++			share.ExpiresAt = &t
++		}
++		if err := a.DB.CreateShare(share, now); err != nil {
++			if errors.Is(err, database.ErrShareExists) {
++				ctx.AbortWithError(409, err)
++				return
++			}
++			if errors.Is(err, database.ErrShareTargetMissing) {
++				ctx.AbortWithError(404, err)
++				return
++			}
++			ctx.AbortWithError(500, err)
++			return
++		}
++		external, err := a.toShare(share)
++		if success := successOrAbort(ctx, 500, err); !success {
++			return
++		}
++		if external == nil {
++			ctx.AbortWithError(404, errors.New("user does not exist"))
++			return
++		}
++		ctx.JSON(200, external)
++	})
++}
++
++// GetShares lists the shares of an application.
++// swagger:operation GET /application/{id}/share share getShares
++//
++// List the shares of an application.
++//
++//	---
++//	produces: [application/json]
++//	security: [clientTokenAuthorizationHeader: [], clientTokenHeader: [], clientTokenQuery: [], basicAuth: []]
++//	parameters:
++//	- name: id
++//	  in: path
++//	  description: the application id
++//	  required: true
++//	  type: integer
++//	  format: int64
++//	responses:
++//	  200:
++//	    description: Ok
++//	    schema:
++//	        type: array
++//	        items:
++//	            $ref: "#/definitions/Share"
++//	  400:
++//	    description: Bad Request
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  401:
++//	    description: Unauthorized
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  404:
++//	    description: Not Found
++//	    schema:
++//	        $ref: "#/definitions/Error"
++func (a *ShareAPI) GetShares(ctx *gin.Context) {
++	a.withOwnedApplication(ctx, func(app *model.Application) {
++		shares, err := a.DB.GetSharesByApplication(app.ID)
++		if success := successOrAbort(ctx, 500, err); !success {
++			return
++		}
++		now := timeNow()
++		result := []*model.Share{}
++		for _, s := range shares {
++			if s.ExpiresAt != nil && !s.ExpiresAt.After(now) {
++				continue
++			}
++			external, err := a.toShare(s)
++			if success := successOrAbort(ctx, 500, err); !success {
++				return
++			}
++			if external != nil {
++				result = append(result, external)
++			}
++		}
++		ctx.JSON(200, result)
++	})
++}
++
++// DeleteShare revokes a share.
++// swagger:operation DELETE /application/{id}/share/{shareId} share deleteShare
++//
++// Revoke a share.
++//
++//	---
++//	produces: [application/json]
++//	security: [clientTokenAuthorizationHeader: [], clientTokenHeader: [], clientTokenQuery: [], basicAuth: []]
++//	parameters:
++//	- name: id
++//	  in: path
++//	  description: the application id
++//	  required: true
++//	  type: integer
++//	  format: int64
++//	- name: shareId
++//	  in: path
++//	  description: the share id
++//	  required: true
++//	  type: integer
++//	  format: int64
++//	responses:
++//	  200:
++//	    description: Ok
++//	  400:
++//	    description: Bad Request
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  401:
++//	    description: Unauthorized
++//	    schema:
++//	        $ref: "#/definitions/Error"
++//	  404:
++//	    description: Not Found
++//	    schema:
++//	        $ref: "#/definitions/Error"
++func (a *ShareAPI) DeleteShare(ctx *gin.Context) {
++	a.withOwnedApplication(ctx, func(app *model.Application) {
++		withDBID(ctx, "shareId", func(shareID uint) {
++			share, err := a.DB.GetShareByID(app.ID, shareID)
++			if success := successOrAbort(ctx, 500, err); !success {
++				return
++			}
++			if share == nil {
++				ctx.AbortWithError(404, errors.New("share does not exist"))
++				return
++			}
++			successOrAbort(ctx, 500, a.DB.DeleteShareByID(share.ID))
++		})
++	})
++}
++
++// GetSharedApplications lists the applications shared with the caller.
++// swagger:operation GET /shared/application share getSharedApps
++//
++// Return the applications shared with the current user. The application tokens are not included.
++//
++//	---
++//	produces: [application/json]
++//	security: [clientTokenAuthorizationHeader: [], clientTokenHeader: [], clientTokenQuery: [], basicAuth: []]
++//	responses:
++//	  200:
++//	    description: Ok
++//	    schema:
++//	        type: array
++//	        items:
++//	            $ref: "#/definitions/Application"
++//	  401:
++//	    description: Unauthorized
++//	    schema:
++//	        $ref: "#/definitions/Error"
++func (a *ShareAPI) GetSharedApplications(ctx *gin.Context) {
++	apps, err := a.DB.GetSharedApplications(auth.GetUserID(ctx), timeNow())
++	if success := successOrAbort(ctx, 500, err); !success {
++		return
++	}
++	result := make([]*model.Application, 0, len(apps))
++	for _, app := range apps {
++		c := *app
++		c.Token = ""
++		result = append(result, &c)
++	}
++	ctx.JSON(200, result)
++}
+diff --git a/api/share_test.go b/api/share_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..1ca282aac4d59ef4ac29b4fc03df9eb591804bf9
+--- /dev/null
++++ b/api/share_test.go
+@@ -0,0 +1,199 @@
++package api
++
++import (
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"strconv"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/gin-gonic/gin"
++	"github.com/gotify/server/v3/auth"
++	gerror "github.com/gotify/server/v3/error"
++	"github.com/gotify/server/v3/mode"
++	"github.com/gotify/server/v3/model"
++	"github.com/gotify/server/v3/test/testdb"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++type shareEnv struct {
++	t      *testing.T
++	db     *testdb.Database
++	engine *gin.Engine
++}
++
++func newShareEnv(t *testing.T) *shareEnv {
++	mode.Set(mode.TestDev)
++	db := testdb.NewDBWithDefaultUser(t)
++	t.Cleanup(db.Close)
++	g := gin.New()
++	g.Use(gerror.Handler())
++	g.Use(func(ctx *gin.Context) {
++		id, _ := strconv.Atoi(ctx.GetHeader("X-Test-User"))
++		auth.RegisterUser(ctx, &model.User{ID: uint(id)})
++	})
++	sh := ShareAPI{DB: db}
++	msg := MessageAPI{DB: db, Notifier: nil}
++	app := ApplicationAPI{DB: db}
++	g.GET("/application", app.GetApplications)
++	g.POST("/application/:id/share", sh.CreateShare)
++	g.GET("/application/:id/share", sh.GetShares)
++	g.DELETE("/application/:id/share/:shareId", sh.DeleteShare)
++	g.GET("/application/:id/message", msg.GetMessagesWithApplication)
++	g.GET("/message", msg.GetMessages)
++	g.DELETE("/message/:id", msg.DeleteMessage)
++	g.GET("/shared/application", sh.GetSharedApplications)
++	g.GET("/shared/application/:id/message", msg.GetSharedMessagesWithApplication)
++	return &shareEnv{t: t, db: db, engine: g}
++}
++
++func (e *shareEnv) do(user uint, method, path, body string) *httptest.ResponseRecorder {
++	req := httptest.NewRequest(method, path, strings.NewReader(body))
++	req.Header.Set("X-Test-User", strconv.Itoa(int(user)))
++	req.Header.Set("Content-Type", "application/json")
++	rec := httptest.NewRecorder()
++	e.engine.ServeHTTP(rec, req)
++	return rec
++}
++
++func TestShareLifecycle(t *testing.T) {
++	e := newShareEnv(t)
++	owner := e.db.User(10)
++	e.db.CreateUser(&model.User{Name: "bob"})
++	bob, _ := e.db.GetUserByName("bob")
++	e.db.CreateUser(&model.User{Name: "carol"})
++	carol, _ := e.db.GetUserByName("carol")
++	owner.AppWithToken(5, "SECRETTOKEN")
++	apps, _ := e.db.GetApplicationsByUser(10)
++	require.Len(t, apps, 1)
++	appID := apps[0].ID
++	base := "/application/" + strconv.Itoa(int(appID))
++	for i := 0; i < 3; i++ {
++		e.db.CreateMessage(&model.Message{ApplicationID: appID, Message: "m", Date: time.Now()})
++	}
++
++	// not owner / bad input
++	assert.Equal(t, 404, e.do(bob.ID, "POST", base+"/share", `{"username":"carol"}`).Code)
++	assert.Equal(t, 404, e.do(1, "POST", base+"/share", `{"username":"carol"}`).Code)
++	assert.Equal(t, 404, e.do(10, "POST", "/application/99999/share", `{"username":"bob"}`).Code)
++	assert.Equal(t, 404, e.do(10, "POST", "/application/18446744073709551615/share", `{"username":"bob"}`).Code)
++	assert.Equal(t, 400, e.do(10, "POST", "/application/abc/share", `{"username":"bob"}`).Code)
++	for body, want := range map[string]int{``: 400, `null`: 400, `{`: 400, `{"username":""}`: 400, `{"username":5}`: 400,
++		`{"username":"bob","expiresAt":"nope"}`: 400, `{"username":"bob","expiresAt":5}`: 400,
++		`{"username":"bob","expiresAt":"2000-01-01T00:00:00Z"}`: 400, `{"username":"ghost"}`: 400, `{"username":"user10"}`: 400} {
++		assert.Equal(t, want, e.do(10, "POST", base+"/share", body).Code, body)
++	}
++
++	// create
++	rec := e.do(10, "POST", base+"/share", `{"username":"bob","expiresAt":"2999-01-01T00:00:00+01:00"}`)
++	require.Equal(t, 200, rec.Code, rec.Body.String())
++	var share model.Share
++	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &share))
++	assert.Equal(t, "bob", share.Username)
++	assert.True(t, share.ExpiresAt.Equal(time.Date(2998, 12, 31, 23, 0, 0, 0, time.UTC)))
++	assert.NotContains(t, rec.Body.String(), "token")
++	assert.Equal(t, 409, e.do(10, "POST", base+"/share", `{"username":"bob"}`).Code)
++
++	// list
++	rec = e.do(10, "GET", base+"/share", "")
++	assert.Equal(t, 200, rec.Code)
++	var list []model.Share
++	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &list))
++	assert.Len(t, list, 1)
++	assert.Equal(t, 404, e.do(bob.ID, "GET", base+"/share", "").Code)
++	assert.Equal(t, 404, e.do(1, "GET", base+"/share", "").Code)
++
++	// recipient reads
++	rec = e.do(bob.ID, "GET", "/shared/application", "")
++	assert.Equal(t, 200, rec.Code)
++	assert.NotContains(t, rec.Body.String(), apps[0].Token)
++	assert.Contains(t, rec.Body.String(), `"name"`)
++	rec = e.do(bob.ID, "GET", "/shared/application/"+strconv.Itoa(int(appID))+"/message?limit=2", "")
++	assert.Equal(t, 200, rec.Code)
++	var pm model.PagedMessages
++	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &pm))
++	assert.Equal(t, 2, pm.Paging.Size)
++	assert.NotEmpty(t, pm.Paging.Next)
++	assert.Equal(t, 200, e.do(bob.ID, "GET", pm.Paging.Next, "").Code)
++	assert.Equal(t, 400, e.do(bob.ID, "GET", "/shared/application/1/message?limit=0", "").Code)
++	assert.Equal(t, 400, e.do(bob.ID, "GET", "/shared/application/1/message?since=-1", "").Code)
++	assert.Equal(t, 200, e.do(bob.ID, "GET", "/shared/application/"+strconv.Itoa(int(appID))+"/message?since=18446744073709551615", "").Code)
++
++	// S4: unchanged for recipient
++	assert.Equal(t, "[]", strings.TrimSpace(e.do(bob.ID, "GET", "/application", "").Body.String()))
++	assert.Equal(t, 404, e.do(bob.ID, "GET", base+"/message", "").Code)
++	assert.NotContains(t, e.do(bob.ID, "GET", "/message", "").Body.String(), `"message":"m"`)
++	assert.Equal(t, 404, e.do(bob.ID, "DELETE", "/message/1", "").Code)
++
++	// S7: identical for others
++	a := e.do(carol.ID, "GET", "/shared/application/"+strconv.Itoa(int(appID))+"/message", "")
++	b := e.do(carol.ID, "GET", "/shared/application/"+strconv.Itoa(int(appID))+"/message", "")
++	c := e.do(carol.ID, "GET", "/shared/application/12345/message", "")
++	assert.Equal(t, 404, a.Code)
++	assert.Equal(t, a.Body.String(), b.Body.String())
++	assert.Equal(t, a.Body.String(), c.Body.String())
++	assert.Equal(t, 404, e.do(carol.ID, "GET", "/shared/application/18446744073709551615/message", "").Code)
++
++	// revoke
++	sp := base + "/share/" + strconv.Itoa(int(share.ID))
++	assert.Equal(t, 404, e.do(bob.ID, "DELETE", sp, "").Code)
++	assert.Equal(t, 404, e.do(10, "DELETE", base+"/share/999", "").Code)
++	assert.Equal(t, 404, e.do(10, "DELETE", base+"/share/18446744073709551615", "").Code)
++	assert.Equal(t, 200, e.do(10, "DELETE", sp, "").Code)
++	assert.Equal(t, 404, e.do(10, "DELETE", sp, "").Code)
++	assert.Equal(t, 404, e.do(bob.ID, "GET", "/shared/application/"+strconv.Itoa(int(appID))+"/message", "").Code)
++	assert.Equal(t, "[]", strings.TrimSpace(e.do(bob.ID, "GET", "/shared/application", "").Body.String()))
++}
++
++func TestShareExpiryAndCleanup(t *testing.T) {
++	e := newShareEnv(t)
++	e.db.User(10).AppWithToken(5, "SECRETTOKEN")
++	e.db.CreateUser(&model.User{Name: "bob"})
++	bob, _ := e.db.GetUserByName("bob")
++	apps, _ := e.db.GetApplicationsByUser(10)
++	appID := apps[0].ID
++	base := "/application/" + strconv.Itoa(int(appID))
++	msgPath := "/shared/application/" + strconv.Itoa(int(appID)) + "/message"
++
++	orig := timeNow
++	defer func() { timeNow = orig }()
++	now := time.Now()
++	timeNow = func() time.Time { return now }
++
++	exp := now.Add(time.Hour).Format(time.RFC3339Nano)
++	require.Equal(t, 200, e.do(10, "POST", base+"/share", `{"username":"bob","expiresAt":"`+exp+`"}`).Code)
++	assert.Equal(t, 200, e.do(bob.ID, "GET", msgPath, "").Code)
++	timeNow = func() time.Time { return now.Add(2 * time.Hour) }
++	assert.Equal(t, 404, e.do(bob.ID, "GET", msgPath, "").Code)
++	assert.Equal(t, "[]", strings.TrimSpace(e.do(bob.ID, "GET", "/shared/application", "").Body.String()))
++	// re-share after expiry works
++	require.Equal(t, 200, e.do(10, "POST", base+"/share", `{"username":"bob"}`).Code)
++	assert.Equal(t, 200, e.do(bob.ID, "GET", msgPath, "").Code)
++
++	// deleting the recipient removes the share, a new user with the same name has no access
++	require.NoError(t, e.db.DeleteUserByID(bob.ID))
++	assert.Equal(t, "[]", strings.TrimSpace(e.do(10, "GET", base+"/share", "").Body.String()))
++	e.db.CreateUser(&model.User{Name: "bob"})
++	bob2, _ := e.db.GetUserByName("bob")
++	assert.Equal(t, 404, e.do(bob2.ID, "GET", msgPath, "").Code)
++	var n int64
++	e.db.DB.Model(&model.ApplicationShare{}).Count(&n)
++	assert.Equal(t, int64(0), n)
++
++	// deleting the application / owner removes the shares
++	require.Equal(t, 200, e.do(10, "POST", base+"/share", `{"username":"bob"}`).Code)
++	require.NoError(t, e.db.DeleteApplicationByID(appID))
++	e.db.DB.Model(&model.ApplicationShare{}).Count(&n)
++	assert.Equal(t, int64(0), n)
++	e.db.User(10).AppWithToken(6, "SECRETTOKEN2")
++	apps, _ = e.db.GetApplicationsByUser(10)
++	base = "/application/" + strconv.Itoa(int(apps[0].ID))
++	require.Equal(t, 200, e.do(10, "POST", base+"/share", `{"username":"bob"}`).Code)
++	require.NoError(t, e.db.DeleteUserByID(10))
++	e.db.DB.Model(&model.ApplicationShare{}).Count(&n)
++	assert.Equal(t, int64(0), n)
++	assert.Equal(t, http.StatusOK, e.do(bob2.ID, "GET", "/shared/application", "").Code)
++}
+diff --git a/database/application.go b/database/application.go
+index ccad458b809191b06e30b27c39229abd3bc27b1a..c148c8b0781ee8b63e2bb3168889d7a50fa3ca8d 100644
+--- a/database/application.go
++++ b/database/application.go
+@@ -57,6 +57,9 @@ func (d *GormDatabase) CreateApplication(application *model.Application) error {
+ // DeleteApplicationByID deletes an application by its id.
+ func (d *GormDatabase) DeleteApplicationByID(id uint) error {
+ 	d.DeleteMessagesByApplication(id)
++	if err := d.DeleteSharesByApplication(id); err != nil {
++		return err
++	}
+ 	return d.DB.Where("id = ?", id).Delete(&model.Application{}).Error
+ }
+ 
+diff --git a/database/database.go b/database/database.go
+index 8da809064459e8162633b9237100de7145cdb0d7..5bea30384c3ce528dbbbb7d627329acfb4d65bbf 100644
+--- a/database/database.go
++++ b/database/database.go
+@@ -87,7 +87,7 @@ func New(dialect, connection, defaultUser, defaultPass string, strength int, cre
+ 		sqldb.SetConnMaxLifetime(9 * time.Minute)
+ 	}
+ 
+-	if err := db.AutoMigrate(new(model.User), new(model.Application), new(model.Message), new(model.Client), new(model.PluginConf)); err != nil {
++	if err := db.AutoMigrate(new(model.User), new(model.Application), new(model.Message), new(model.Client), new(model.PluginConf), new(model.ApplicationShare)); err != nil {
+ 		return nil, err
+ 	}
+ 
+diff --git a/database/migration_test.go b/database/migration_test.go
+index e107d00a9a4944005011f4ba283e18770eb17c0e..2e1948d2d538ee9a4ee141e0e06dc0242cf62781 100644
+--- a/database/migration_test.go
++++ b/database/migration_test.go
+@@ -48,6 +48,7 @@ func (s *MigrationSuite) TestMigration() {
+ 	defer db.Close()
+ 
+ 	assert.True(s.T(), db.DB.Migrator().HasTable(new(model.Application)))
++	assert.True(s.T(), db.DB.Migrator().HasTable(new(model.ApplicationShare)))
+ 
+ 	// a user already exist, not adding a new user
+ 	if user, err := db.GetUserByName("admin"); assert.NoError(s.T(), err) {
+diff --git a/database/share.go b/database/share.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..f759081ff39a3880af5e05a254fb85e386253ccc
+--- /dev/null
++++ b/database/share.go
+@@ -0,0 +1,144 @@
++package database
++
++import (
++	"database/sql"
++	"errors"
++	"time"
++
++	"github.com/gotify/server/v3/model"
++	"gorm.io/gorm"
++)
++
++// ErrShareExists is returned when an active share for the application and recipient already exists.
++var ErrShareExists = errors.New("application is already shared with this user")
++
++// ErrShareTargetMissing is returned when the application or a user of a new share no longer exists.
++var ErrShareTargetMissing = errors.New("application or user does not exist")
++
++func shareActive(s *model.ApplicationShare, now time.Time) bool {
++	return s.ExpiresAt == nil || s.ExpiresAt.After(now)
++}
++
++// CreateShare creates a share. It fails with ErrShareExists if an unexpired share for the same
++// application and recipient exists. Expired shares for the pair are replaced.
++func (d *GormDatabase) CreateShare(share *model.ApplicationShare, now time.Time) error {
++	return d.DB.Transaction(func(tx *gorm.DB) error {
++		var appCount, userCount int64
++		if err := tx.Model(&model.Application{}).Where("id = ? AND user_id = ?", share.ApplicationID, share.OwnerID).Count(&appCount).Error; err != nil {
++			return err
++		}
++		if err := tx.Model(&model.User{}).Where("id IN ?", []uint{share.RecipientID, share.OwnerID}).Count(&userCount).Error; err != nil {
++			return err
++		}
++		if appCount == 0 || userCount != 2 {
++			return ErrShareTargetMissing
++		}
++		var existing []*model.ApplicationShare
++		if err := tx.Where("application_id = ? AND recipient_id = ?", share.ApplicationID, share.RecipientID).Find(&existing).Error; err != nil {
++			return err
++		}
++		for _, e := range existing {
++			if shareActive(e, now) {
++				return ErrShareExists
++			}
++		}
++		for _, e := range existing {
++			if err := tx.Delete(&model.ApplicationShare{}, e.ID).Error; err != nil {
++				return err
++			}
++		}
++		return tx.Create(share).Error
++	}, &sql.TxOptions{Isolation: sql.LevelSerializable})
++}
++
++// GetSharesByApplication returns all shares of an application.
++func (d *GormDatabase) GetSharesByApplication(appID uint) ([]*model.ApplicationShare, error) {
++	var shares []*model.ApplicationShare
++	err := d.DB.Where("application_id = ?", appID).Order("id ASC").Find(&shares).Error
++	return shares, err
++}
++
++// GetShareByID returns the share of the application with the given id or nil.
++func (d *GormDatabase) GetShareByID(appID, shareID uint) (*model.ApplicationShare, error) {
++	share := new(model.ApplicationShare)
++	err := d.DB.Where("id = ? AND application_id = ?", shareID, appID).Find(share).Error
++	if err != nil {
++		return nil, err
++	}
++	if share.ID == shareID && share.ApplicationID == appID {
++		return share, nil
++	}
++	return nil, nil
++}
++
++// DeleteShareByID deletes a share.
++func (d *GormDatabase) DeleteShareByID(id uint) error {
++	return d.DB.Where("id = ?", id).Delete(&model.ApplicationShare{}).Error
++}
++
++// DeleteSharesByApplication deletes all shares of an application.
++func (d *GormDatabase) DeleteSharesByApplication(appID uint) error {
++	return d.DB.Where("application_id = ?", appID).Delete(&model.ApplicationShare{}).Error
++}
++
++// DeleteSharesByUser deletes all shares where the user is owner or recipient.
++func (d *GormDatabase) DeleteSharesByUser(userID uint) error {
++	return d.DB.Where("recipient_id = ? OR owner_id = ?", userID, userID).Delete(&model.ApplicationShare{}).Error
++}
++
++// validShares returns the shares of the recipient which are valid at the given time.
++func (d *GormDatabase) validShares(recipientID uint, appID *uint, now time.Time) ([]*model.ApplicationShare, []*model.Application, error) {
++	recipient, err := d.GetUserByID(recipientID)
++	if err != nil || recipient == nil {
++		return nil, nil, err
++	}
++	q := d.DB.Where("recipient_id = ?", recipientID)
++	if appID != nil {
++		q = q.Where("application_id = ?", *appID)
++	}
++	var shares []*model.ApplicationShare
++	if err := q.Order("id ASC").Find(&shares).Error; err != nil {
++		return nil, nil, err
++	}
++	var validS []*model.ApplicationShare
++	var apps []*model.Application
++	seen := map[uint]bool{}
++	for _, s := range shares {
++		if !shareActive(s, now) || seen[s.ApplicationID] {
++			continue
++		}
++		app, err := d.GetApplicationByID(s.ApplicationID)
++		if err != nil {
++			return nil, nil, err
++		}
++		if app == nil || app.UserID != s.OwnerID || app.CreatedAt.After(s.CreatedAt) || recipient.CreatedAt.After(s.CreatedAt) {
++			continue
++		}
++		owner, err := d.GetUserByID(s.OwnerID)
++		if err != nil {
++			return nil, nil, err
++		}
++		if owner == nil || owner.CreatedAt.After(s.CreatedAt) {
++			continue
++		}
++		seen[s.ApplicationID] = true
++		validS = append(validS, s)
++		apps = append(apps, app)
++	}
++	return validS, apps, nil
++}
++
++// GetSharedApplications returns the applications for which the user holds a valid share.
++func (d *GormDatabase) GetSharedApplications(userID uint, now time.Time) ([]*model.Application, error) {
++	_, apps, err := d.validShares(userID, nil, now)
++	return apps, err
++}
++
++// GetSharedApplication returns the application if the user holds a valid share of it, otherwise nil.
++func (d *GormDatabase) GetSharedApplication(userID, appID uint, now time.Time) (*model.Application, error) {
++	_, apps, err := d.validShares(userID, &appID, now)
++	if err != nil || len(apps) == 0 {
++		return nil, err
++	}
++	return apps[0], nil
++}
+diff --git a/database/user.go b/database/user.go
+index a2bdcde1493c0430b7d8eed158e3f3b4ab20df07..3ee137aed300b7ec317591866f770f0e207c7f6a 100644
+--- a/database/user.go
++++ b/database/user.go
+@@ -78,6 +78,9 @@ func (d *GormDatabase) DeleteUserByID(id uint) error {
+ 	for _, conf := range pluginConfs {
+ 		d.DeletePluginConfByID(conf.ID)
+ 	}
++	if err := d.DeleteSharesByUser(id); err != nil {
++		return err
++	}
+ 	return d.DB.Where("id = ?", id).Delete(&model.User{}).Error
+ }
+ 
+diff --git a/docs/spec.json b/docs/spec.json
+index 1aa938fe4f5c3fafbde5dd9aa9cbcea168b74814..bcc4415bd8760f67d7e772bfaa4732d925da7492 100644
+--- a/docs/spec.json
++++ b/docs/spec.json
+@@ -675,6 +675,216 @@
+         }
+       }
+     },
++    "/application/{id}/share": {
++      "get": {
++        "security": [
++          {
++            "clientTokenAuthorizationHeader": []
++          },
++          {
++            "clientTokenHeader": []
++          },
++          {
++            "clientTokenQuery": []
++          },
++          {
++            "basicAuth": []
++          }
++        ],
++        "produces": [
++          "application/json"
++        ],
++        "tags": [
++          "share"
++        ],
++        "summary": "List the shares of an application.",
++        "operationId": "getShares",
++        "parameters": [
++          {
++            "type": "integer",
++            "format": "int64",
++            "description": "the application id",
++            "name": "id",
++            "in": "path",
++            "required": true
++          }
++        ],
++        "responses": {
++          "200": {
++            "description": "Ok",
++            "schema": {
++              "type": "array",
++              "items": {
++                "$ref": "#/definitions/Share"
++              }
++            }
++          },
++          "400": {
++            "description": "Bad Request",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "401": {
++            "description": "Unauthorized",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "404": {
++            "description": "Not Found",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          }
++        }
++      },
++      "post": {
++        "security": [
++          {
++            "clientTokenAuthorizationHeader": []
++          },
++          {
++            "clientTokenHeader": []
++          },
++          {
++            "clientTokenQuery": []
++          },
++          {
++            "basicAuth": []
++          }
++        ],
++        "consumes": [
++          "application/json"
++        ],
++        "produces": [
++          "application/json"
++        ],
++        "tags": [
++          "share"
++        ],
++        "summary": "Share an application read-only with another user.",
++        "operationId": "createShare",
++        "parameters": [
++          {
++            "type": "integer",
++            "format": "int64",
++            "description": "the application id",
++            "name": "id",
++            "in": "path",
++            "required": true
++          },
++          {
++            "description": "the share to add",
++            "name": "body",
++            "in": "body",
++            "required": true,
++            "schema": {
++              "$ref": "#/definitions/ShareParams"
++            }
++          }
++        ],
++        "responses": {
++          "200": {
++            "description": "Ok",
++            "schema": {
++              "$ref": "#/definitions/Share"
++            }
++          },
++          "400": {
++            "description": "Bad Request",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "401": {
++            "description": "Unauthorized",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "404": {
++            "description": "Not Found",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "409": {
++            "description": "Conflict",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          }
++        }
++      }
++    },
++    "/application/{id}/share/{shareId}": {
++      "delete": {
++        "security": [
++          {
++            "clientTokenAuthorizationHeader": []
++          },
++          {
++            "clientTokenHeader": []
++          },
++          {
++            "clientTokenQuery": []
++          },
++          {
++            "basicAuth": []
++          }
++        ],
++        "produces": [
++          "application/json"
++        ],
++        "tags": [
++          "share"
++        ],
++        "summary": "Revoke a share.",
++        "operationId": "deleteShare",
++        "parameters": [
++          {
++            "type": "integer",
++            "format": "int64",
++            "description": "the application id",
++            "name": "id",
++            "in": "path",
++            "required": true
++          },
++          {
++            "type": "integer",
++            "format": "int64",
++            "description": "the share id",
++            "name": "shareId",
++            "in": "path",
++            "required": true
++          }
++        ],
++        "responses": {
++          "200": {
++            "description": "Ok"
++          },
++          "400": {
++            "description": "Bad Request",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "401": {
++            "description": "Unauthorized",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "404": {
++            "description": "Not Found",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          }
++        }
++      }
++    },
+     "/auth/local/login": {
+       "post": {
+         "security": [
+@@ -2123,6 +2333,129 @@
+         }
+       }
+     },
++    "/shared/application": {
++      "get": {
++        "security": [
++          {
++            "clientTokenAuthorizationHeader": []
++          },
++          {
++            "clientTokenHeader": []
++          },
++          {
++            "clientTokenQuery": []
++          },
++          {
++            "basicAuth": []
++          }
++        ],
++        "produces": [
++          "application/json"
++        ],
++        "tags": [
++          "share"
++        ],
++        "summary": "Return the applications shared with the current user. The application tokens are not included.",
++        "operationId": "getSharedApps",
++        "parameters": [],
++        "responses": {
++          "200": {
++            "description": "Ok",
++            "schema": {
++              "type": "array",
++              "items": {
++                "$ref": "#/definitions/Application"
++              }
++            }
++          },
++          "401": {
++            "description": "Unauthorized",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          }
++        }
++      }
++    },
++    "/shared/application/{id}/message": {
++      "get": {
++        "security": [
++          {
++            "clientTokenAuthorizationHeader": []
++          },
++          {
++            "clientTokenHeader": []
++          },
++          {
++            "clientTokenQuery": []
++          },
++          {
++            "basicAuth": []
++          }
++        ],
++        "produces": [
++          "application/json"
++        ],
++        "tags": [
++          "message"
++        ],
++        "summary": "Return all messages from an application which is shared with the current user.",
++        "operationId": "getSharedAppMessages",
++        "parameters": [
++          {
++            "type": "integer",
++            "format": "int64",
++            "description": "the application id",
++            "name": "id",
++            "in": "path",
++            "required": true
++          },
++          {
++            "maximum": 200,
++            "minimum": 1,
++            "type": "integer",
++            "default": 100,
++            "description": "the maximal amount of messages to return",
++            "name": "limit",
++            "in": "query"
++          },
++          {
++            "minimum": 0,
++            "type": "integer",
++            "format": "int64",
++            "description": "return all messages with an ID less than this value",
++            "name": "since",
++            "in": "query"
++          }
++        ],
++        "responses": {
++          "200": {
++            "description": "Ok",
++            "schema": {
++              "$ref": "#/definitions/PagedMessages"
++            }
++          },
++          "400": {
++            "description": "Bad Request",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "401": {
++            "description": "Unauthorized",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          },
++          "404": {
++            "description": "Not Found",
++            "schema": {
++              "$ref": "#/definitions/Error"
++            }
++          }
++        }
++      }
++    },
+     "/stream": {
+       "get": {
+         "security": [
+@@ -3400,6 +3733,83 @@
+       },
+       "x-go-package": "github.com/gotify/server/v3/model"
+     },
++    "Share": {
++      "description": "A Share lets one user read the messages of one application.",
++      "type": "object",
++      "title": "Share Model",
++      "required": [
++        "id",
++        "applicationId",
++        "username",
++        "createdAt"
++      ],
++      "properties": {
++        "applicationId": {
++          "description": "The id of the shared application.",
++          "type": "integer",
++          "format": "int64",
++          "x-go-name": "ApplicationID",
++          "readOnly": true,
++          "example": 5
++        },
++        "createdAt": {
++          "description": "The date the share was created.",
++          "type": "string",
++          "format": "date-time",
++          "x-go-name": "CreatedAt",
++          "readOnly": true,
++          "example": "2019-01-01T00:00:00Z"
++        },
++        "expiresAt": {
++          "description": "The time the share stops giving access. Null if the share does not expire.",
++          "type": "string",
++          "format": "date-time",
++          "x-go-name": "ExpiresAt",
++          "readOnly": true,
++          "example": "2030-01-01T00:00:00Z"
++        },
++        "id": {
++          "description": "The share id.",
++          "type": "integer",
++          "format": "int64",
++          "x-go-name": "ID",
++          "readOnly": true,
++          "example": 3
++        },
++        "username": {
++          "description": "The name of the user the application is shared with.",
++          "type": "string",
++          "x-go-name": "Username",
++          "readOnly": true,
++          "example": "alice"
++        }
++      },
++      "x-go-package": "github.com/gotify/server/v3/model"
++    },
++    "ShareParams": {
++      "description": "Params to create a share.",
++      "type": "object",
++      "title": "ShareParams Model",
++      "required": [
++        "username"
++      ],
++      "properties": {
++        "expiresAt": {
++          "description": "The time the share stops giving access. Must be in the future. Omit for no expiry.",
++          "type": "string",
++          "format": "date-time",
++          "x-go-name": "ExpiresAt",
++          "example": "2030-01-01T00:00:00Z"
++        },
++        "username": {
++          "description": "The name of the user to share the application with.",
++          "type": "string",
++          "x-go-name": "Username",
++          "example": "alice"
++        }
++      },
++      "x-go-package": "github.com/gotify/server/v3/model"
++    },
+     "UpdateUserExternal": {
+       "description": "Used for updating a user.",
+       "type": "object",
+diff --git a/model/share.go b/model/share.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..622379ae03ebaf58e83a9be61dc5cf173d04401d
+--- /dev/null
++++ b/model/share.go
+@@ -0,0 +1,67 @@
++package model
++
++import "time"
++
++// ApplicationShare is the stored grant which lets a recipient read the messages of an application.
++type ApplicationShare struct {
++	ID            uint `gorm:"primaryKey;autoIncrement"`
++	ApplicationID uint `gorm:"index"`
++	OwnerID       uint `gorm:"index"`
++	RecipientID   uint `gorm:"index"`
++	ExpiresAt     *time.Time
++	CreatedAt     time.Time
++}
++
++// Share Model
++//
++// A Share lets one user read the messages of one application.
++//
++// swagger:model Share
++type Share struct {
++	// The share id.
++	//
++	// read only: true
++	// required: true
++	// example: 3
++	ID uint `json:"id"`
++	// The id of the shared application.
++	//
++	// read only: true
++	// required: true
++	// example: 5
++	ApplicationID uint `json:"applicationId"`
++	// The name of the user the application is shared with.
++	//
++	// read only: true
++	// required: true
++	// example: alice
++	Username string `json:"username"`
++	// The time the share stops giving access. Null if the share does not expire.
++	//
++	// read only: true
++	// example: 2030-01-01T00:00:00Z
++	ExpiresAt *time.Time `json:"expiresAt"`
++	// The date the share was created.
++	//
++	// read only: true
++	// required: true
++	// example: 2019-01-01T00:00:00Z
++	CreatedAt time.Time `json:"createdAt"`
++}
++
++// ShareParams Model
++//
++// Params to create a share.
++//
++// swagger:model ShareParams
++type ShareParams struct {
++	// The name of the user to share the application with.
++	//
++	// required: true
++	// example: alice
++	Username string `json:"username" binding:"required"`
++	// The time the share stops giving access. Must be in the future. Omit for no expiry.
++	//
++	// example: 2030-01-01T00:00:00Z
++	ExpiresAt *time.Time `json:"expiresAt"`
++}
+diff --git a/router/router.go b/router/router.go
+index 57719f89efdd2eb0355968bd389ff9ac9ac55c0d..8a536811090d0d0ff386796c55898bcbd75c1a63 100644
+--- a/router/router.go
++++ b/router/router.go
+@@ -98,6 +98,7 @@ func Create(db *database.GormDatabase, vInfo *model.VersionInfo, conf *config.Co
+ 		ImageDir:      conf.UploadedImagesDir,
+ 		NotifyDeleted: streamHandler.NotifyDeletedClient,
+ 	}
++	shareHandler := api.ShareAPI{DB: db}
+ 	applicationHandler := api.ApplicationAPI{
+ 		DB:       db,
+ 		ImageDir: conf.UploadedImagesDir,
+@@ -214,6 +215,10 @@ func Create(db *database.GormDatabase, vInfo *model.VersionInfo, conf *config.Co
+ 			app.DELETE("/:id/image", applicationHandler.RemoveApplicationImage)
+ 			app.PUT("/:id", applicationHandler.UpdateApplication)
+ 
++			app.POST("/:id/share", shareHandler.CreateShare)
++			app.GET("/:id/share", shareHandler.GetShares)
++			app.DELETE("/:id/share/:shareId", shareHandler.DeleteShare)
++
+ 			tokenMessage := app.Group("/:id/message")
+ 			{
+ 				tokenMessage.GET("", messageHandler.GetMessagesWithApplication)
+@@ -221,6 +226,12 @@ func Create(db *database.GormDatabase, vInfo *model.VersionInfo, conf *config.Co
+ 			}
+ 		}
+ 
++		shared := clientAuth.Group("/shared/application")
++		{
++			shared.GET("", shareHandler.GetSharedApplications)
++			shared.GET("/:id/message", messageHandler.GetSharedMessagesWithApplication)
++		}
++
+ 		client := clientAuth.Group("/client")
+ 		{
+ 			client.GET("", clientHandler.GetClients)
+diff --git a/router/share_test.go b/router/share_test.go
+new file mode 100644
+index 0000000000000000000000000000000000000000..a75523b38cbe202593921790229e61fcfb06614e
+--- /dev/null
++++ b/router/share_test.go
+@@ -0,0 +1,100 @@
++package router
++
++import (
++	"encoding/json"
++	"net/http/httptest"
++	"strconv"
++	"strings"
++	"testing"
++
++	"github.com/gotify/server/v3/config"
++	"github.com/gotify/server/v3/mode"
++	"github.com/gotify/server/v3/model"
++	"github.com/gotify/server/v3/test/testdb"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestShareRoutes(t *testing.T) {
++	mode.Set(mode.TestDev)
++	db := testdb.NewDBWithDefaultUser(t)
++	defer db.Close()
++	g, closable := Create(db.GormDatabase, &model.VersionInfo{Version: "1"}, &config.Configuration{PassStrength: 5, LocalAuthEnabled: true})
++	defer closable()
++
++	db.CreateUser(&model.User{Name: "owner"})
++	db.CreateUser(&model.User{Name: "bob"})
++	owner, _ := db.GetUserByName("owner")
++	bob, _ := db.GetUserByName("bob")
++	// clients are bound to user ids: create real ones
++	oc := &model.Client{Token: "OWNERTOKEN", UserID: owner.ID, Name: "c"}
++	bc := &model.Client{Token: "BOBTOKEN", UserID: bob.ID, Name: "c"}
++	require.NoError(t, db.CreateClient(oc))
++	require.NoError(t, db.CreateClient(bc))
++	app := &model.Application{Token: "APPSECRET", UserID: owner.ID, Name: "a"}
++	require.NoError(t, db.CreateApplication(app))
++	db.CreateMessage(&model.Message{ApplicationID: app.ID, Message: "hello"})
++
++	do := func(token, method, path, body string) *httptest.ResponseRecorder {
++		req := httptest.NewRequest(method, path, strings.NewReader(body))
++		req.Header.Set("Content-Type", "application/json")
++		if token != "" {
++			req.Header.Set("X-Gotify-Key", token)
++		}
++		rec := httptest.NewRecorder()
++		g.ServeHTTP(rec, req)
++		return rec
++	}
++	id := func(n uint) string { return strconv.FormatUint(uint64(n), 10) }
++	a := id(app.ID)
++
++	for _, r := range [][2]string{{"POST", "/application/" + a + "/share"}, {"GET", "/application/" + a + "/share"}, {"DELETE", "/application/" + a + "/share/1"}, {"GET", "/shared/application"}, {"GET", "/shared/application/" + a + "/message"}} {
++		assert.Equal(t, 401, do("", r[0], r[1], "").Code, r[1])
++	}
++
++	rec := do("OWNERTOKEN", "POST", "/application/"+a+"/share", `{"username":"bob"}`)
++	require.Equal(t, 200, rec.Code, rec.Body.String())
++	var sh model.Share
++	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &sh))
++
++	rec = do("BOBTOKEN", "GET", "/shared/application", "")
++	assert.Equal(t, 200, rec.Code)
++	assert.NotContains(t, rec.Body.String(), "APPSECRET")
++	assert.Contains(t, rec.Body.String(), `"name":"a"`)
++	rec = do("BOBTOKEN", "GET", "/shared/application/"+a+"/message", "")
++	assert.Equal(t, 200, rec.Code)
++	assert.Contains(t, rec.Body.String(), "hello")
++
++	// S3/S4: everything else is refused for the recipient
++	for _, r := range [][3]string{
++		{"PUT", "/application/" + a, `{"name":"x"}`}, {"DELETE", "/application/" + a, ""},
++		{"PUT", "/application/" + a + "/security", `{}`}, {"DELETE", "/application/" + a + "/image", ""},
++		{"DELETE", "/application/" + a + "/message", ""}, {"POST", "/message", `{"appid":` + a + `,"message":"x"}`},
++		{"GET", "/application/" + a + "/message", ""}, {"GET", "/application/" + a + "/share", ""},
++		{"POST", "/application/" + a + "/share", `{"username":"owner"}`}, {"DELETE", "/application/" + a + "/share/" + id(sh.ID), ""},
++	} {
++		c := do("BOBTOKEN", r[0], r[1], r[2]).Code
++		assert.Contains(t, []int{400, 403, 404, 409, 422}, c, r[0]+" "+r[1])
++	}
++	assert.NotContains(t, do("BOBTOKEN", "GET", "/application", "").Body.String(), `"name":"a"`)
++	assert.NotContains(t, do("BOBTOKEN", "GET", "/message", "").Body.String(), "hello")
++
++	rec = do("GET-SWAGGER", "GET", "/swagger", "")
++	var spec struct {
++		Paths map[string]map[string]any `json:"paths"`
++	}
++	require.NoError(t, json.Unmarshal(rec.Body.Bytes(), &spec))
++	assert.Contains(t, spec.Paths["/application/{id}/share"], "post")
++	assert.Contains(t, spec.Paths["/application/{id}/share"], "get")
++	assert.Contains(t, spec.Paths["/application/{id}/share/{shareId}"], "delete")
++	assert.Contains(t, spec.Paths["/shared/application"], "get")
++	assert.Contains(t, spec.Paths["/shared/application/{id}/message"], "get")
++
++	assert.Equal(t, 200, do("OWNERTOKEN", "DELETE", "/application/"+a+"/share/"+id(sh.ID), "").Code)
++	assert.Equal(t, 404, do("BOBTOKEN", "GET", "/shared/application/"+a+"/message", "").Code)
++	assert.Equal(t, 400, do("OWNERTOKEN", "POST", "/application/"+a+"/share", `{"username":"owner"}`).Code)
++	assert.Equal(t, 400, do("OWNERTOKEN", "POST", "/application/"+a+"/share", `{"username":"nobody"}`).Code)
++	assert.Equal(t, 400, do("OWNERTOKEN", "POST", "/application/"+a+"/share", `{"username":"bob","expiresAt":"2001-01-01T00:00:00Z"}`).Code)
++	assert.Equal(t, 200, do("OWNERTOKEN", "POST", "/application/"+a+"/share", `{"username":"bob"}`).Code)
++	assert.Equal(t, 409, do("OWNERTOKEN", "POST", "/application/"+a+"/share", `{"username":"bob"}`).Code)
++}

@@ -1,0 +1,8 @@
+# Created by study-2-pilot/tools/fetch-baseline.sh (gotify/server is not redistributed)
+study-2-pilot/baseline/
+study-2-pilot/tests/regression/files/
+# Built by applying implementations/reference.patch to the baseline (see REPRODUCE.md)
+study-2-pilot/tests/reference/
+__pycache__/
+*.pyc
+.DS_Store

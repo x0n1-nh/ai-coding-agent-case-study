@@ -1,0 +1,16 @@
+dh verify
+command: sh -c 'go test ./api -skip TestOIDCSuite -count=1 && go test ./database ./auth ./config ./error ./plugin ./test/testdb -count=1 && go test ./router -run TestShareRoutes -count=1'
+exit code: 0
+tests counted: none reported
+fingerprint before: 9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed
+fingerprint after: 9bcfe03c637b801c63a1bb2712535ee4a026de08e91c8d056e5298a5193c0bed
+time: 2026-12-03T22:05:52Z
+--- output ---
+ok  	github.com/gotify/server/v3/api	1.259s
+ok  	github.com/gotify/server/v3/database	0.640s
+ok  	github.com/gotify/server/v3/auth	0.416s
+ok  	github.com/gotify/server/v3/config	0.128s
+ok  	github.com/gotify/server/v3/error	0.175s
+ok  	github.com/gotify/server/v3/plugin	3.239s
+ok  	github.com/gotify/server/v3/test/testdb	0.659s
+ok  	github.com/gotify/server/v3/router	0.403s

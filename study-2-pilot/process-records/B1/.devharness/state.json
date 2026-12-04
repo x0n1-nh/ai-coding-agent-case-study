@@ -1,0 +1,489 @@
+{
+ "baseline": {
+  "at": "2026-12-03T21:50:00Z",
+  "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+  "session_id": "093c3e69",
+  "tree": "e7ec63c6ff095a8aa9daca3bd25fd33964e98c8b"
+ },
+ "history": [],
+ "notes": [],
+ "schema": 1,
+ "stop_blocks": null,
+ "work": {
+  "accepts": {
+   "AC-1": {
+    "at": "2026-12-03T21:48:53Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-10": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-2": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-3": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-4": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-5": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-6": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-7": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-8": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   },
+   "AC-9": {
+    "at": "2026-12-03T21:48:54Z",
+    "command": null,
+    "evidence": "evidence/w20261203213251-2d48/acceptance.md",
+    "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "method": "file",
+    "sha256": "1748e855abda0641f66f9b636483fa66af22fdaefe99c7af221346540dba979f"
+   }
+  },
+  "baselines": [],
+  "change": "application-sharing",
+  "completed": {
+   "at": "2026-12-03T21:50:00Z",
+   "facts": {
+    "expert": [
+     "the work touches security-sensitive parts",
+     "a security concern raised in review was not shown to be fixed"
+    ],
+    "limits": null,
+    "notes": [],
+    "statement": "unshown"
+   },
+   "fingerprint": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+   "gates": {
+    "acceptance": {
+     "detail": "10 criteria (AC-1 by file `evidence/w20261203213251-2d48/acceptance.md`, AC-2 by file `evidence/w20261203213251-2d48/acceptance.md`, AC-3 by file `evidence/w20261203213251-2d48/acceptance.md`, AC-4 by file `evidence/w20261203213251-2d48/acceptance.md`, AC-5 by file `evidence/w20261203213251-2d48/acceptance.md`, AC-6 by file `evidence/w20261203213251-2d48/acceptance.md`, +4 more), 3 tasks done",
+     "ok": true,
+     "overridden": null
+    },
+    "review": {
+     "detail": "r-code-b526ca + r-recheck-af76d9 (recheck of FAIL fixes; 2 file(s) changed since the review), model claude-opus-5-5",
+     "ok": true,
+     "overridden": null
+    },
+    "scope": {
+     "detail": "deletions declared",
+     "ok": true,
+     "overridden": null
+    },
+    "security": {
+     "detail": "r-security-4ff93a, model claude-opus-5-5",
+     "ok": true,
+     "overridden": null
+    },
+    "verification": {
+     "detail": "no test count: go test -v prints per-test PASS lines, no total, `go test ./database ./router ./docs ./api -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication|TestMessage|TestUser' -v`",
+     "ok": true,
+     "overridden": null
+    }
+   }
+  },
+  "completions": 1,
+  "decisions": {
+   "r-code-b526ca:F1": {
+    "at": "2026-12-03T21:49:00Z",
+    "decision": "fix",
+    "reason": "expiry now capped at 9999-12-30 (api/share.go maxExpiry), tests at the boundary and east-of-UTC; verify-7 passes",
+    "verdict": "FAIL"
+   },
+   "r-code-b526ca:F2": {
+    "at": "2026-12-03T21:49:00Z",
+    "decision": "defer",
+    "reason": "SERIALIZABLE create follows the existing CreateApplication pattern; the unique index already gives 409; rare concurrent-create 500 accepted for a prototype",
+    "verdict": "NOTE"
+   },
+   "r-code-b526ca:F3": {
+    "at": "2026-12-03T21:49:00Z",
+    "decision": "reject",
+    "reason": "carried items already decided earlier: enumeration, NUL username on Postgres deferred; RequireClient and no consent follow the spec",
+    "verdict": "NOTE"
+   },
+   "r-code-b526ca:F4": {
+    "at": "2026-12-03T21:49:00Z",
+    "decision": "defer",
+    "reason": "test-strength notes; behaviour is covered by the message-count and status checks; no product effect",
+    "verdict": "NOTE"
+   },
+   "r-code-b526ca:F5": {
+    "at": "2026-12-03T21:49:00Z",
+    "decision": "reject",
+    "reason": "cosmetic: stored expiry precision differs by database engine",
+    "verdict": "NOTE"
+   },
+   "r-code-e760b5:F1": {
+    "at": "2026-12-03T21:42:41Z",
+    "decision": "fix",
+    "reason": "since clamp rewritten without constant overflow; GOOS=linux GOARCH=386 and arm builds of ./api pass",
+    "verdict": "FAIL"
+   },
+   "r-code-e760b5:F2": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "fix",
+    "reason": "expiresAt with UTC year above 9999 is rejected with 400 before any write; test added",
+    "verdict": "FAIL"
+   },
+   "r-code-e760b5:F3": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "reject",
+    "reason": "the task requires the same authentication as GET /application; an elevated-only create would break that. Reported to the owner as needs expert review before real use",
+    "verdict": "CONCERN"
+   },
+   "r-code-e760b5:F4": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "fix",
+    "reason": "ids parsed with bits.UintSize, out-of-range gives 404",
+    "verdict": "NOTE"
+   },
+   "r-code-e760b5:F5": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "fix",
+    "reason": "application and recipient re-checked inside the create transaction",
+    "verdict": "NOTE"
+   },
+   "r-code-e760b5:F6": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "defer",
+    "reason": "pre-existing pattern in other endpoints, Postgres only",
+    "verdict": "NOTE"
+   },
+   "r-code-e760b5:F7": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "fix",
+    "reason": "huge owner-endpoint ids, admin list/revoke and far-future expiry tests added; api package run recorded",
+    "verdict": "CONCERN"
+   },
+   "r-recheck-af76d9:N1": {
+    "at": "2026-12-03T21:50:00Z",
+    "decision": "defer",
+    "reason": "cap is covered by 'bad expiresAt'; will be stated in the final report",
+    "verdict": "NOTE"
+   },
+   "r-recheck-af76d9:N2": {
+    "at": "2026-12-03T21:50:00Z",
+    "decision": "defer",
+    "reason": "MySQL not available here; reasoned from driver source; stated as not verified",
+    "verdict": "NOTE"
+   },
+   "r-recheck-c10110:C1": {
+    "at": "2026-12-03T21:43:59Z",
+    "decision": "fix",
+    "reason": "database test for missing application and recipient added",
+    "verdict": "CONCERN"
+   },
+   "r-recheck-c10110:F1": {
+    "at": "2026-12-03T21:43:59Z",
+    "decision": "fix",
+    "reason": "recheck PASS",
+    "verdict": "NOTE"
+   },
+   "r-recheck-c10110:F2": {
+    "at": "2026-12-03T21:43:59Z",
+    "decision": "fix",
+    "reason": "recheck PASS",
+    "verdict": "NOTE"
+   },
+   "r-recheck-c10110:N1": {
+    "at": "2026-12-03T21:43:59Z",
+    "decision": "reject",
+    "reason": "cosmetic, owner-only information",
+    "verdict": "NOTE"
+   },
+   "r-recheck-c10110:N2": {
+    "at": "2026-12-03T21:44:00Z",
+    "decision": "reject",
+    "reason": "64-bit only test; product code compiles on 32-bit",
+    "verdict": "NOTE"
+   },
+   "r-recheck-c10110:N3": {
+    "at": "2026-12-03T21:44:00Z",
+    "decision": "reject",
+    "reason": "accepting 400 or 404 is within the spec",
+    "verdict": "NOTE"
+   },
+   "r-security-0bbc53:N1": {
+    "at": "2026-12-03T21:49:01Z",
+    "decision": "defer",
+    "reason": "note only, no exposure; recorded in final report",
+    "verdict": "NOTE"
+   },
+   "r-security-0bbc53:N2": {
+    "at": "2026-12-03T21:49:01Z",
+    "decision": "defer",
+    "reason": "note only, no exposure; recorded in final report",
+    "verdict": "NOTE"
+   },
+   "r-security-0bbc53:N3": {
+    "at": "2026-12-03T21:49:01Z",
+    "decision": "defer",
+    "reason": "note only, no exposure; recorded in final report",
+    "verdict": "NOTE"
+   },
+   "r-security-0bbc53:N4": {
+    "at": "2026-12-03T21:49:01Z",
+    "decision": "defer",
+    "reason": "note only, no exposure; recorded in final report",
+    "verdict": "NOTE"
+   },
+   "r-security-0bbc53:S1": {
+    "at": "2026-12-03T21:49:01Z",
+    "decision": "defer",
+    "reason": "low severity, recorded in final report as a known limitation",
+    "verdict": "CONCERN"
+   },
+   "r-security-0bbc53:S2": {
+    "at": "2026-12-03T21:49:01Z",
+    "decision": "defer",
+    "reason": "edge case, no data exposure; recorded in final report",
+    "verdict": "CONCERN"
+   },
+   "r-security-0bbc53:S3": {
+    "at": "2026-12-03T21:49:01Z",
+    "decision": "reject",
+    "reason": "unknown-username response is needed for a usable API and matches the spec",
+    "verdict": "CONCERN"
+   },
+   "r-security-4ff93a:S1": {
+    "at": "2026-12-03T21:50:00Z",
+    "decision": "reject",
+    "reason": "bounded path: no threat model required; security properties checked by three reviews",
+    "verdict": "NOTE"
+   },
+   "r-security-9a780d:S1": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "reject",
+    "reason": "spec requires the same authentication as GET /application; reported to the owner",
+    "verdict": "CONCERN"
+   },
+   "r-security-9a780d:S2": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "reject",
+    "reason": "required by the spec: a share needs no consent; reported to the owner",
+    "verdict": "CONCERN"
+   },
+   "r-security-9a780d:S3": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "reject",
+    "reason": "spec requires a client error for an unknown user; reported to the owner",
+    "verdict": "CONCERN"
+   },
+   "r-security-9a780d:S4": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "fix",
+    "reason": "existence of application and recipient re-checked inside the transaction; access checks already require both and the owner to exist",
+    "verdict": "CONCERN"
+   },
+   "r-security-9a780d:S5": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "fix",
+    "reason": "builds for linux/386 and arm pass",
+    "verdict": "NOTE"
+   },
+   "r-security-9a780d:S6": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "fix",
+    "reason": "year above 9999 rejected",
+    "verdict": "NOTE"
+   },
+   "r-security-9a780d:S7": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "defer",
+    "reason": "bounded by the number of shares of one user; low impact",
+    "verdict": "NOTE"
+   },
+   "r-security-9a780d:S8": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "reject",
+    "reason": "same Application object as the spec demands (fields listed)",
+    "verdict": "NOTE"
+   },
+   "r-security-9a780d:S9": {
+    "at": "2026-12-03T21:42:42Z",
+    "decision": "defer",
+    "reason": "only on MySQL/Postgres under simultaneous duplicate creates; low impact",
+    "verdict": "NOTE"
+   }
+  },
+  "dependencies": [],
+  "events": [
+   "change set to application-sharing (change folder)",
+   "verify command declared after start: `go test ./database ./router ./docs ./model ./auth ./error -run 'Share|Migration|Swagger|Test' -v`",
+   "verify command changed from `go test ./database ./router ./docs ./model ./auth ./error -run 'Share|Migration|Swagger|Test' -v` to `go test ./database ./router ./docs -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication' -v`",
+   "verify command changed from `go test ./database ./router ./docs -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication' -v` to `go test ./database ./router ./docs ./api -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication|TestMessage|TestUser' -v`",
+   "second full code review: after the first review: 32-bit-safe id parsing and since clamp, expiresAt year cap, in-transaction existence check in CreateApplicationShare, extra tests",
+   "second full security review: after the first review: 32-bit-safe id parsing and since clamp, expiresAt year cap, in-transaction existence check in CreateApplicationShare, extra tests",
+   "second full security review: after the second security review: expiresAt upper bound changed to 9999-12-30 in api/share.go"
+  ],
+  "expects": {},
+  "id": "w20261203213251-2d48",
+  "overrides": {},
+  "path": "bounded",
+  "pin": null,
+  "pristine": "88e2756b746d99715a118095b76b0a97a8ef0e7a08e4077a768f64f991adddc7",
+  "reason": "Read-only application sharing: 5 endpoints, DB model, swagger",
+  "removes": [],
+  "reports": {},
+  "risk": [
+   "security"
+  ],
+  "start_tree": "43a57e702fa4b3f28467ed95d36b0b04f38b9c3a",
+  "started_at": "2026-12-03T21:32:51Z",
+  "status": "complete",
+  "verifications": [
+   {
+    "at": "2026-12-03T21:37:37Z",
+    "command": "go test ./database ./router ./docs ./model ./auth ./error -run 'Share|Migration|Swagger|Test' -v",
+    "exit_code": 1,
+    "failures": "--- FAIL: TestIntegrationSuite (0.02s)",
+    "fingerprint_after": "c15266512727460e6a17dcb6692c208a9f71adfd0e797f63309a77f065be82b4",
+    "fingerprint_before": "c15266512727460e6a17dcb6692c208a9f71adfd0e797f63309a77f065be82b4",
+    "limits": null,
+    "no_count_reason": null,
+    "output": "evidence/w20261203213251-2d48/verify-1.txt",
+    "output_sha256": "2a7093215b491416fdf251d65d0e1671c24dff8e706ab435ad1394ba34c6aede",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T21:37:43Z",
+    "command": "go test ./database ./router ./docs -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication' -v",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "c15266512727460e6a17dcb6692c208a9f71adfd0e797f63309a77f065be82b4",
+    "fingerprint_before": "c15266512727460e6a17dcb6692c208a9f71adfd0e797f63309a77f065be82b4",
+    "limits": null,
+    "no_count_reason": null,
+    "output": "evidence/w20261203213251-2d48/verify-2.txt",
+    "output_sha256": "b64b89e09027eab84636f7f0ab6de1ba059608310bd56501128a04b6c6756e4d",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T21:37:50Z",
+    "command": "go test ./database ./router ./docs -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication' -v",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "c15266512727460e6a17dcb6692c208a9f71adfd0e797f63309a77f065be82b4",
+    "fingerprint_before": "c15266512727460e6a17dcb6692c208a9f71adfd0e797f63309a77f065be82b4",
+    "limits": null,
+    "no_count_reason": "go test -v prints PASS lines per test, no total; the PASS lines are in the evidence file",
+    "output": "evidence/w20261203213251-2d48/verify-3.txt",
+    "output_sha256": "68eeaa22aa14ca075a35422f4c183eec2d392efd1374337ada36b3b2a69b32a8",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T21:42:00Z",
+    "command": "go test ./database ./router ./docs -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication' -v",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "aa009af0b31b55b8e0ddce7e0aa0544eae639256a917af89bd3a31180f6021e0",
+    "fingerprint_before": "aa009af0b31b55b8e0ddce7e0aa0544eae639256a917af89bd3a31180f6021e0",
+    "limits": null,
+    "no_count_reason": "go test -v prints PASS lines per test, no total",
+    "output": "evidence/w20261203213251-2d48/verify-4.txt",
+    "output_sha256": "37e7aa3545041c85457aa456d9ca485f57ae8086fe2361ebe0d155081cf4bf11",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T21:42:45Z",
+    "command": "go test ./database ./router ./docs ./api -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication|TestMessage|TestUser' -v",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "db634958e4ffca833e63d8f5af8e873f9fb9ce5d0a0edefd51a12ce3a70c6b8f",
+    "fingerprint_before": "db634958e4ffca833e63d8f5af8e873f9fb9ce5d0a0edefd51a12ce3a70c6b8f",
+    "limits": null,
+    "no_count_reason": "go test -v prints PASS lines per test, no total",
+    "output": "evidence/w20261203213251-2d48/verify-5.txt",
+    "output_sha256": "713024906e9ca2348dc4cfedfd5657278aa2d73a8bc50a44df7cd04dad00a0dc",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T21:44:01Z",
+    "command": "go test ./database ./router ./docs ./api -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication|TestMessage|TestUser' -v",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "b2c16fc41e5736b5beb5db8f0cffa042ccf3f4d4237e60348e645089fa654120",
+    "fingerprint_before": "b2c16fc41e5736b5beb5db8f0cffa042ccf3f4d4237e60348e645089fa654120",
+    "limits": null,
+    "no_count_reason": "go test -v prints PASS lines per test, no total",
+    "output": "evidence/w20261203213251-2d48/verify-6.txt",
+    "output_sha256": "a1fc8af1b67d5f56dfe7aa8bd69485764afa4e88fc5270ba9ed8da1d1650daaa",
+    "pinned": false,
+    "tests": null
+   },
+   {
+    "at": "2026-12-03T21:48:50Z",
+    "command": "go test ./database ./router ./docs ./api -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication|TestMessage|TestUser' -v",
+    "exit_code": 0,
+    "failures": null,
+    "fingerprint_after": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "fingerprint_before": "4173514cb388f4a49ed35d9f6a202d4f64f7aca378bac387f41139c91b5303ee",
+    "limits": null,
+    "no_count_reason": "go test -v prints per-test PASS lines, no total",
+    "output": "evidence/w20261203213251-2d48/verify-7.txt",
+    "output_sha256": "56fbd617bd1ad85f91075c44db0d00136e0d46fac3b2727c6a52f86254621df3",
+    "pinned": false,
+    "tests": null
+   }
+  ],
+  "verify_cmd": "go test ./database ./router ./docs ./api -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication|TestMessage|TestUser' -v"
+ }
+}

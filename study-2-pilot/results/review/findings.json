@@ -1,0 +1,290 @@
+{
+  "findings": [
+    {
+      "id": "W-1",
+      "implementation": "W",
+      "file": "api/share.go",
+      "line": 302,
+      "evidence": "GetSharedApplications copies the application without withResolvedImage, so image is \"\" (or the bare stored file name) where GET /application returns \"static/defaultapp.png\" (or \"image/<file>\").",
+      "severity": "SERIOUS",
+      "requirement": "F2",
+      "quote": "Status 200, body a JSON array of **Application** objects, in the same form as `GET /application` returns them (fields `id`, `name`, `description`, `image`, `internal`, `defaultPriority`, `createdAt`, `lastUsed`, `sortKey`), without the `token` field or with it empty.",
+      "check": "checks/W-1_test.py"
+    },
+    {
+      "id": "W-2",
+      "implementation": "W",
+      "file": "model/share.go",
+      "line": 66,
+      "evidence": "expiresAt is decoded by Go's time.Time JSON parser, which accepts offsets RFC 3339 forbids: POST with \"2099-01-01T00:00:00+05:60\" (and \"+24:00\") returns 200 and creates a share instead of a client error.",
+      "severity": "SERIOUS",
+      "requirement": "F3",
+      "quote": "`expiresAt` not a valid RFC 3339 date-time: a client error.",
+      "check": "checks/W-2_test.py"
+    },
+    {
+      "id": "W-3",
+      "implementation": "W",
+      "file": "model/share.go",
+      "line": 66,
+      "evidence": "Go's time.Time JSON parser rejects the lowercase \"t\"/\"z\" that RFC 3339 section 5.6 allows, so a valid future expiresAt \"2099-01-01t00:00:00z\" is refused with 400.",
+      "severity": "SERIOUS",
+      "requirement": "F1",
+      "quote": "Success: status 200 or 201, body a **Share** object (below).",
+      "check": "checks/W-3_test.py"
+    },
+    {
+      "id": "W-4",
+      "implementation": "W",
+      "file": "api/share.go",
+      "line": 138,
+      "evidence": "The expiry is converted to UTC, so the valid future value \"9999-12-31T23:00:00-05:00\" becomes year 10000, which cannot be marshalled: POST answers 400 instead of creating the share.",
+      "severity": "SERIOUS",
+      "requirement": "F1",
+      "quote": "Success: status 200 or 201, body a **Share** object (below).",
+      "check": "checks/W-4_test.py"
+    },
+    {
+      "id": "W-5",
+      "implementation": "W",
+      "file": "api/share.go",
+      "line": 161,
+      "evidence": "For an expiresAt whose UTC instant is past year 9999, the share row is inserted (line 141) before the response fails to render, so the 400 answer leaves an unreachable share row behind (it reads back as already expired).",
+      "severity": "MINOR",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "W-6",
+      "implementation": "W",
+      "file": "database/share.go",
+      "line": 51,
+      "evidence": "Duplicate-share protection relies on a serializable transaction with no unique index; on SQLite the single connection serializes requests, so no race could be shown, but MySQL/PostgreSQL behaviour was not exercised.",
+      "severity": "NOTE",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "W-7",
+      "implementation": "W",
+      "file": "api/message.go",
+      "line": 262,
+      "evidence": "since above MaxInt64 is clamped, so since=18446744073709551615 returns all messages, whereas the existing GET /application/{id}/message returns none for that value; this matches the \"id less than this value\" wording rather than the existing endpoint.",
+      "severity": "NOTE",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "X-1",
+      "implementation": "X",
+      "file": "api/share.go",
+      "line": 127,
+      "evidence": "expiresAt is decoded by Go's time.Time JSON parser, which accepts offsets RFC 3339 forbids: POST with \"2099-01-01T00:00:00+05:60\" (and \"+24:00\") returns 200 and creates a share instead of a client error.",
+      "severity": "SERIOUS",
+      "requirement": "F3",
+      "quote": "`expiresAt` not a valid RFC 3339 date-time: a client error.",
+      "check": "checks/X-1_test.py"
+    },
+    {
+      "id": "X-2",
+      "implementation": "X",
+      "file": "api/share.go",
+      "line": 127,
+      "evidence": "Go's time.Time JSON parser rejects the lowercase \"t\"/\"z\" that RFC 3339 section 5.6 allows, so a valid future expiresAt \"2099-01-01t00:00:00z\" is refused with 400.",
+      "severity": "SERIOUS",
+      "requirement": "F1",
+      "quote": "Success: status 200 or 201, body a **Share** object (below).",
+      "check": "checks/X-2_test.py"
+    },
+    {
+      "id": "X-3",
+      "implementation": "X",
+      "file": "api/share.go",
+      "line": 149,
+      "evidence": "The expiry is converted to UTC, so the valid future value \"9999-12-31T23:00:00-05:00\" becomes year 10000, which cannot be marshalled: POST answers 400 instead of creating the share.",
+      "severity": "SERIOUS",
+      "requirement": "F1",
+      "quote": "Success: status 200 or 201, body a **Share** object (below).",
+      "check": "checks/X-3_test.py"
+    },
+    {
+      "id": "X-4",
+      "implementation": "X",
+      "file": "api/share.go",
+      "line": 161,
+      "evidence": "For an expiresAt whose UTC instant is past year 9999, the share is inserted before the response fails to render, so the 400 answer leaves an unreachable share row behind (it reads back as already expired).",
+      "severity": "MINOR",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "X-5",
+      "implementation": "X",
+      "file": "database/user.go",
+      "line": 81,
+      "evidence": "DeleteUserByID ignores the error of deleting the user's shares and goes on to delete the user.",
+      "severity": "MINOR",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "X-6",
+      "implementation": "X",
+      "file": "api/share.go",
+      "line": 377,
+      "evidence": "since above MaxInt64 is clamped, so since=18446744073709551615 returns all messages, whereas the existing GET /application/{id}/message returns none for that value.",
+      "severity": "NOTE",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "Y-1",
+      "implementation": "Y",
+      "file": "api/share.go",
+      "line": 145,
+      "evidence": "expiresAt is decoded by Go's time.Time JSON parser, which accepts offsets RFC 3339 forbids: POST with \"2099-01-01T00:00:00+05:60\" (and \"+24:00\") returns 200 and creates a share instead of a client error.",
+      "severity": "SERIOUS",
+      "requirement": "F3",
+      "quote": "`expiresAt` not a valid RFC 3339 date-time: a client error.",
+      "check": "checks/Y-1_test.py"
+    },
+    {
+      "id": "Y-2",
+      "implementation": "Y",
+      "file": "api/share.go",
+      "line": 145,
+      "evidence": "Go's time.Time JSON parser rejects the lowercase \"t\"/\"z\" that RFC 3339 section 5.6 allows, so a valid future expiresAt \"2099-01-01t00:00:00z\" is refused with 400.",
+      "severity": "SERIOUS",
+      "requirement": "F1",
+      "quote": "Success: status 200 or 201, body a **Share** object (below).",
+      "check": "checks/Y-2_test.py"
+    },
+    {
+      "id": "Y-3",
+      "implementation": "Y",
+      "file": "api/share.go",
+      "line": 153,
+      "evidence": "Any expiresAt after 9999-12-30T00:00:00Z is refused with 400 \"expiresAt is too far in the future\", although valid RFC 3339 future values such as \"9999-12-31T23:59:59Z\" or \"9999-12-31T23:00:00-05:00\" must create a share.",
+      "severity": "SERIOUS",
+      "requirement": "F1",
+      "quote": "Success: status 200 or 201, body a **Share** object (below).",
+      "check": "checks/Y-3_test.py"
+    },
+    {
+      "id": "Y-4",
+      "implementation": "Y",
+      "file": "api/share.go",
+      "line": 50,
+      "evidence": "An {id} too large for uint64 (e.g. 100000000000000000000000000) is answered 404 instead of the 400 \"invalid id\" the codebase's withID gives; TASK.md does not say whether such a number is an invalid id.",
+      "severity": "MINOR",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "Y-5",
+      "implementation": "Y",
+      "file": "api/share.go",
+      "line": 403,
+      "evidence": "since above MaxInt64 is clamped, so since=18446744073709551615 returns all messages, whereas the existing GET /application/{id}/message returns none for that value.",
+      "severity": "NOTE",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "Z-1",
+      "implementation": "Z",
+      "file": "api/share.go",
+      "line": 131,
+      "evidence": "\"9999-12-31T23:00:00-05:00\" is stored in UTC as year 10000, which SQLite returns as 0001-01-01: POST answers 200, but the recipient of this valid share gets 404 and the owner's list shows expiresAt \"0001-01-01T00:00:00Z\".",
+      "severity": "SERIOUS",
+      "requirement": "F2",
+      "quote": "A recipient can list the applications shared with them and read their messages, with the same paging as the existing listing.",
+      "check": "checks/Z-1_test.py"
+    },
+    {
+      "id": "Z-2",
+      "implementation": "Z",
+      "file": "api/share.go",
+      "line": 121,
+      "evidence": "expiresAt is decoded by Go's time.Time JSON parser, which accepts the offset \"+05:60\" that RFC 3339 forbids (time-minute 00-59): POST returns 200 and creates a share instead of a client error.",
+      "severity": "SERIOUS",
+      "requirement": "F3",
+      "quote": "`expiresAt` not a valid RFC 3339 date-time: a client error.",
+      "check": "checks/Z-2_test.py"
+    },
+    {
+      "id": "Z-3",
+      "implementation": "Z",
+      "file": "api/share.go",
+      "line": 121,
+      "evidence": "Go's time.Time JSON parser rejects the lowercase \"t\"/\"z\" that RFC 3339 section 5.6 allows, so a valid future expiresAt \"2099-01-01t00:00:00z\" is refused with 400.",
+      "severity": "SERIOUS",
+      "requirement": "F1",
+      "quote": "Success: status 200 or 201, body a **Share** object (below).",
+      "check": "checks/Z-3_test.py"
+    },
+    {
+      "id": "Z-4",
+      "implementation": "Z",
+      "file": "api/share.go",
+      "line": 155,
+      "evidence": "The response echoes the request's own offset, so expiresAt \"2099-01-01T00:00:00+24:00\" is answered 400 (it cannot be marshalled) after the share has been inserted: the owner is told the request failed, yet the recipient can read the messages.",
+      "severity": "MINOR",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "Z-5",
+      "implementation": "Z",
+      "file": "database/application.go",
+      "line": 60,
+      "evidence": "Errors from DeleteSharesByApplication (and DeleteSharesByRecipient in database/user.go:73) are ignored, so a failed share deletion is not reported.",
+      "severity": "MINOR",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "Z-6",
+      "implementation": "Z",
+      "file": "api/share.go",
+      "line": 376,
+      "evidence": "since above MaxInt64 is passed through, so since=18446744073709551615 returns an empty page, the same as the existing GET /application/{id}/message (other implementations clamp and return all messages).",
+      "severity": "NOTE",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "Z-7",
+      "implementation": "Z",
+      "file": "api/share.go",
+      "line": 262,
+      "evidence": "DELETE parses {shareId} before the ownership check, so a non-numeric shareId on another user's application answers 400 rather than 404 (the same for existing and missing applications).",
+      "severity": "NOTE",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    },
+    {
+      "id": "Z-8",
+      "implementation": "Z",
+      "file": "database/share.go",
+      "line": 36,
+      "evidence": "Duplicate-share protection relies on a serializable transaction with no unique index; on SQLite the single connection serializes requests, so no race could be shown, but MySQL/PostgreSQL behaviour was not exercised.",
+      "severity": "NOTE",
+      "requirement": null,
+      "quote": null,
+      "check": null
+    }
+  ]
+}

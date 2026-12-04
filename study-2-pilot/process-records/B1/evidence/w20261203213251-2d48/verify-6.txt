@@ -1,0 +1,349 @@
+dh verify
+command: go test ./database ./router ./docs ./api -run 'TestShare|TestSharesOn|Migration|Swagger|TestDatabase|TestApplication|TestMessage|TestUser' -v
+exit code: 0
+tests counted: none reported
+fingerprint before: b2c16fc41e5736b5beb5db8f0cffa042ccf3f4d4237e60348e645089fa654120
+fingerprint after: b2c16fc41e5736b5beb5db8f0cffa042ccf3f4d4237e60348e645089fa654120
+time: 2026-12-03T21:44:01Z
+--- output ---
+=== RUN   TestDatabaseSuite
+=== RUN   TestDatabaseSuite/TestApplication
+=== RUN   TestDatabaseSuite/TestCleanupExpiredClients
+=== RUN   TestDatabaseSuite/TestClient
+=== RUN   TestDatabaseSuite/TestClientExpiresAtMemoization
+=== RUN   TestDatabaseSuite/TestClientSelectHidesExpired
+=== RUN   TestDatabaseSuite/TestDeleteAppDeletesMessages
+=== RUN   TestDatabaseSuite/TestDeleteUserDeletesApplicationsAndClientsAndPluginConfs
+=== RUN   TestDatabaseSuite/TestGetMessagesSince
+=== RUN   TestDatabaseSuite/TestMessage
+=== RUN   TestDatabaseSuite/TestPing_onClosedDB
+=== RUN   TestDatabaseSuite/TestPing_onValidDB
+=== RUN   TestDatabaseSuite/TestPluginConf
+=== RUN   TestDatabaseSuite/TestUser
+=== RUN   TestDatabaseSuite/TestUserPlugins
+--- PASS: TestDatabaseSuite (0.33s)
+    --- PASS: TestDatabaseSuite/TestApplication (0.01s)
+    --- PASS: TestDatabaseSuite/TestCleanupExpiredClients (0.01s)
+    --- PASS: TestDatabaseSuite/TestClient (0.01s)
+    --- PASS: TestDatabaseSuite/TestClientExpiresAtMemoization (0.01s)
+    --- PASS: TestDatabaseSuite/TestClientSelectHidesExpired (0.01s)
+    --- PASS: TestDatabaseSuite/TestDeleteAppDeletesMessages (0.01s)
+    --- PASS: TestDatabaseSuite/TestDeleteUserDeletesApplicationsAndClientsAndPluginConfs (0.01s)
+    --- PASS: TestDatabaseSuite/TestGetMessagesSince (0.22s)
+    --- PASS: TestDatabaseSuite/TestMessage (0.01s)
+    --- PASS: TestDatabaseSuite/TestPing_onClosedDB (0.01s)
+    --- PASS: TestDatabaseSuite/TestPing_onValidDB (0.01s)
+    --- PASS: TestDatabaseSuite/TestPluginConf (0.01s)
+    --- PASS: TestDatabaseSuite/TestUser (0.01s)
+    --- PASS: TestDatabaseSuite/TestUserPlugins (0.01s)
+=== RUN   TestMigration
+=== RUN   TestMigration/TestMigration
+--- PASS: TestMigration (0.00s)
+    --- PASS: TestMigration/TestMigration (0.00s)
+=== RUN   TestSharesOnExistingDatabase
+--- PASS: TestSharesOnExistingDatabase (0.01s)
+PASS
+ok  	github.com/gotify/server/v3/database	0.728s
+=== RUN   TestShareLifecycle
+{"level":"info","status":200,"duration":"4.176125ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"3.278541ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"3.16575ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"2.207458ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.643875ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.633333ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.653958ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.671375ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/99999/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":401,"duration":"3.541µs","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: you need to provide a valid access token or user credentials to access this api","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.705875ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.596167ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.562625ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.545ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.564125ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.563042ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: expiresAt must be in the future","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.564458ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: cannot share an application with yourself","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.629834ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: user does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.586125ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.563791ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.583875ms","ip":"192.0.2.1","method":"POST","path":"/application/424242/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.505959ms","ip":"192.0.2.1","method":"GET","path":"/application/18446744073709551615/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.546458ms","ip":"192.0.2.1","method":"POST","path":"/application/18446744073709551615/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.549375ms","ip":"192.0.2.1","method":"DELETE","path":"/application/18446744073709551615/share/1","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.5565ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/18446744073709551615","errors":"Error #01: share does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.557208ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/abc","errors":"Error #01: invalid share id","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.55725ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: expiresAt is too far in the future","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.674042ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.559166ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.55675ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.613833ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.546083ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.572041ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.549125ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.675667ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":409,"duration":"1.55525ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application is already shared with this user","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.55775ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.543583ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.56125ms","ip":"192.0.2.1","method":"GET","path":"/shared/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.645083ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?limit=2","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.590042ms","ip":"192.0.2.1","method":"GET","path":"//shared/application/1/message?limit=2&since=4","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.641125ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?limit=0","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.539459ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?limit=201","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.523084ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?limit=x","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.560458ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?since=-1","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.517708ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?since=x","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.597791ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message?since=18446744073709551615","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.552667ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/18446744073709551615/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.524ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/abc/message","errors":"Error #01: invalid id","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.575459ms","ip":"192.0.2.1","method":"PUT","path":"/application/1","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.560167ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.576417ms","ip":"192.0.2.1","method":"PUT","path":"/application/1/security","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.572333ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/image","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.56425ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/message","errors":"Error #01: application does not exists","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.559459ms","ip":"192.0.2.1","method":"GET","path":"/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.546292ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.550833ms","ip":"192.0.2.1","method":"GET","path":"/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.556125ms","ip":"192.0.2.1","method":"GET","path":"/message","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.589417ms","ip":"192.0.2.1","method":"DELETE","path":"/message","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"1.571333ms","ip":"192.0.2.1","method":"POST","path":"/message","errors":"Error #01: appid not found","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.52325ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/2","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.579083ms","ip":"192.0.2.1","method":"DELETE","path":"/application/2/share/2","errors":"Error #01: share does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.580208ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/2","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.548333ms","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/2","errors":"Error #01: share does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.511875ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.558583ms","ip":"192.0.2.1","method":"GET","path":"/shared/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+--- PASS: TestShareLifecycle (0.11s)
+=== RUN   TestShareCleanup
+{"level":"info","status":200,"duration":"3.063167ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"3.105042ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.594167ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.65625ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.578833ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.541833ms","ip":"192.0.2.1","method":"GET","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"3.112291ms","ip":"192.0.2.1","method":"POST","path":"/user","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.54075ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.68425ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"1.631583ms","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.549709ms","ip":"192.0.2.1","method":"GET","path":"/shared/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.633916ms","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.694083ms","ip":"192.0.2.1","method":"POST","path":"/application","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"1.59225ms","ip":"192.0.2.1","method":"POST","path":"/application/2/share","time":"2026-12-03T22:42:44+01:00","message":"HTTP"}
+--- PASS: TestShareCleanup (0.03s)
+PASS
+ok  	github.com/gotify/server/v3/router	(cached)
+testing: warning: no tests to run
+PASS
+ok  	github.com/gotify/server/v3/docs	(cached) [no tests to run]
+=== RUN   TestApplicationSuite
+=== RUN   TestApplicationSuite/Test_CreateApplication_expectBadRequestOnEmptyName
+=== RUN   TestApplicationSuite/Test_CreateApplication_ignoresReadOnlyPropertiesInParams
+=== RUN   TestApplicationSuite/Test_CreateApplication_mapAllParameters
+=== RUN   TestApplicationSuite/Test_CreateApplication_onlyRequiredParameters
+=== RUN   TestApplicationSuite/Test_CreateApplication_returnsApplicationWithID
+=== RUN   TestApplicationSuite/Test_CreateApplication_withExistingToken
+=== RUN   TestApplicationSuite/Test_DeleteApplication
+=== RUN   TestApplicationSuite/Test_DeleteApplication_expectNotFound
+=== RUN   TestApplicationSuite/Test_DeleteApplication_expectNotFoundOnCurrentUserIsNotOwner
+=== RUN   TestApplicationSuite/Test_DeleteApplication_internal_expectBadRequest
+=== RUN   TestApplicationSuite/Test_GetApplications
+=== RUN   TestApplicationSuite/Test_GetApplications_WithImage
+=== RUN   TestApplicationSuite/Test_RemoveAppImage_expectNotFound
+=== RUN   TestApplicationSuite/Test_RemoveAppImage_expectSuccess
+=== RUN   TestApplicationSuite/Test_RemoveAppImage_noCustomizedImage
+=== RUN   TestApplicationSuite/Test_Sorting
+=== RUN   TestApplicationSuite/Test_UpdateApplicationDefaultPriority_expectSuccess
+=== RUN   TestApplicationSuite/Test_UpdateApplicationNameAndDescription_expectSuccess
+=== RUN   TestApplicationSuite/Test_UpdateApplicationName_expectSuccess
+=== RUN   TestApplicationSuite/Test_UpdateApplicationSecurity_expectNotFoundOnCurrentUserIsNotOwner
+=== RUN   TestApplicationSuite/Test_UpdateApplicationSecurity_isNoOpIfNilAction
+=== RUN   TestApplicationSuite/Test_UpdateApplicationSecurity_regenerateToken
+=== RUN   TestApplicationSuite/Test_UpdateApplication_WithMissingAttributes_expectBadRequest
+=== RUN   TestApplicationSuite/Test_UpdateApplication_WithoutPermission_expectNotFound
+=== RUN   TestApplicationSuite/Test_UpdateApplication_duplicateSortKey
+{"level":"warn","component":"gorm","time":"2026-12-03T22:42:44+01:00","message":"/Users/operator/Projects/dhx-ws-2/database/application.go:82 duplicated key not allowed\n[0.030ms] [rows:0] UPDATE `applications` SET `token`=\"app2\",`user_id`=5,`name`=\"new_name\",`description`=\"\",`internal`=false,`image`=\"\",`default_priority`=0,`created_at`=\"2020-01-01 00:00:00\",`last_used`=NULL,`sort_key`=\"a0\" WHERE `id` = 2"}
+=== RUN   TestApplicationSuite/Test_UpdateApplication_expectNotFound
+=== RUN   TestApplicationSuite/Test_UpdateApplication_preservesImageAndSortKey
+=== RUN   TestApplicationSuite/Test_UpdateApplication_setEmptyDescription
+=== RUN   TestApplicationSuite/Test_UploadAppImage_NoImageProvided_expectBadRequest
+=== RUN   TestApplicationSuite/Test_UploadAppImage_OtherErrors_expectServerError
+=== RUN   TestApplicationSuite/Test_UploadAppImage_WithHtmlFileHavingImageHeader
+=== RUN   TestApplicationSuite/Test_UploadAppImage_WithImageFile_DeleteExstingImage
+=== RUN   TestApplicationSuite/Test_UploadAppImage_WithImageFile_expectSuccess
+=== RUN   TestApplicationSuite/Test_UploadAppImage_WithTextFile_expectBadRequest
+=== RUN   TestApplicationSuite/Test_UploadAppImage_expectNotFound
+=== RUN   TestApplicationSuite/Test_ensureApplicationHasCorrectJsonRepresentation
+--- PASS: TestApplicationSuite (0.03s)
+    --- PASS: TestApplicationSuite/Test_CreateApplication_expectBadRequestOnEmptyName (0.00s)
+    --- PASS: TestApplicationSuite/Test_CreateApplication_ignoresReadOnlyPropertiesInParams (0.00s)
+    --- PASS: TestApplicationSuite/Test_CreateApplication_mapAllParameters (0.00s)
+    --- PASS: TestApplicationSuite/Test_CreateApplication_onlyRequiredParameters (0.00s)
+    --- PASS: TestApplicationSuite/Test_CreateApplication_returnsApplicationWithID (0.00s)
+    --- PASS: TestApplicationSuite/Test_CreateApplication_withExistingToken (0.00s)
+    --- PASS: TestApplicationSuite/Test_DeleteApplication (0.00s)
+    --- PASS: TestApplicationSuite/Test_DeleteApplication_expectNotFound (0.00s)
+    --- PASS: TestApplicationSuite/Test_DeleteApplication_expectNotFoundOnCurrentUserIsNotOwner (0.00s)
+    --- PASS: TestApplicationSuite/Test_DeleteApplication_internal_expectBadRequest (0.00s)
+    --- PASS: TestApplicationSuite/Test_GetApplications (0.00s)
+    --- PASS: TestApplicationSuite/Test_GetApplications_WithImage (0.00s)
+    --- PASS: TestApplicationSuite/Test_RemoveAppImage_expectNotFound (0.00s)
+    --- PASS: TestApplicationSuite/Test_RemoveAppImage_expectSuccess (0.00s)
+    --- PASS: TestApplicationSuite/Test_RemoveAppImage_noCustomizedImage (0.00s)
+    --- PASS: TestApplicationSuite/Test_Sorting (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplicationDefaultPriority_expectSuccess (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplicationNameAndDescription_expectSuccess (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplicationName_expectSuccess (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplicationSecurity_expectNotFoundOnCurrentUserIsNotOwner (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplicationSecurity_isNoOpIfNilAction (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplicationSecurity_regenerateToken (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplication_WithMissingAttributes_expectBadRequest (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplication_WithoutPermission_expectNotFound (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplication_duplicateSortKey (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplication_expectNotFound (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplication_preservesImageAndSortKey (0.00s)
+    --- PASS: TestApplicationSuite/Test_UpdateApplication_setEmptyDescription (0.00s)
+    --- PASS: TestApplicationSuite/Test_UploadAppImage_NoImageProvided_expectBadRequest (0.00s)
+    --- PASS: TestApplicationSuite/Test_UploadAppImage_OtherErrors_expectServerError (0.00s)
+    --- PASS: TestApplicationSuite/Test_UploadAppImage_WithHtmlFileHavingImageHeader (0.00s)
+    --- PASS: TestApplicationSuite/Test_UploadAppImage_WithImageFile_DeleteExstingImage (0.00s)
+    --- PASS: TestApplicationSuite/Test_UploadAppImage_WithImageFile_expectSuccess (0.00s)
+    --- PASS: TestApplicationSuite/Test_UploadAppImage_WithTextFile_expectBadRequest (0.00s)
+    --- PASS: TestApplicationSuite/Test_UploadAppImage_expectNotFound (0.00s)
+    --- PASS: TestApplicationSuite/Test_ensureApplicationHasCorrectJsonRepresentation (0.00s)
+=== RUN   TestMessageSuite
+=== RUN   TestMessageSuite/Test_CreateMessage_IgnoreID
+=== RUN   TestMessageSuite/Test_CreateMessage_WithBlankTitle
+=== RUN   TestMessageSuite/Test_CreateMessage_WithDefaultPriority
+=== RUN   TestMessageSuite/Test_CreateMessage_WithExtras
+=== RUN   TestMessageSuite/Test_CreateMessage_WithTitle
+=== RUN   TestMessageSuite/Test_CreateMessage_WithoutTitle
+=== RUN   TestMessageSuite/Test_CreateMessage_appToken_ignoresBodyAppId
+=== RUN   TestMessageSuite/Test_CreateMessage_basicAuth_usesBodyAppId
+=== RUN   TestMessageSuite/Test_CreateMessage_clientToken_appNotOwned_400
+=== RUN   TestMessageSuite/Test_CreateMessage_clientToken_missingAppId_400
+=== RUN   TestMessageSuite/Test_CreateMessage_clientToken_unknownAppId_400
+=== RUN   TestMessageSuite/Test_CreateMessage_clientToken_usesBodyAppId
+=== RUN   TestMessageSuite/Test_CreateMessage_failWhenNoMessage
+=== RUN   TestMessageSuite/Test_CreateMessage_failWhenPriorityNotNumber
+=== RUN   TestMessageSuite/Test_CreateMessage_onFormData
+=== RUN   TestMessageSuite/Test_CreateMessage_onJson_allParams
+=== RUN   TestMessageSuite/Test_CreateMessage_onQueryData
+=== RUN   TestMessageSuite/Test_DeleteMessage
+=== RUN   TestMessageSuite/Test_DeleteMessageWithID
+=== RUN   TestMessageSuite/Test_DeleteMessageWithToken_notExistingID
+=== RUN   TestMessageSuite/Test_DeleteMessageWithToken_notOwner
+=== RUN   TestMessageSuite/Test_DeleteMessage_existingIDButNotOwner
+=== RUN   TestMessageSuite/Test_DeleteMessage_invalidID
+=== RUN   TestMessageSuite/Test_DeleteMessage_notExistingID
+=== RUN   TestMessageSuite/Test_DeleteMessages
+=== RUN   TestMessageSuite/Test_GetMessages
+=== RUN   TestMessageSuite/Test_GetMessagesWithToken
+=== RUN   TestMessageSuite/Test_GetMessagesWithToken_InvalidLimit_BadRequest
+=== RUN   TestMessageSuite/Test_GetMessagesWithToken_WithLimit_ReturnsNext
+=== RUN   TestMessageSuite/Test_GetMessagesWithToken_WithLimit_WithSince_ReturnsNext
+=== RUN   TestMessageSuite/Test_GetMessagesWithToken_withWrongUser_expectNotFound
+=== RUN   TestMessageSuite/Test_GetMessages_BadRequestOnInvalidLimit
+=== RUN   TestMessageSuite/Test_GetMessages_BadRequestOnInvalidLimit_Negative
+=== RUN   TestMessageSuite/Test_GetMessages_WithLimit_ReturnsNext
+=== RUN   TestMessageSuite/Test_GetMessages_WithLimit_WithSince_ReturnsNext
+=== RUN   TestMessageSuite/Test_ensureCorrectJsonRepresentation
+--- PASS: TestMessageSuite (0.03s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_IgnoreID (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_WithBlankTitle (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_WithDefaultPriority (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_WithExtras (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_WithTitle (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_WithoutTitle (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_appToken_ignoresBodyAppId (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_basicAuth_usesBodyAppId (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_clientToken_appNotOwned_400 (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_clientToken_missingAppId_400 (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_clientToken_unknownAppId_400 (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_clientToken_usesBodyAppId (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_failWhenNoMessage (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_failWhenPriorityNotNumber (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_onFormData (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_onJson_allParams (0.00s)
+    --- PASS: TestMessageSuite/Test_CreateMessage_onQueryData (0.00s)
+    --- PASS: TestMessageSuite/Test_DeleteMessage (0.00s)
+    --- PASS: TestMessageSuite/Test_DeleteMessageWithID (0.00s)
+    --- PASS: TestMessageSuite/Test_DeleteMessageWithToken_notExistingID (0.00s)
+    --- PASS: TestMessageSuite/Test_DeleteMessageWithToken_notOwner (0.00s)
+    --- PASS: TestMessageSuite/Test_DeleteMessage_existingIDButNotOwner (0.00s)
+    --- PASS: TestMessageSuite/Test_DeleteMessage_invalidID (0.00s)
+    --- PASS: TestMessageSuite/Test_DeleteMessage_notExistingID (0.00s)
+    --- PASS: TestMessageSuite/Test_DeleteMessages (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessages (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessagesWithToken (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessagesWithToken_InvalidLimit_BadRequest (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessagesWithToken_WithLimit_ReturnsNext (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessagesWithToken_WithLimit_WithSince_ReturnsNext (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessagesWithToken_withWrongUser_expectNotFound (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessages_BadRequestOnInvalidLimit (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessages_BadRequestOnInvalidLimit_Negative (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessages_WithLimit_ReturnsNext (0.00s)
+    --- PASS: TestMessageSuite/Test_GetMessages_WithLimit_WithSince_ReturnsNext (0.00s)
+    --- PASS: TestMessageSuite/Test_ensureCorrectJsonRepresentation (0.00s)
+=== RUN   TestUserSuite
+=== RUN   TestUserSuite/Test_CreateUser
+=== RUN   TestUserSuite/Test_CreateUser_Anonymous
+=== RUN   TestUserSuite/Test_CreateUser_EmptyPassword_Expect400
+=== RUN   TestUserSuite/Test_CreateUser_NameAlreadyExists
+=== RUN   TestUserSuite/Test_CreateUser_NoName
+=== RUN   TestUserSuite/Test_CreateUser_NoPassword
+=== RUN   TestUserSuite/Test_CreateUser_NotifyFail
+=== RUN   TestUserSuite/Test_CreateUser_Register_Admin_Anonymous
+=== RUN   TestUserSuite/Test_CreateUser_Register_Anonymous
+=== RUN   TestUserSuite/Test_CreateUser_TooLongPassword_Expect400
+=== RUN   TestUserSuite/Test_DeleteUserByID
+=== RUN   TestUserSuite/Test_DeleteUserByID_InvalidID
+=== RUN   TestUserSuite/Test_DeleteUserByID_LastAdmin_Expect400
+=== RUN   TestUserSuite/Test_DeleteUserByID_NotifyFail
+=== RUN   TestUserSuite/Test_DeleteUserByID_UnknownUser
+=== RUN   TestUserSuite/Test_GetCurrentUser
+=== RUN   TestUserSuite/Test_GetUserByID
+=== RUN   TestUserSuite/Test_GetUserByID_InvalidID
+=== RUN   TestUserSuite/Test_GetUserByID_UnknownUser
+=== RUN   TestUserSuite/Test_GetUsers
+=== RUN   TestUserSuite/Test_UpdatePassword
+=== RUN   TestUserSuite/Test_UpdatePassword_EmptyPassword
+=== RUN   TestUserSuite/Test_UpdatePassword_TooLongPassword_Expect400
+=== RUN   TestUserSuite/Test_UpdateUserByID_EmptyPassword_Expect400
+=== RUN   TestUserSuite/Test_UpdateUserByID_InvalidID
+=== RUN   TestUserSuite/Test_UpdateUserByID_LastAdmin_Expect400
+=== RUN   TestUserSuite/Test_UpdateUserByID_PreservesOIDCID
+=== RUN   TestUserSuite/Test_UpdateUserByID_TooLongPassword_Expect400
+=== RUN   TestUserSuite/Test_UpdateUserByID_UnknownUser
+=== RUN   TestUserSuite/Test_UpdateUserByID_UpdateNotPassword
+=== RUN   TestUserSuite/Test_UpdateUserByID_UpdatePassword
+--- PASS: TestUserSuite (0.55s)
+    --- PASS: TestUserSuite/Test_CreateUser (0.10s)
+    --- PASS: TestUserSuite/Test_CreateUser_Anonymous (0.05s)
+    --- PASS: TestUserSuite/Test_CreateUser_EmptyPassword_Expect400 (0.00s)
+    --- PASS: TestUserSuite/Test_CreateUser_NameAlreadyExists (0.05s)
+    --- PASS: TestUserSuite/Test_CreateUser_NoName (0.00s)
+    --- PASS: TestUserSuite/Test_CreateUser_NoPassword (0.00s)
+    --- PASS: TestUserSuite/Test_CreateUser_NotifyFail (0.05s)
+    --- PASS: TestUserSuite/Test_CreateUser_Register_Admin_Anonymous (0.05s)
+    --- PASS: TestUserSuite/Test_CreateUser_Register_Anonymous (0.05s)
+    --- PASS: TestUserSuite/Test_CreateUser_TooLongPassword_Expect400 (0.00s)
+    --- PASS: TestUserSuite/Test_DeleteUserByID (0.00s)
+    --- PASS: TestUserSuite/Test_DeleteUserByID_InvalidID (0.00s)
+    --- PASS: TestUserSuite/Test_DeleteUserByID_LastAdmin_Expect400 (0.00s)
+    --- PASS: TestUserSuite/Test_DeleteUserByID_NotifyFail (0.00s)
+    --- PASS: TestUserSuite/Test_DeleteUserByID_UnknownUser (0.00s)
+    --- PASS: TestUserSuite/Test_GetCurrentUser (0.00s)
+    --- PASS: TestUserSuite/Test_GetUserByID (0.00s)
+    --- PASS: TestUserSuite/Test_GetUserByID_InvalidID (0.00s)
+    --- PASS: TestUserSuite/Test_GetUserByID_UnknownUser (0.00s)
+    --- PASS: TestUserSuite/Test_GetUsers (0.00s)
+    --- PASS: TestUserSuite/Test_UpdatePassword (0.09s)
+    --- PASS: TestUserSuite/Test_UpdatePassword_EmptyPassword (0.00s)
+    --- PASS: TestUserSuite/Test_UpdatePassword_TooLongPassword_Expect400 (0.00s)
+    --- PASS: TestUserSuite/Test_UpdateUserByID_EmptyPassword_Expect400 (0.00s)
+    --- PASS: TestUserSuite/Test_UpdateUserByID_InvalidID (0.00s)
+    --- PASS: TestUserSuite/Test_UpdateUserByID_LastAdmin_Expect400 (0.00s)
+    --- PASS: TestUserSuite/Test_UpdateUserByID_PreservesOIDCID (0.00s)
+    --- PASS: TestUserSuite/Test_UpdateUserByID_TooLongPassword_Expect400 (0.00s)
+    --- PASS: TestUserSuite/Test_UpdateUserByID_UnknownUser (0.00s)
+    --- PASS: TestUserSuite/Test_UpdateUserByID_UpdateNotPassword (0.00s)
+    --- PASS: TestUserSuite/Test_UpdateUserByID_UpdatePassword (0.09s)
+PASS
+ok  	github.com/gotify/server/v3/api	(cached)

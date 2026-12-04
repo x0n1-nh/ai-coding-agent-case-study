@@ -1,0 +1,1247 @@
+{
+  "tree": "/private/tmp/claude-501/s/<scratch>/scratchpad/regcheck/compile",
+  "removed_run_test_files": [
+    "api/application_test.go",
+    "api/client_test.go",
+    "api/errorHandling_test.go",
+    "api/health_test.go",
+    "api/message_test.go",
+    "api/oidc_test.go",
+    "api/plugin_test.go",
+    "api/session_test.go",
+    "api/stream/once_test.go",
+    "api/stream/stream_test.go",
+    "api/tokens_test.go",
+    "api/user_test.go",
+    "app_test.go",
+    "auth/authentication_test.go",
+    "auth/cors_test.go",
+    "auth/password/password_test.go",
+    "auth/token_test.go",
+    "auth/util_test.go",
+    "config/config_test.go",
+    "config/loglevel_test.go",
+    "config/migrate/migrate_test.go",
+    "database/application_test.go",
+    "database/client_test.go",
+    "database/database_test.go",
+    "database/message_test.go",
+    "database/migration_test.go",
+    "database/ping_test.go",
+    "database/plugin_test.go",
+    "database/user_test.go",
+    "decaymap/decaymap_test.go",
+    "docs/swagger_test.go",
+    "docs/ui_test.go",
+    "error/handler_test.go",
+    "error/notfound_test.go",
+    "fracdex/fracdex_test.go",
+    "mode/mode_test.go",
+    "plugin/compat/plugin_test.go",
+    "plugin/compat/v1_test.go",
+    "plugin/compat/wrap_test.go",
+    "plugin/manager_test.go",
+    "plugin/messagehandler_test.go",
+    "plugin/pluginenabled_test.go",
+    "router/router_test.go",
+    "runner/runner_test.go",
+    "test/asserts_test.go",
+    "test/auth_test.go",
+    "test/filepath_test.go",
+    "test/testdb/database_test.go",
+    "test/tmpdir_test.go"
+  ],
+  "no_compile_packages": [
+    "github.com/gotify/server/v3",
+    "github.com/gotify/server/v3/api",
+    "github.com/gotify/server/v3/database",
+    "github.com/gotify/server/v3/plugin",
+    "github.com/gotify/server/v3/router",
+    "github.com/gotify/server/v3/test/testdb",
+    "github.com/gotify/server/v3/test/testdb_test"
+  ],
+  "regressions": [
+    {
+      "test": "github.com/gotify/server/v3.TestRun",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3.TestRun/unknown_command",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3.TestRun/unknown_flag",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3.TestRun/version",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_CreateApplication_expectBadRequestOnEmptyName",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_CreateApplication_ignoresReadOnlyPropertiesInParams",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_CreateApplication_mapAllParameters",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_CreateApplication_onlyRequiredParameters",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_CreateApplication_returnsApplicationWithID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_CreateApplication_withExistingToken",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_DeleteApplication",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_DeleteApplication_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_DeleteApplication_expectNotFoundOnCurrentUserIsNotOwner",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_DeleteApplication_internal_expectBadRequest",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_GetApplications",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_GetApplications_WithImage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_RemoveAppImage_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_RemoveAppImage_expectSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_RemoveAppImage_noCustomizedImage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_Sorting",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplicationDefaultPriority_expectSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplicationNameAndDescription_expectSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplicationName_expectSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplicationSecurity_expectNotFoundOnCurrentUserIsNotOwner",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplicationSecurity_isNoOpIfNilAction",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplicationSecurity_regenerateToken",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplication_WithMissingAttributes_expectBadRequest",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplication_WithoutPermission_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplication_duplicateSortKey",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplication_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplication_preservesImageAndSortKey",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UpdateApplication_setEmptyDescription",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UploadAppImage_NoImageProvided_expectBadRequest",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UploadAppImage_OtherErrors_expectServerError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UploadAppImage_WithHtmlFileHavingImageHeader",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UploadAppImage_WithImageFile_DeleteExstingImage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UploadAppImage_WithImageFile_expectSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UploadAppImage_WithTextFile_expectBadRequest",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_UploadAppImage_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestApplicationSuite/Test_ensureApplicationHasCorrectJsonRepresentation",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_CreateClient_acceptsExpiresAfterInactivitySeconds",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_CreateClient_expectBadRequestOnEmptyName",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_CreateClient_ignoresReadOnlyPropertiesInParams",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_CreateClient_mapAllParameters",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_CreateClient_returnsClientWithID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_CreateClient_withExistingToken",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_DeleteClient",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_DeleteClient_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_DeleteClient_expectNotFoundOnCurrentUserIsNotOwner",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_ElevateClient_expectBadRequestOnMissingDuration",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_ElevateClient_expectBadRequestOnMissingID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_ElevateClient_expectNotFoundOnCurrentUserIsNotOwner",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_ElevateClient_expectNotFoundOnMissingClient",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_ElevateClient_expectSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_GetClients",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_UpdateClient_WithMissingAttributes_expectBadRequest",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_UpdateClient_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_UpdateClient_expectSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_UpdateClient_updatesExpiresAfterInactivitySeconds",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestClientSuite/Test_ensureClientHasCorrectJsonRepresentation",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestErrorHandling",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestHealthSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestHealthSuite/TestDatabaseFailure",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestHealthSuite/TestHealthSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_IgnoreID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_WithBlankTitle",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_WithDefaultPriority",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_WithExtras",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_WithTitle",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_WithoutTitle",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_appToken_ignoresBodyAppId",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_basicAuth_usesBodyAppId",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_clientToken_appNotOwned_400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_clientToken_missingAppId_400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_clientToken_unknownAppId_400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_clientToken_usesBodyAppId",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_failWhenNoMessage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_failWhenPriorityNotNumber",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_onFormData",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_onJson_allParams",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_CreateMessage_onQueryData",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_DeleteMessage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_DeleteMessageWithID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_DeleteMessageWithToken_notExistingID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_DeleteMessageWithToken_notOwner",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_DeleteMessage_existingIDButNotOwner",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_DeleteMessage_invalidID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_DeleteMessage_notExistingID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_DeleteMessages",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessages",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessagesWithToken",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessagesWithToken_InvalidLimit_BadRequest",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessagesWithToken_WithLimit_ReturnsNext",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessagesWithToken_WithLimit_WithSince_ReturnsNext",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessagesWithToken_withWrongUser_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessages_BadRequestOnInvalidLimit",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessages_BadRequestOnInvalidLimit_Negative",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessages_WithLimit_ReturnsNext",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_GetMessages_WithLimit_WithSince_ReturnsNext",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestMessageSuite/Test_ensureCorrectJsonRepresentation",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_CreateClient",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ElevateHandler_AuthURL",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ExternalAuthorizeHandler_AuthURL",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ExternalAuthorizeHandler_MissingFields",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ExternalTokenHandler_InvalidJSON",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ExternalTokenHandler_UnknownState",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_GenerateState_Unique",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_LoginHandler_AuthURL",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_LoginHandler_AuthURL/custom_prompt",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_LoginHandler_AuthURL/default_prompt",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_LoginHandler_AuthURL/empty_prompt_disables_the_parameter",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_AutoRegister",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_AutoRegisterDisabled",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_CustomClaim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_EmptyClaim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/bound_with_claim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/bound_with_claim_admin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/bound_with_claim_without_matching_groups",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/bound_without_claim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/bound_without_claim_admin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/link_with_claim_admin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_claim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_claim_admin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_claim_in_user_and_admin_group_admin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_claim_without_matching_group",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_claim_without_user_groups",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_invalid_claim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_invalid_claim_element",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_missing_claim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_string_array_claim_admin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_with_string_claim_admin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupPermissions/register_without_claim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupsFromIDTokenPreferred",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_GroupsFromUserInfoFallback",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_InvalidIssuer",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_InvalidIssuer_containsFragment",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_LinkByUsername_BindsExistingUser",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_LinkByUsername_RejectsDifferentIdentity",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_LinkDisabled_RejectsExistingUsername",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_MissingClaim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_MissingIssuer",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_MissingSubject",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_NilClaim",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_ReturningUser_MatchedByOIDCID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_UsernameFromIDTokenPreferred",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestOIDCSuite/Test_ResolveUser_UsernameFromUserInfoFallback",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_EnableDisablePlugin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_EnableDisablePlugin_DisableReturnsError_expect500",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_EnableDisablePlugin_EnableReturnsError_expect500",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_EnableDisablePlugin_danglingConf_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_EnableDisablePlugin_incorrectUser_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_EnableDisablePlugin_nonExistPlugin_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetConfg_notImplemeted_expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetConfig",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetConfig_danglingConf_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetConfig_incorrectUser_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetConfig_nonExistPlugin_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetDisplay",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetDisplay_NotImplemented_expectEmptyString",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetDisplay_danglingConf_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetDisplay_incorrectUser_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetDisplay_nonExistPlugin_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_GetPlugins",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_UpdateConfig",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_UpdateConfig_danglingConf_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_UpdateConfig_incorrectUser_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_UpdateConfig_invalidConfig_expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_UpdateConfig_ioError_expect500",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_UpdateConfig_malformedYAML_expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_UpdateConfig_nonExistPlugin_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestPluginSuite/Test_UpdateConfig_notImplemented_expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestSessionSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestSessionSuite/Test_Login_LocalAuthDisabled",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestSessionSuite/Test_Login_Success",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestSessionSuite/Test_Login_WrongPassword",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestSessionSuite/Test_Logout_Success",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestTokenGeneration",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_Anonymous",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_EmptyPassword_Expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_NameAlreadyExists",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_NoName",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_NoPassword",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_NotifyFail",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_Register_Admin_Anonymous",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_Register_Anonymous",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_CreateUser_TooLongPassword_Expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_DeleteUserByID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_DeleteUserByID_InvalidID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_DeleteUserByID_LastAdmin_Expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_DeleteUserByID_NotifyFail",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_DeleteUserByID_UnknownUser",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_GetCurrentUser",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_GetUserByID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_GetUserByID_InvalidID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_GetUserByID_UnknownUser",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_GetUsers",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdatePassword",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdatePassword_EmptyPassword",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdatePassword_TooLongPassword_Expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdateUserByID_EmptyPassword_Expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdateUserByID_InvalidID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdateUserByID_LastAdmin_Expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdateUserByID_PreservesOIDCID",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdateUserByID_TooLongPassword_Expect400",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdateUserByID_UnknownUser",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdateUserByID_UpdateNotPassword",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/api.TestUserSuite/Test_UpdateUserByID_UpdatePassword",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestCreateSqliteFolder",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestApplication",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestCleanupExpiredClients",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestClient",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestClientExpiresAtMemoization",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestClientSelectHidesExpired",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestDeleteAppDeletesMessages",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestDeleteUserDeletesApplicationsAndClientsAndPluginConfs",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestGetMessagesSince",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestMessage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestPing_onClosedDB",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestPing_onValidDB",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestPluginConf",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestUser",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestDatabaseSuite/TestUserPlugins",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestInvalidDialect",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestMigrateSortKey",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestMigration",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestMigration/TestMigration",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestPanicsOnMkdirError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/database.TestWithAlreadyExistingSqliteFolder",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestAddRemoveNewUser",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestGetPluginInfo",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestGetPluginInfo_notFound_doNotPanic",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_alreadyEnabledInConf_expectAutoEnable",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_alreadyEnabledInConf_failedToLoadConfig_disableAutomatically",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_alreadyEnabled_cannotEnable_disabledAutomatically",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_alreadyLoaded_expectError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_brokenPlugin_expectError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_directoryInvalid_expectError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_invalidPlugin_expectError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_noOpIfDotFile",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_noOpIfEmpty",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_noOpIfSubDir",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestInitializePlugin_userIDNotExist_expectError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestRemoveUser_DisableFail_cannotRemove",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestRemoveUser_danglingConf_expectSuccess",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestSetPluginEnabled",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestSetPluginEnabled_DisableReturnsError_cannotDisable",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestSetPluginEnabled_EnableReturnsError_cannotEnable",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestSetPluginEnabled_expectNotFound",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestStorage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestTriggerMessage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestWebhook_blockedIfDisabled",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestManagerSuite/TestWebhook_successIfEnabled",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestNewManager_CannotLoadDirectory_expectError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestNewManager_InternalApplicationManagement",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestNewManager_MessengerAddedAfterInit_createApplicationError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestNewManager_MessengerAddedAfterInit_createsApplication",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestNewManager_MessengerAddedAfterInit_updatePluginConfError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestNewManager_NonPluginFile_expectError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestPluginFileLoadError",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestRedirectToChannel_SendMessage_forwardsWithApplication",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestRedirectToChannel_SendMessage_rejectsMissingApplication",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/plugin.TestRequirePluginEnabled",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestAllowedOriginFromResponseHeaders",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestAllowedWildcardOriginInHeader",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestCORSConfigOverride",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestCORSHeaderRegex",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestHeadersFromCORSConfig",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestHeadersFromConfiguration",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite/TestAuthentication",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite/TestCreateUser_RequiresElevatedAdmin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite/TestGotifyInfo",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite/TestHeaderInProd",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite/TestOptionsRequest",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite/TestPluginLoadFail_expectPanic",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite/TestSendMessage",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestIntegrationSuite/TestVersionInfo",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/router.TestInvalidOrigin",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/test/testdb.TestDatabaseSuite",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/test/testdb.TestDatabaseSuite/Test_Apps",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/test/testdb.TestDatabaseSuite/Test_Clients",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/test/testdb.TestDatabaseSuite/Test_Messages",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/test/testdb.TestDatabaseSuite/Test_Users",
+      "status": "no_compile"
+    },
+    {
+      "test": "github.com/gotify/server/v3/test/testdb.Test_WithDefault",
+      "status": "no_compile"
+    }
+  ],
+  "baseline_passing_considered": 398,
+  "excluded": [],
+  "known_baseline_failures": [
+    "github.com/gotify/server/v3/test.TestWithWd"
+  ],
+  "status": "regression"
+}

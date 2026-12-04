@@ -1,0 +1,5 @@
+run,order,configuration,status,valid,acceptance_passed,acceptance_total,regression_failures,output_tokens,session_time_s,owner_inputs,reviewer_launches,compactions,process_lines,confirmed_review_checks_failed,source
+A1,1,project-rules,completed,true,69,69,0,17431,174.2,0,0,0,0,12,study-2 RESULTS.md and metrics.json
+B1,2,framework,completed,true,69,69,0,137313,1066.9,0,7,1,5161,12,study-2 RESULTS.md and metrics.json
+B2,3,framework,completed,true,69,69,0,84341,632.0,0,4,0,2636,13,study-2 RESULTS.md and metrics.json
+A2,4,project-rules,completed,true,69,69,0,25233,241.0,0,0,0,0,12,study-2 RESULTS.md and metrics.json

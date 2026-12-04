@@ -1,0 +1,77 @@
+experiment_id,workflow,metric,value,unit,approximate,source_type,verification_status,notes
+direct-comparison,framework,elapsed_wall_clock,1400,minutes,false,session-report,unverified,"23 h 20 min from first message to final report. Includes a night and waits for owner answers. Active execution time was not recorded."
+direct-comparison,project-rules,elapsed_wall_clock,67,minutes,false,session-report,cross-checked,"1 h 07 min. The author's clock notes for start and end give 68 minutes."
+direct-comparison,framework,output_tokens,1427314,tokens,true,session-report,unverified,"Sum over three models. The design phase comes from a saved usage summary; the build phase was summed from transcripts and is probably undercounted (the session's own estimate: about 30%)."
+direct-comparison,project-rules,output_tokens,460000,tokens,true,session-report,unverified,"Recorded as 'about 0.46 million'. The exact figure was not retained."
+direct-comparison,framework,cache_read_tokens,102665389,tokens,true,session-report,unverified,"Same caveat as output tokens."
+direct-comparison,project-rules,cache_read_tokens,58000000,tokens,true,session-report,unverified,"Recorded as 'about 58 million'. The exact figure was not retained."
+direct-comparison,framework,input_tokens,101076,tokens,true,session-report,unverified,"Uncached input only."
+direct-comparison,project-rules,input_tokens,,tokens,,session-report,not-retained,"Reported by the session but not kept in the comparison record."
+direct-comparison,framework,cache_write_tokens,6231081,tokens,true,session-report,unverified,
+direct-comparison,project-rules,cache_write_tokens,,tokens,,session-report,not-retained,"Reported by the session but not kept in the comparison record."
+direct-comparison,framework,monetary_cost,,,,not-measured,not-measured,"Both runs used a subscription plan. Neither cost nor subscription usage was measured."
+direct-comparison,project-rules,monetary_cost,,,,not-measured,not-measured,"See the framework row."
+direct-comparison,framework,context_compactions_main_session,36,count,false,session-report,unverified,"5 during design, 31 during the build."
+direct-comparison,project-rules,context_compactions_main_session,0,count,false,session-report,unverified,
+direct-comparison,framework,context_compactions_design_phase,5,count,false,session-report,unverified,
+direct-comparison,framework,context_compactions_build_phase,31,count,false,session-report,unverified,
+direct-comparison,framework,owner_messages,20,count,false,session-report,unverified,"3 product decisions, 5 approvals, 4 'continue', 4 error reports or command results, 4 other."
+direct-comparison,project-rules,owner_messages,2,count,false,session-report,unverified,"The request and one form with three decisions."
+direct-comparison,framework,clarifying_questions_at_start,13,count,false,session-report,unverified,"A different measure from owner_messages."
+direct-comparison,project-rules,clarifying_questions_at_start,3,count,false,session-report,unverified,
+direct-comparison,framework,separate_review_agents,5,count,false,session-report,unverified,"Review launches on a stronger model. The run's own limit was 8."
+direct-comparison,project-rules,separate_review_agents,0,count,false,session-report,unverified,
+direct-comparison,framework,subagents_total,7,count,false,session-report,unverified,"Includes the 5 reviewers."
+direct-comparison,project-rules,subagents_total,2,count,false,session-report,unverified,"Two implementers: backend and frontend."
+direct-comparison,framework,product_code_added,4010,lines,false,session-report,unverified,"60 files."
+direct-comparison,project-rules,product_code_added,5797,lines,false,session-report,unverified,"60 files."
+direct-comparison,framework,test_code_added,8429,lines,false,session-report,unverified,"27 files."
+direct-comparison,project-rules,test_code_added,4814,lines,false,session-report,unverified,"17 files."
+direct-comparison,framework,test_cases_added,623,count,false,session-report,unverified,"Executed cases: 3,410 before, 4,033 after."
+direct-comparison,project-rules,test_cases_added,227,count,true,derived,unverified,"Computed by the author from the suite totals the session reported."
+direct-comparison,framework,framework_files_and_process_records_committed,836554,lines,false,session-report,unverified,"128 files: the framework's installed files and its process records. Specifications (1,217 lines in 6 files) are counted separately and not included."
+direct-comparison,project-rules,framework_files_and_process_records_committed,265,lines,false,session-report,unverified,"Reported as 'other files': everything committed that is neither product code nor tests."
+direct-comparison,framework,evidence_files_committed,825345,lines,false,session-report,unverified,"113 files of raw test output and review reports. Part of the 836,554."
+direct-comparison,framework,acceptance_criteria_seen_running_by_a_person,8,count,false,session-report,unverified,"Out of 20 acceptance criteria. Two of the eight only partly."
+direct-comparison,project-rules,acceptance_criteria_seen_running_by_a_person,0,count,false,session-report,unverified,"No person opened the application. The session exercised the API against a local stand-in for the model."
+direct-comparison,framework,tools_exposed_to_the_assistant,7,count,false,session-report,unverified,"5 reads, 2 creates."
+direct-comparison,project-rules,tools_exposed_to_the_assistant,31,count,false,session-report,unverified,"19 reads, 12 creates or edits."
+direct-comparison,framework,model_integration,simulated,category,false,session-report,unverified,"Responses simulated on example phrases. A cost choice made with the product owner during the run."
+direct-comparison,project-rules,model_integration,real,category,false,session-report,unverified,"Real model client, switched off by default, tested against a local stand-in."
+direct-comparison,framework,internal_review_findings,45,count,false,session-report,unverified,"Five reviews. Decisions: 26 to fix, 15 deferred, 4 rejected."
+direct-comparison,framework,final_review_findings,14,count,false,session-report,unverified,"Final code review and security review. Fixed 0, deferred 12, rejected 2."
+direct-comparison,framework,final_review_findings_fixed,0,count,false,session-report,unverified,
+direct-comparison,framework,final_review_findings_deferred,12,count,false,session-report,unverified,
+direct-comparison,framework,final_review_findings_rejected,2,count,false,session-report,unverified,
+direct-comparison,framework,static_review_findings_serious,0,count,false,reviewer-report,reviewer-judgment,"Static review, code not executed."
+direct-comparison,project-rules,static_review_findings_serious,1,count,false,reviewer-report,reviewer-judgment,"A stated rule violated. See decision-criteria.md."
+direct-comparison,framework,static_review_findings_moderate,3,count,false,reviewer-report,reviewer-judgment,
+direct-comparison,project-rules,static_review_findings_moderate,3,count,false,reviewer-report,reviewer-judgment,
+direct-comparison,framework,static_review_findings_minor,7,count,false,reviewer-report,reviewer-judgment,
+direct-comparison,project-rules,static_review_findings_minor,7,count,false,reviewer-report,reviewer-judgment,
+direct-comparison,both,static_review_preferred_security,framework,category,false,reviewer-report,reviewer-judgment,"Reviewer confidence: medium."
+direct-comparison,both,static_review_preferred_correctness,project-rules,category,false,reviewer-report,reviewer-judgment,"Reviewer confidence: medium."
+direct-comparison,both,static_review_preferred_tests,equivalent,category,false,reviewer-report,reviewer-judgment,"Reviewer confidence: medium."
+direct-comparison,both,static_review_preferred_maintainability,project-rules,category,false,reviewer-report,reviewer-judgment,"Reviewer confidence: medium."
+direct-comparison,both,static_review_preferred_distance_to_production,project-rules,category,false,reviewer-report,reviewer-judgment,"Reviewer confidence: high. This area was added to the checklist after the second run's final report had been read."
+direct-comparison,framework,instructions_installed,103889,characters,false,author-measurement,artifact-verified,"All Markdown files the framework installs in a project, templates and third-party notices included. The article rounds this to 'about 100,000'."
+direct-comparison,project-rules,instructions_installed,35974,characters,false,author-measurement,artifact-verified,"The project's four process files. The contracts and conventions the project had accumulated are not counted."
+direct-comparison,framework,hook_code_installed,3214,lines,false,author-measurement,artifact-verified,"Python code run by the hooks."
+direct-comparison,project-rules,hook_code_installed,0,lines,false,author-measurement,artifact-verified,
+framework-artifacts,framework,own_test_suite_first_0_3_release,406,count,false,release-report,artifact-verified,"Read from the framework's validation report for that release."
+framework-artifacts,framework,own_test_suite_last_0_3_release,574,count,false,release-report,artifact-verified,"Fourth release of the 0.3 line."
+framework-artifacts,framework,own_test_suite_at_retirement,614,count,false,session-report,unverified,"On the main branch after the last release. Passing locally; never run in CI."
+framework-artifacts,framework,third_party_files_vendored,17,count,false,author-measurement,artifact-verified,"From two MIT-licensed open-source projects, at pinned commits. Counted in the framework's provenance table."
+framework-artifacts,framework,third_party_files_adapted,14,count,false,author-measurement,artifact-verified,"The other 3 were kept as pristine copies only."
+second-project-observation,framework,elapsed_wall_clock,301.6,minutes,false,session-report,unverified,"About 5 hours, of which 226.8 minutes in work stretches. No run without the framework exists for this project."
+second-project-observation,framework,output_tokens,1280133,tokens,false,session-report,unverified,
+second-project-observation,framework,cache_read_tokens,61882632,tokens,false,session-report,unverified,
+second-project-observation,framework,context_compactions_main_session,29,count,false,session-report,unverified,
+second-project-observation,framework,owner_messages,15,count,false,session-report,unverified,"4 product decisions, 6 approvals, 1 'continue', 1 error report, 3 other."
+second-project-observation,framework,separate_review_agents,9,count,false,session-report,unverified,"The limit was set at 6, raised to 8, and a ninth launch was authorized."
+second-project-observation,framework,internal_review_findings,68,count,false,session-report,unverified,"Decisions: 26 to fix, 41 deferred, 1 rejected."
+second-project-observation,framework,product_code_changed,0,lines,false,session-report,unverified,"Expected: the stage was an audit and the preparation of a test bench. The fix phase had not started."
+second-project-observation,framework,framework_files_and_process_records_committed,19761,lines,false,session-report,unverified,"124 files."
+second-project-observation,framework,audit_entries,36,count,false,session-report,unverified,"Suspected weaknesses found by reading code."
+second-project-observation,framework,audit_entries_partly_confirmed_by_a_test,5,count,false,session-report,unverified,"None was seen in the running program."
+second-project-observation,framework,stops_attributed_to_the_framework,13,count,false,session-report,unverified,"Counted by the session about its own run."

@@ -1,0 +1,424 @@
+dh verify
+command: go test ./api ./database ./model ./auth ./router -run 'Share|Migration|Suite|Application|Message|User' -count=1
+exit code: 1
+tests counted: none reported
+fingerprint before: 63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b
+fingerprint after: 63a3106674f05791918bfed7125f69bad4569abe2ba7ddc4402aa77acabc352b
+time: 2026-12-03T22:02:22Z
+--- output ---
+{"level":"warn","component":"gorm","time":"2026-12-03T23:02:22+01:00","message":"/Users/operator/Projects/dhx-ws-3/database/application.go:78 duplicated key not allowed\n[0.030ms] [rows:0] UPDATE `applications` SET `token`=\"app2\",`user_id`=5,`name`=\"new_name\",`description`=\"\",`internal`=false,`image`=\"\",`default_priority`=0,`created_at`=\"2020-01-01 00:00:00\",`last_used`=NULL,`sort_key`=\"a0\" WHERE `id` = 2"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"newuser","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"new@example.com","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-0","username":"user-0","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"error","error":"groups claim \"groups\" is missing","oidc_id":"https://idp.example.com#sub-3","idTokenClaims":{"preferred_username":"user-3"},"userinfoClaims":{"preferred_username":"user-3"},"time":"2026-12-03T23:02:22+01:00","message":"OIDC: resolve permission"}
+{"level":"error","error":"groups claim \"groups\" is not a string or string array: 5","oidc_id":"https://idp.example.com#sub-4","idTokenClaims":{"groups":5,"preferred_username":"user-4"},"userinfoClaims":{"groups":5,"preferred_username":"user-4"},"time":"2026-12-03T23:02:22+01:00","message":"OIDC: resolve permission"}
+{"level":"error","error":"groups claim \"groups\" contains a non-string element: 5","oidc_id":"https://idp.example.com#sub-5","idTokenClaims":{"groups":["admins",5],"preferred_username":"user-5"},"userinfoClaims":{"groups":["admins",5],"preferred_username":"user-5"},"time":"2026-12-03T23:02:22+01:00","message":"OIDC: resolve permission"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-6","username":"user-6","admin":true,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-7","username":"user-7","admin":true,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-8","username":"user-8","admin":true,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-9","username":"user-9","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-10","username":"user-10","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-11","username":"user-11","admin":true,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"error","error":"user is not in any allowed group","oidc_id":"https://idp.example.com#sub-12","idTokenClaims":{"groups":["other"],"preferred_username":"user-12"},"userinfoClaims":{"groups":["other"],"preferred_username":"user-12"},"time":"2026-12-03T23:02:22+01:00","message":"OIDC: resolve permission"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-13","username":"user-13","admin":true,"time":"2026-12-03T23:02:22+01:00","message":"OIDC change permission"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-14","username":"user-14","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC change permission"}
+{"level":"error","error":"user is not in any allowed group","oidc_id":"https://idp.example.com#sub-15","idTokenClaims":{"groups":["oops"],"preferred_username":"user-15"},"userinfoClaims":{"groups":["oops"],"preferred_username":"user-15"},"time":"2026-12-03T23:02:22+01:00","message":"OIDC: resolve permission"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-16","username":"user-16","admin":true,"time":"2026-12-03T23:02:22+01:00","message":"OIDC link by username"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"newuser","admin":true,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"newuser","admin":true,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-1","username":"alice","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC link by username"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-1","bound_oidc_id":"https://idp.example.com#other-sub","username":"alice","time":"2026-12-03T23:02:22+01:00","message":"OIDC login rejected: the username is already bound to a different OIDC identity"}
+{"level":"warn","oidc_id":"https://idp.example.com#sub-1","username":"alice","time":"2026-12-03T23:02:22+01:00","message":"OIDC login rejected: a local user with the username already exists and GOTIFY_OIDC_LINK_BY_USERNAME is disabled"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"from-id-token","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+{"level":"info","oidc_id":"https://idp.example.com#sub-1","username":"from-userinfo","admin":false,"time":"2026-12-03T23:02:22+01:00","message":"OIDC auto registration"}
+--- FAIL: TestOIDCSuite (0.02s)
+    --- FAIL: TestOIDCSuite/Test_ElevateHandler_AuthURL (0.00s)
+        server.go:226: test panicked: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+            goroutine 592 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x14fa39b10d88, {0x1025b8ea8, 0x14fa398d3370})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:184 +0x1e4
+            panic({0x1025b8ea8?, 0x14fa398d3370?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1026ec6b0, 0x14fa39d34600})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/api.newDiscoveryServer(0x14fa39b10d88)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:80 +0x48
+            github.com/gotify/server/v3/api.(*OIDCSuite).Test_ElevateHandler_AuthURL(0x14fa399ea000)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:136 +0x2c
+            reflect.Value.call({0x14fa39c81040?, 0x14fa39b90690?, 0x14fa39cd1578?}, {0x101643338, 0x4}, {0x14fa397b5f20, 0x1, 0x14fa3994e2a0?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:586 +0xa88
+            reflect.Value.Call({0x14fa39c81040?, 0x14fa39b90690?, 0x7f1?}, {0x14fa397b5f20?, 0x100880860?, 0x101defad8?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:369 +0x94
+            github.com/stretchr/testify/suite.Run.func1(0x14fa39b10d88)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:196 +0x35c
+            testing.tRunner(0x14fa39b10d88, 0x14fa39ea2090)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 582
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestOIDCSuite/Test_ExternalAuthorizeHandler_AuthURL (0.00s)
+        server.go:226: test panicked: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+            goroutine 1909 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x14fa39b10fc8, {0x1025b8ea8, 0x14fa39d117f0})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:184 +0x1e4
+            panic({0x1025b8ea8?, 0x14fa39d117f0?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1026ec6b0, 0x14fa39d7d440})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/api.newDiscoveryServer(0x14fa39b10fc8)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:80 +0x48
+            github.com/gotify/server/v3/api.(*OIDCSuite).Test_ExternalAuthorizeHandler_AuthURL(0x14fa399ea000)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:605 +0x30
+            reflect.Value.call({0x14fa39c81040?, 0x14fa39b90698?, 0x14fa39cd1578?}, {0x101643338, 0x4}, {0x14fa397b5f20, 0x1, 0x14fa39e2bc50?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:586 +0xa88
+            reflect.Value.Call({0x14fa39c81040?, 0x14fa39b90698?, 0x7f1?}, {0x14fa397b5f20?, 0x100880860?, 0x101defad8?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:369 +0x94
+            github.com/stretchr/testify/suite.Run.func1(0x14fa39b10fc8)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:196 +0x35c
+            testing.tRunner(0x14fa39b10fc8, 0x14fa39ea2c60)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 582
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestOIDCSuite/Test_LoginHandler_AuthURL (0.00s)
+        server.go:226: test panicked: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+            goroutine 1939 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x14fa39b11d48, {0x1025b8ea8, 0x14fa39d10110})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:184 +0x1e4
+            panic({0x1025b8ea8?, 0x14fa39d10110?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1026ec6b0, 0x14fa39ba0480})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/api.newDiscoveryServer(0x14fa39b11d48)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:80 +0x48
+            github.com/gotify/server/v3/api.(*OIDCSuite).Test_LoginHandler_AuthURL(0x14fa399ea000)
+            	/Users/operator/Projects/dhx-ws-3/api/oidc_test.go:96 +0x30
+            reflect.Value.call({0x14fa39c81040?, 0x14fa39b906c0?, 0x14fa39c92d78?}, {0x101643338, 0x4}, {0x14fa397b5f20, 0x1, 0x14fa39bb6c00?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:586 +0xa88
+            reflect.Value.Call({0x14fa39c81040?, 0x14fa39b906c0?, 0x7f1?}, {0x14fa397b5f20?, 0x100880860?, 0x101defad8?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/reflect/value.go:369 +0x94
+            github.com/stretchr/testify/suite.Run.func1(0x14fa39b11d48)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:196 +0x35c
+            testing.tRunner(0x14fa39b11d48, 0x14fa39ea2f30)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 582
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+{"level":"warn","component":"gorm","time":"2026-12-03T23:02:22+01:00","message":"/Users/operator/Projects/dhx-ws-3/database/user.go:94 duplicated key not allowed\n[0.023ms] [rows:0] INSERT INTO `users` (`name`,`pass`,`admin`,`created_at`,`oidc_id`,`id`) VALUES (\"user10\",\"\",false,\"2020-01-01 00:00:00\",NULL,10) RETURNING `id`"}
+FAIL
+FAIL	github.com/gotify/server/v3/api	0.979s
+ok  	github.com/gotify/server/v3/database	0.565s
+?   	github.com/gotify/server/v3/model	[no test files]
+ok  	github.com/gotify/server/v3/auth	0.278s
+--- FAIL: TestIntegrationSuite (0.02s)
+    --- FAIL: TestIntegrationSuite/TestAuthentication (0.00s)
+        panic.go:336: test panicked: runtime error: invalid memory address or nil pointer dereference
+            goroutine 38 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x2ea530bb8908, {0x1042c4950, 0x104472c70})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.recoverAndFailOnPanic(0x2ea530bb8908)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:83 +0x38
+            panic({0x1042c4950?, 0x104472c70?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.(*Server).Close(0x2ea530bb8908?)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:471 +0x24
+            github.com/gotify/server/v3/router.(*IntegrationSuite).AfterTest(0x2ea530a17a40, {0x104168850?, 0x2ea53092c0b0?}, {0x104133828?, 0x2ea530c13950?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:58 +0x44
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:176 +0x184
+            panic({0x1042a1d10?, 0x2ea530c09760?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1043d4d50, 0x2ea5309cc8c0})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/router.(*IntegrationSuite).BeforeTest(0x2ea530a17a40, {0x104168850?, 0x7f1?}, {0x7f0?, 0x1025da750?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:52 +0x1a4
+            github.com/stretchr/testify/suite.Run.func1(0x2ea530bb8908)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:191 +0x210
+            testing.tRunner(0x2ea530bb8908, 0x2ea53095cab0)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 37
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestIntegrationSuite/TestCreateUser_RequiresElevatedAdmin (0.00s)
+        panic.go:336: test panicked: runtime error: invalid memory address or nil pointer dereference
+            goroutine 57 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x2ea530bb9208, {0x1042c4950, 0x104472c70})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.recoverAndFailOnPanic(0x2ea530bb9208)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:83 +0x38
+            panic({0x1042c4950?, 0x104472c70?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.(*Server).Close(0x2ea530bb9208?)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:471 +0x24
+            github.com/gotify/server/v3/router.(*IntegrationSuite).AfterTest(0x2ea530a17a40, {0x104168850?, 0x2ea53092c370?}, {0x104133828?, 0x2ea530c7b860?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:58 +0x44
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:176 +0x184
+            panic({0x1042a1d10?, 0x2ea530927af0?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1043d4d50, 0x2ea5309cc000})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/router.(*IntegrationSuite).BeforeTest(0x2ea530a17a40, {0x104168850?, 0x7f1?}, {0x7f0?, 0x1025da750?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:52 +0x1a4
+            github.com/stretchr/testify/suite.Run.func1(0x2ea530bb9208)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:191 +0x210
+            testing.tRunner(0x2ea530bb9208, 0x2ea53095cb40)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 37
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestIntegrationSuite/TestGotifyInfo (0.00s)
+        panic.go:336: test panicked: runtime error: invalid memory address or nil pointer dereference
+            goroutine 7 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x2ea530bb8488, {0x1042c4950, 0x104472c70})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.recoverAndFailOnPanic(0x2ea530bb8488)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:83 +0x38
+            panic({0x1042c4950?, 0x104472c70?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.(*Server).Close(0x2ea530bb8488?)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:471 +0x24
+            github.com/gotify/server/v3/router.(*IntegrationSuite).AfterTest(0x2ea530a17a40, {0x104168850?, 0x2ea53092c370?}, {0x104133828?, 0x2ea530bd0460?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:58 +0x44
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:176 +0x184
+            panic({0x1042a1d10?, 0x2ea5309d54a0?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1043d4d50, 0x2ea5309cc1c0})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/router.(*IntegrationSuite).BeforeTest(0x2ea530a17a40, {0x104168850?, 0x7f1?}, {0x7f0?, 0x1025da750?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:52 +0x1a4
+            github.com/stretchr/testify/suite.Run.func1(0x2ea530bb8488)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:191 +0x210
+            testing.tRunner(0x2ea530bb8488, 0x2ea53095cbd0)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 37
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestIntegrationSuite/TestHeaderInProd (0.00s)
+        panic.go:336: test panicked: runtime error: invalid memory address or nil pointer dereference
+            goroutine 16 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x2ea530bb86c8, {0x1042c4950, 0x104472c70})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.recoverAndFailOnPanic(0x2ea530bb86c8)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:83 +0x38
+            panic({0x1042c4950?, 0x104472c70?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.(*Server).Close(0x2ea530bb86c8?)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:471 +0x24
+            github.com/gotify/server/v3/router.(*IntegrationSuite).AfterTest(0x2ea530a17a40, {0x104168850?, 0x2ea53092c370?}, {0x104133828?, 0x2ea530c83a40?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:58 +0x44
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:176 +0x184
+            panic({0x1042a1d10?, 0x2ea530cae150?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1043d4d50, 0x2ea5309cc380})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/router.(*IntegrationSuite).BeforeTest(0x2ea530a17a40, {0x104168850?, 0x7f1?}, {0x7f0?, 0x1025da750?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:52 +0x1a4
+            github.com/stretchr/testify/suite.Run.func1(0x2ea530bb86c8)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:191 +0x210
+            testing.tRunner(0x2ea530bb86c8, 0x2ea53095cc60)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 37
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestIntegrationSuite/TestOptionsRequest (0.00s)
+        panic.go:336: test panicked: runtime error: invalid memory address or nil pointer dereference
+            goroutine 90 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x2ea530bb8d88, {0x1042c4950, 0x104472c70})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.recoverAndFailOnPanic(0x2ea530bb8d88)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:83 +0x38
+            panic({0x1042c4950?, 0x104472c70?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.(*Server).Close(0x2ea530bb8d88?)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:471 +0x24
+            github.com/gotify/server/v3/router.(*IntegrationSuite).AfterTest(0x2ea530a17a40, {0x104168850?, 0x2ea530d160b0?}, {0x104133828?, 0x2ea530d09270?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:58 +0x44
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:176 +0x184
+            panic({0x1042a1d10?, 0x2ea530e8d6b0?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1043d4d50, 0x2ea5309cca80})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/router.(*IntegrationSuite).BeforeTest(0x2ea530a17a40, {0x104168850?, 0x7f1?}, {0x7f0?, 0x1025da750?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:52 +0x1a4
+            github.com/stretchr/testify/suite.Run.func1(0x2ea530bb8d88)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:191 +0x210
+            testing.tRunner(0x2ea530bb8d88, 0x2ea53095ccf0)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 37
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestIntegrationSuite/TestPluginLoadFail_expectPanic (0.00s)
+        panic.go:336: test panicked: runtime error: invalid memory address or nil pointer dereference
+            goroutine 104 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x2ea530bb8488, {0x1042c4950, 0x104472c70})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.recoverAndFailOnPanic(0x2ea530bb8488)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:83 +0x38
+            panic({0x1042c4950?, 0x104472c70?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.(*Server).Close(0x2ea530bb8488?)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:471 +0x24
+            github.com/gotify/server/v3/router.(*IntegrationSuite).AfterTest(0x2ea530a17a40, {0x104168850?, 0x2ea530d160b0?}, {0x104133828?, 0x2ea530a702d0?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:58 +0x44
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:176 +0x184
+            panic({0x1042a1d10?, 0x2ea5307e54f0?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1043d4d50, 0x2ea5309ccc40})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/router.(*IntegrationSuite).BeforeTest(0x2ea530a17a40, {0x104168850?, 0x7f1?}, {0x7f0?, 0x1025da750?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:52 +0x1a4
+            github.com/stretchr/testify/suite.Run.func1(0x2ea530bb8488)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:191 +0x210
+            testing.tRunner(0x2ea530bb8488, 0x2ea53095cd80)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 37
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestIntegrationSuite/TestSendMessage (0.00s)
+        panic.go:336: test panicked: runtime error: invalid memory address or nil pointer dereference
+            goroutine 113 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x2ea530bb8908, {0x1042c4950, 0x104472c70})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.recoverAndFailOnPanic(0x2ea530bb8908)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:83 +0x38
+            panic({0x1042c4950?, 0x104472c70?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.(*Server).Close(0x2ea530bb8908?)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:471 +0x24
+            github.com/gotify/server/v3/router.(*IntegrationSuite).AfterTest(0x2ea530a17a40, {0x104168850?, 0x2ea530d160b0?}, {0x104133828?, 0x2ea530c12c80?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:58 +0x44
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:176 +0x184
+            panic({0x1042a1d10?, 0x2ea5309d5590?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1043d4d50, 0x2ea5309cce00})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/router.(*IntegrationSuite).BeforeTest(0x2ea530a17a40, {0x104168850?, 0x7f1?}, {0x7f0?, 0x1025da750?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:52 +0x1a4
+            github.com/stretchr/testify/suite.Run.func1(0x2ea530bb8908)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:191 +0x210
+            testing.tRunner(0x2ea530bb8908, 0x2ea53095ce10)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 37
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+    --- FAIL: TestIntegrationSuite/TestVersionInfo (0.00s)
+        panic.go:336: test panicked: runtime error: invalid memory address or nil pointer dereference
+            goroutine 122 [running]:
+            runtime/debug.Stack()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/debug/stack.go:26 +0x64
+            github.com/stretchr/testify/suite.failOnPanic(0x2ea530bb9208, {0x1042c4950, 0x104472c70})
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:89 +0x38
+            github.com/stretchr/testify/suite.recoverAndFailOnPanic(0x2ea530bb9208)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:83 +0x38
+            panic({0x1042c4950?, 0x104472c70?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.(*Server).Close(0x2ea530bb9208?)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:471 +0x24
+            github.com/gotify/server/v3/router.(*IntegrationSuite).AfterTest(0x2ea530a17a40, {0x104168850?, 0x2ea530d160b0?}, {0x104133828?, 0x2ea530d3b1d0?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:58 +0x44
+            github.com/stretchr/testify/suite.Run.func1.1()
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:176 +0x184
+            panic({0x1042a1d10?, 0x2ea530cafbc0?})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/runtime/panic.go:859 +0x120
+            net/http/httptest.newLocalListener()
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:226 +0xd4
+            net/http/httptest.NewUnstartedServer(...)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:284
+            net/http/httptest.NewServer({0x1043d4d50, 0x2ea5309ccfc0})
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/net/http/httptest/server.go:267 +0x28
+            github.com/gotify/server/v3/router.(*IntegrationSuite).BeforeTest(0x2ea530a17a40, {0x104168850?, 0x7f1?}, {0x7f0?, 0x1025da750?})
+            	/Users/operator/Projects/dhx-ws-3/router/router_test.go:52 +0x1a4
+            github.com/stretchr/testify/suite.Run.func1(0x2ea530bb9208)
+            	/Users/operator/go/pkg/mod/github.com/stretchr/testify@v1.11.1/suite/suite.go:191 +0x210
+            testing.tRunner(0x2ea530bb9208, 0x2ea53095cea0)
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2195 +0xc4
+            created by testing.(*T).Run in goroutine 37
+            	/opt/homebrew/Cellar/go/1.27.4/libexec/src/testing/testing.go:2260 +0x3b8
+{"level":"warn","status":401,"duration":"36.334µs","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: you need to provide a valid access token or user credentials to access this api","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":401,"duration":"3µs","ip":"192.0.2.1","method":"GET","path":"/application/1/share","errors":"Error #01: you need to provide a valid access token or user credentials to access this api","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":401,"duration":"2.333µs","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","errors":"Error #01: you need to provide a valid access token or user credentials to access this api","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":401,"duration":"2.292µs","ip":"192.0.2.1","method":"GET","path":"/shared/application","errors":"Error #01: you need to provide a valid access token or user credentials to access this api","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":401,"duration":"1.75µs","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: you need to provide a valid access token or user credentials to access this api","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"247.5µs","ip":"192.0.2.1","method":"POST","path":"/application/1/share","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"106.166µs","ip":"192.0.2.1","method":"GET","path":"/shared/application","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"111.792µs","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"22.083µs","ip":"192.0.2.1","method":"PUT","path":"/application/1","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":403,"duration":"22.25µs","ip":"192.0.2.1","method":"DELETE","path":"/application/1","errors":"Error #01: session not elevated, use basic auth or call /client:elevate","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":403,"duration":"13.666µs","ip":"192.0.2.1","method":"PUT","path":"/application/1/security","errors":"Error #01: session not elevated, use basic auth or call /client:elevate","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"20.75µs","ip":"192.0.2.1","method":"DELETE","path":"/application/1/image","errors":"Error #01: app with id 1 doesn't exists","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"19.041µs","ip":"192.0.2.1","method":"DELETE","path":"/application/1/message","errors":"Error #01: application does not exists","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":400,"duration":"34.375µs","ip":"192.0.2.1","method":"POST","path":"/message","errors":"Error #01: appid not found","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"21.459µs","ip":"192.0.2.1","method":"GET","path":"/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"19.375µs","ip":"192.0.2.1","method":"GET","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"19.083µs","ip":"192.0.2.1","method":"POST","path":"/application/1/share","errors":"Error #01: application does not exist","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"20.583µs","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","errors":"Error #01: application does not exist","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"19.25µs","ip":"192.0.2.1","method":"GET","path":"/application","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"32.292µs","ip":"192.0.2.1","method":"GET","path":"/message","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"172.375µs","ip":"192.0.2.1","method":"GET","path":"/swagger","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"info","status":200,"duration":"43.583µs","ip":"192.0.2.1","method":"DELETE","path":"/application/1/share/1","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+{"level":"warn","status":404,"duration":"28.958µs","ip":"192.0.2.1","method":"GET","path":"/shared/application/1/message","errors":"Error #01: application does not exist","time":"2026-12-03T23:02:22+01:00","message":"HTTP"}
+FAIL
+FAIL	github.com/gotify/server/v3/router	0.297s
+FAIL

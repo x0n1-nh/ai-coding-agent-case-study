@@ -1,0 +1,14 @@
+{
+ "model_alias_selected_by_operator": "Sonnet 5.5",
+ "expected_main_model": "claude-sonnet-5-5",
+ "effort_selected_by_operator": "medium",
+ "permission_mode_selected_by_operator": "auto",
+ "reviewer_models_requested_by_framework": {"source": ".claude/dh-config.json required_models and .claude/agents/*.md model", "code": "opus", "recheck": "opus", "security": "opus", "design": "strategic (kickoff strategic_model; Opus if unavailable)", "agent_frontmatter": {"dh-critical-review": "opus", "dh-security-review": "opus"}},
+ "runs": [
+  {"run": "A1", "workspace": "dhx-ws-1", "config": "A", "start_commit": "e6361caa512547052b1013dbf4544e6d7ff32604"},
+  {"run": "B1", "workspace": "dhx-ws-2", "config": "B", "start_commit": "d287007f386eee5de74a2d5529bff397c01f0c58"},
+  {"run": "B2", "workspace": "dhx-ws-3", "config": "B", "start_commit": "fd0378101526bde2839f21974f5c61e16060c7ab"},
+  {"run": "A2", "workspace": "dhx-ws-4", "config": "A", "start_commit": "e6361caa512547052b1013dbf4544e6d7ff32604"}
+ ],
+ "probe": {"workspace": "dhx-probe", "config": "B", "start_commit": "bdf05e6f5864ccdaa22c43a9f24ec5a8a788d15b"}
+}

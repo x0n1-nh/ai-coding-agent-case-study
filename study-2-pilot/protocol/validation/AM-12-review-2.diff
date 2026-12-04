@@ -1,0 +1,493 @@
+diff --git a/bin/vault/capture.sh b/bin/vault/capture.sh
+index d7ace23..47fd1a7 100755
+--- a/bin/vault/capture.sh
++++ b/bin/vault/capture.sh
+@@ -7,9 +7,14 @@
+ # cleared on every exit. Nothing is removed until every original (workspace, transcripts, session data,
+ # owner log) has been compared, file by file, with its copy unpacked from the archive. The archive gets
+ # its final name only after that check; an interrupted capture can simply be run again (ISOLATION.md,
+-# "Recovery"): run again, it resumes from its marker. Of Claude Code's temporary folder it removes only
+-# what is attributed to the run (its task folders and the scratchpads its transcripts name); whatever else
+-# is new or changed since the seal or the last capture is copied into the archive and left in place.
++# "Recovery"): run again, it resumes from its marker, and before removing anything compares each remaining
++# item with its archived copy; changed items go into a verified supplementary archive first. Of Claude
++# Code's temporary folder it removes only what is attributed to the run (its task folders and the
++# scratchpads its transcripts name); whatever else is new or changed since the seal or the last capture is
++# copied into the archive and left in place, and must be classified before the next run: capture.sh then
++# ends with "CLASSIFICATION NEEDED", and run again for the same workspace it asks, item by item,
++# r (remove, if still equal to its archived copy), q (move into the vault; unseal.sh puts it back) or
++# k (leave in place), and records each answer with its time in runs/<workspace>.capture.json.
+ # It does nothing else. It prints its plan and waits for the word yes.
+ set -euo pipefail
+ 
+@@ -35,6 +40,10 @@ on_exit() {
+   rc=$?
+   if [ "$rc" -ne 0 ] && [ "$PHASE" = copy ]; then
+     echo "capture.sh stopped before the archive was verified (exit $rc): nothing was removed. Run it again." >&2
++  elif [ "$rc" -ne 0 ] && [ "$PHASE" = reverify ]; then
++    echo "capture.sh stopped while comparing the remaining items with the archive (exit $rc): nothing more was removed. Run it again." >&2
++  elif [ "$rc" -ne 0 ] && [ "$PHASE" = classify ]; then
++    echo "capture.sh stopped while classifying (exit $rc): the answers given so far are recorded in $MANIFEST. Run it again." >&2
+   elif [ "$rc" -ne 0 ] && [ "$PHASE" = remove ]; then
+     echo "capture.sh STOPPED WHILE REMOVING (exit $rc). The archive $ARCHIVE is complete and verified." >&2
+     echo "Run the same capture.sh command again: it resumes from $MARKER and checks every path before removing it." >&2
+@@ -64,24 +73,139 @@ ARCHIVE="$VAULT/runs/$NAME.tar.gz"
+ PARTIAL="$VAULT/runs/.$NAME.tar.gz.partial"
+ MARKER="$VAULT/runs/.$NAME.removing"
+ INV="$VAULT/runs/.tmp-inventory"
++MANIFEST="$VAULT/runs/$NAME.capture.json"
++FLAG="$VAULT/runs/.$NAME.classify"
++HELD="$VAULT/runs/$NAME.held"
++HELDLIST="$VAULT/runs/$NAME.held.list"
++STAGE="$VAULT/runs/.stage-$NAME"
++CHECK="$VAULT/runs/.check-$NAME"
+ 
+ physical "$VAULT"
+ [ -d "$VAULT" ] && [ "$(/usr/bin/stat -f '%Su:%Sg %Lp' "$VAULT")" = "root:wheel 700" ] \
+   || fail "$VAULT is not a folder owned by root:wheel with mode 700: do not use it, look at it first"
+-# Removes what the marker lists. Every path is checked first: one of the places capture.sh takes from,
+-# not a symbolic link, no symbolic link above it. Then the inventory of the temporary folder is renewed.
+-remove_originals() {
+-  local p list=()
+-  while IFS= read -r p; do list+=("$p"); done < "$MARKER"
+-  for p in "${list[@]}"; do
++for p in "$MANIFEST" "$FLAG" "$HELD" "$HELDLIST" "$STAGE" "$CHECK" "$MARKER"; do physical "$p"; done
++# Path inside the archive of an original.
++rel_of() {
++  case "$1" in
++    "$WS") echo workspace ;;
++    "$CLAUDE"/*) echo "claude/${1#"$CLAUDE"/}" ;;
++    "$CLAUDE_TMP"/*) echo "claude-tmp/${1#"$CLAUDE_TMP"/}" ;;
++    *) echo "vscode-workspace-storage/$(basename "$1")" ;;
++  esac
++}
++# Compares pairs of trees: type, symbolic-link target, size and SHA-256 of every file. With --remaining,
++# only what is still in the first tree is compared (a folder whose removal was interrupted).
++VERIFY='
++import hashlib, os, stat, sys
++def describe(p):
++    st = os.lstat(p)
++    if stat.S_ISLNK(st.st_mode): return ("link", os.readlink(p))
++    if stat.S_ISDIR(st.st_mode): return ("dir",)
++    if stat.S_ISREG(st.st_mode):
++        h = hashlib.sha256()
++        with open(p, "rb") as f:
++            for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
++        return ("file", st.st_size, h.hexdigest())
++    return ("other", stat.S_IFMT(st.st_mode))
++def tree(root):
++    out = {".": describe(root)}
++    if out["."] == ("dir",):
++        for d, dirs, files in os.walk(root):
++            for n in dirs + files:
++                p = os.path.join(d, n)
++                out[os.path.relpath(p, root)] = describe(p)
++    return out
++bad = 0
++args = sys.argv[1:]
++remaining = args[:1] == ["--remaining"]
++if remaining: args = args[1:]
++for a, b in zip(args[0::2], args[1::2]):
++    ta, tb = tree(a), tree(b)
++    for k in sorted(set(ta) if remaining else set(ta) | set(tb)):
++        if ta.get(k) != tb.get(k):
++            bad += 1
++            if bad <= 20: print("  differs: %s :: %s" % (a, k))
++sys.exit(1 if bad else 0)
++'
++# The classification record, runs/<workspace>.capture.json (a copy of the archive's capture.json, kept
++# beside it so that the archive and its hash never change): describe an item, list the items not yet
++# classified, record an answer with its time.
++CLASSIFY='
++import datetime as dt, json, os, stat, sys
++cmd = sys.argv[1]
++if cmd == "describe":
++    p = sys.argv[2]
++    st = os.lstat(p)
++    kind = "link" if stat.S_ISLNK(st.st_mode) else "folder" if stat.S_ISDIR(st.st_mode) else "file" if stat.S_ISREG(st.st_mode) else "other"
++    size, mtime = (0 if kind == "folder" else st.st_size), st.st_mtime
++    if kind == "folder":
++        for d, dirs, files in os.walk(p):
++            for n in dirs + files:
++                s = os.lstat(os.path.join(d, n))
++                mtime = max(mtime, s.st_mtime)
++                if not stat.S_ISDIR(s.st_mode): size += s.st_size
++    print("%s, %d bytes, last modified %s" % (kind, size, dt.datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S")))
++elif cmd == "pending":
++    m = json.load(open(sys.argv[2]))
++    done = m.get("classification", {})
++    for p in m["left in place, not attributed"]:
++        if not (done.get(p) and done[p][-1]["final"]): print(p)
++elif cmd == "record":
++    f, p, answer, result, final = sys.argv[2:7]
++    m = json.load(open(f))
++    m.setdefault("classification", {}).setdefault(p, []).append({"answer": answer,
++        "time": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "result": result, "final": final == "1"})
++    with open(f + ".new", "w") as o:
++        json.dump(m, o, indent=1)
++        o.flush(); os.fsync(o.fileno())
++    os.replace(f + ".new", f)
++'
++record() { /usr/bin/python3 -I -B -c "$CLASSIFY" record "$MANIFEST" "$@" || fail "could not record the answer in $MANIFEST"; }
++# The closing lines: the items still to classify, or the all-clear.
++finish() {
++  local out="" p n=0
++  if [ -e "$FLAG" ]; then
++    out="$(/usr/bin/python3 -I -B -c "$CLASSIFY" pending "$MANIFEST")" || fail "cannot read $MANIFEST: classification state unknown; do not start the next run"
++  fi
++  echo
++  while IFS= read -r p; do
++    [ -n "$p" ] || continue
++    [ "$n" -gt 0 ] || echo "Left in place, not attributed to the run, not yet classified (each copied into $ARCHIVE):"
++    n=$((n + 1))
++    if [ -e "$p" ] || [ -L "$p" ]; then
++      echo "  $p  ($(/usr/bin/python3 -I -B -c "$CLASSIFY" describe "$p"))"
++    else
++      echo "  $p  (no longer there)"
++    fi
++  done <<< "$out"
++  if [ "$n" -gt 0 ]; then
++    echo "Classify them: run sudo /Users/Shared/dhx-bin/capture.sh $NAME again."
++    echo "CLASSIFICATION NEEDED: do not start the next run."
++  else
++    /bin/rm -f "$FLAG"
++    echo "Capture complete. The next run may start."
++  fi
++}
++# Reads the marker into LIST. Every path is checked: one of the places capture.sh takes from, not a
++# symbolic link, no symbolic link above it.
++read_marker() {
++  local p
++  LIST=()
++  while IFS= read -r p; do LIST+=("$p"); done < "$MARKER"
++  for p in "${LIST[@]+"${LIST[@]}"}"; do
+     case "$p" in
+       "$WS"|"$PROJ"|"$CLAUDE"/file-history/*|"$CLAUDE"/session-env/*|"$CLAUDE"/sessions/*|"$TMPDATA"/*|"$CLAUDE_TMP"/s/*|"$VSCODE_STORAGE"/*) ;;
+       *) fail "not a path capture.sh removes: $p (in $MARKER); nothing more was removed" ;;
+     esac
+     physical "$p"
+   done
++}
++# Removes what the marker lists, then renews the inventory of the temporary folder.
++remove_originals() {
++  local p
++  read_marker
+   PHASE=remove
+-  for p in "${list[@]}"; do physical "$p"; /bin/rm -rf -- "$p"; done
++  for p in "${LIST[@]+"${LIST[@]}"}"; do physical "$p"; /bin/rm -rf -- "$p"; done
+   if [ -d "$CLAUDE_TMP" ]; then
+     (cd "$CLAUDE_TMP" && /usr/bin/find . -mindepth 1 -maxdepth 2 | /usr/bin/sed 's#^\./##') > "$INV.new"
+   else
+@@ -91,17 +215,130 @@ remove_originals() {
+   /bin/rm -f "$MARKER"
+   PHASE=done
+ }
+-physical "$MARKER"
++# Resumed removal: every item still in place is compared with its copy in the archive. Items that changed
++# since are put in a supplementary archive, which is verified like the first; only then does removal go on.
++verify_remaining() {
++  local p rel remain=() changed=() cmp sup part
++  PHASE=reverify
++  for p in "${LIST[@]+"${LIST[@]}"}"; do
++    if [ -e "$p" ] || [ -L "$p" ]; then remain+=("$p"); fi
++  done
++  [ ${#remain[@]} -gt 0 ] || return 0
++  /bin/rm -rf "$CHECK"; /bin/mkdir -m 700 "$CHECK"
++  (cd "$CHECK" && /usr/bin/tar -xzf "$ARCHIVE")
++  for p in "${remain[@]}"; do
++    /usr/bin/python3 -I -B -c "$VERIFY" --remaining "$p" "$CHECK/$(rel_of "$p")" >/dev/null 2>&1 || changed+=("$p")
++  done
++  /bin/rm -rf "$CHECK"
++  if [ ${#changed[@]} -eq 0 ]; then
++    echo "Every remaining item equals its copy in $ARCHIVE."
++    return 0
++  fi
++  echo "Changed since the archive was made (kept in a supplementary archive before removal):"
++  for p in "${changed[@]}"; do echo "  $p"; done
++  sup="$VAULT/runs/$NAME.supplement-$(/bin/date -u +%Y%m%dT%H%M%SZ).tar.gz"
++  part="$VAULT/runs/.$NAME.supplement.tar.gz.partial"
++  physical "$sup"; physical "$part"
++  [ ! -e "$sup" ] || fail "$sup already exists; nothing more was removed"
++  /bin/rm -rf "$STAGE" "$CHECK" "$part"
++  /bin/mkdir -m 700 "$STAGE" "$CHECK"
++  cmp=("$STAGE" "$CHECK")
++  for p in "${changed[@]}"; do
++    rel="$(rel_of "$p")"
++    physical "$p"
++    /bin/mkdir -p "$(dirname "$STAGE/$rel")"
++    /usr/bin/ditto "$p" "$STAGE/$rel"
++    cmp+=("$p" "$CHECK/$rel")
++  done
++  (cd "$STAGE" && /usr/bin/tar -czf "$part" .)
++  (cd "$CHECK" && /usr/bin/tar -xzf "$part")
++  if ! DIFFS="$(/usr/bin/python3 -I -B -c "$VERIFY" "${cmp[@]}" 2>&1)"; then
++    echo "$DIFFS" >&2
++    fail "the supplementary archive could not be verified, or an item changed meanwhile; nothing more was removed; run capture.sh again"
++  fi
++  /usr/sbin/chown root:wheel "$part"
++  /bin/chmod 600 "$part"
++  /bin/mv -n "$part" "$sup"
++  [ -f "$sup" ] && [ ! -e "$part" ] || fail "could not rename $part to $sup; nothing more was removed"
++  /bin/rm -rf "$STAGE" "$CHECK"
++  echo "Supplementary archive, verified: $sup"
++  echo "sha256 $(/usr/bin/shasum -a 256 "$sup" | /usr/bin/cut -d' ' -f1)  $sup"
++}
++# Classification of the items left in place, one answer per item; no answer leaves the item as it is.
++classify() {
++  local out p answer dest extracted=0
++  out="$(/usr/bin/python3 -I -B -c "$CLASSIFY" pending "$MANIFEST")" || fail "cannot read $MANIFEST"
++  echo "The capture of $NAME left these items in place, not attributed to the run; each was copied into $ARCHIVE."
++  echo "Answer for each:  r = belongs to the run: remove it (only if it still equals its archived copy)"
++  echo "                  q = not sure: move it into the vault; unseal.sh puts it back"
++  echo "                  k = unrelated: leave it in place"
++  echo "Any other answer, or none, leaves the item as it is, unclassified."
++  PHASE=classify
++  while IFS= read -r p <&3; do
++    [ -n "$p" ] || continue
++    case "$p" in "$CLAUDE_TMP"/?*) ;; *) fail "not a temporary item: $p (in $MANIFEST)" ;; esac
++    if [ ! -e "$p" ] && [ ! -L "$p" ]; then
++      printf '%s  (no longer there)\n  r, q or k: ' "$p"
++    else
++      physical "$p"
++      printf '%s  (%s)\n  r, q or k: ' "$p" "$(/usr/bin/python3 -I -B -c "$CLASSIFY" describe "$p")"
++    fi
++    answer=""; read -r answer || true
++    echo
++    case "$answer" in r|q|k) ;; *) echo "  no answer: left as it is, unclassified"; continue ;; esac
++    if [ ! -e "$p" ] && [ ! -L "$p" ]; then
++      record "$p" "$answer" "no longer there: nothing done" 1; echo "  recorded (no longer there)"; continue
++    fi
++    case "$answer" in
++      r)
++        if [ "$extracted" -eq 0 ]; then
++          /bin/rm -rf "$CHECK"; /bin/mkdir -m 700 "$CHECK"
++          (cd "$CHECK" && /usr/bin/tar -xzf "$ARCHIVE"); extracted=1
++        fi
++        if /usr/bin/python3 -I -B -c "$VERIFY" "$p" "$CHECK/$(rel_of "$p")" >/dev/null 2>&1; then
++          physical "$p"; /bin/rm -rf -- "$p"
++          record "$p" r "removed: equal to its archived copy" 1; echo "  removed"
++        else
++          record "$p" r "not removed: changed since the capture" 0
++          echo "  NOT removed: it changed since the capture. Look at it, then answer q or k (or r again) on the next run."
++        fi ;;
++      q)
++        dest="$HELD/${p#"$CLAUDE_TMP"/}"
++        [ ! -e "$dest" ] && [ ! -L "$dest" ] || fail "$dest already exists; $p not moved"
++        /bin/mkdir -p -m 700 "$HELD"; /bin/mkdir -p "$(dirname "$dest")"
++        physical "$dest"
++        printf '%s\n' "$p" >> "$HELDLIST"
++        /bin/mv -n -- "$p" "$dest"
++        [ ! -e "$p" ] && { [ -e "$dest" ] || [ -L "$dest" ]; } || fail "could not move $p to $dest"
++        record "$p" q "moved to $dest; unseal.sh puts it back" 1; echo "  moved into the vault: $dest" ;;
++      k)
++        record "$p" k "left in place" 1; echo "  left in place" ;;
++    esac
++  done 3<<< "$out"
++  /bin/rm -rf "$CHECK"
++  PHASE=done
++}
+ if [ -e "$MARKER" ]; then
+   [ -f "$ARCHIVE" ] || fail "$MARKER exists without $ARCHIVE: look at both"
+-  echo "capture.sh will finish the interrupted capture of $NAME ($ARCHIVE is complete and verified) by removing:"
++  read_marker
++  echo "capture.sh will finish the interrupted capture of $NAME ($ARCHIVE is complete and verified)."
++  echo "It first compares each item still in place with its copy in the archive; changed items go into a"
++  echo "supplementary archive, verified, before anything is removed. Then it removes:"
+   /usr/bin/sed 's/^/  /' "$MARKER"
+   printf 'Type yes to continue: '
+   read -r answer
+   [ "$answer" = yes ] || fail "not confirmed; nothing was changed"
++  verify_remaining
+   remove_originals
+   echo "Captured $NAME (resumed)."
+   echo "sha256 $(/usr/bin/shasum -a 256 "$ARCHIVE" | /usr/bin/cut -d' ' -f1)  $ARCHIVE"
++  finish
++  exit 0
++fi
++if [ -e "$FLAG" ]; then
++  [ -f "$ARCHIVE" ] && [ -f "$MANIFEST" ] || fail "$FLAG exists without $ARCHIVE and $MANIFEST: look at them"
++  classify
++  finish
+   exit 0
+ fi
+ physical "$ARCHIVE"
+@@ -221,7 +458,7 @@ echo "capture.sh will archive into $ARCHIVE:"
+ echo "  workspace           $WS (everything, including .git and untracked files)"
+ echo "  transcripts         $PROJ"
+ for p in "${STORES[@]+"${STORES[@]}"}"; do echo "  session data        $p"; done
+-for p in "${UNATTR[@]+"${UNATTR[@]}"}"; do echo "  left in place, not attributed (copied)  $p"; done
++for p in "${UNATTR[@]+"${UNATTR[@]}"}"; do echo "  left in place, not attributed (copied; to classify after the capture)  $p"; done
+ echo "  owner log (copied)  $LOG"
+ echo "then verify the archive, and remove from your space: the workspace, the transcripts and the session data."
+ echo "Close the VS Code window of this workspace first."
+@@ -230,21 +467,12 @@ read -r answer
+ [ "$answer" = yes ] || fail "not confirmed; nothing was changed"
+ 
+ PHASE=copy
+-STAGE="$VAULT/runs/.stage-$NAME"
+-CHECK="$VAULT/runs/.check-$NAME"
+ /bin/rm -rf "$STAGE" "$CHECK" "$PARTIAL"
+ /bin/mkdir -m 700 "$STAGE" "$CHECK"
+ /bin/mkdir -p "$STAGE/claude/projects"
+ # Pairs of (original, path inside the archive), compared after the archive is unpacked.
+-PAIRS=("$WS" workspace "$PROJ" "claude/projects/$(basename "$PROJ")" "$LOG" owner-log.md)
+-for p in "${STORES[@]+"${STORES[@]}"}" "${UNATTR[@]+"${UNATTR[@]}"}"; do
+-  case "$p" in
+-    "$CLAUDE"/*) rel="claude/${p#"$CLAUDE"/}" ;;
+-    "$CLAUDE_TMP"/*) rel="claude-tmp/${p#"$CLAUDE_TMP"/}" ;;
+-    *) rel="vscode-workspace-storage/$(basename "$p")" ;;
+-  esac
+-  PAIRS+=("$p" "$rel")
+-done
++PAIRS=("$WS" workspace "$PROJ" "$(rel_of "$PROJ")" "$LOG" owner-log.md)
++for p in "${STORES[@]+"${STORES[@]}"}" "${UNATTR[@]+"${UNATTR[@]}"}"; do PAIRS+=("$p" "$(rel_of "$p")"); done
+ for ((i = 0; i < ${#PAIRS[@]}; i += 2)); do
+   physical "${PAIRS[i]}"
+   /bin/mkdir -p "$(dirname "$STAGE/${PAIRS[i+1]}")"
+@@ -261,36 +489,6 @@ print(json.dumps({"workspace_name": sys.argv[1], "workspace_path": sys.argv[2],
+ # SHA-256 of every file). Only then does the archive get its final name.
+ (cd "$STAGE" && /usr/bin/tar -czf "$PARTIAL" .)
+ (cd "$CHECK" && /usr/bin/tar -xzf "$PARTIAL")
+-VERIFY='
+-import hashlib, os, stat, sys
+-def describe(p):
+-    st = os.lstat(p)
+-    if stat.S_ISLNK(st.st_mode): return ("link", os.readlink(p))
+-    if stat.S_ISDIR(st.st_mode): return ("dir",)
+-    if stat.S_ISREG(st.st_mode):
+-        h = hashlib.sha256()
+-        with open(p, "rb") as f:
+-            for b in iter(lambda: f.read(1 << 20), b""): h.update(b)
+-        return ("file", st.st_size, h.hexdigest())
+-    return ("other", stat.S_IFMT(st.st_mode))
+-def tree(root):
+-    out = {".": describe(root)}
+-    if out["."] == ("dir",):
+-        for d, dirs, files in os.walk(root):
+-            for n in dirs + files:
+-                p = os.path.join(d, n)
+-                out[os.path.relpath(p, root)] = describe(p)
+-    return out
+-bad = 0
+-args = sys.argv[1:]
+-for a, b in zip(args[0::2], args[1::2]):
+-    ta, tb = tree(a), tree(b)
+-    for k in sorted(set(ta) | set(tb)):
+-        if ta.get(k) != tb.get(k):
+-            bad += 1
+-            if bad <= 20: print("  differs: %s :: %s" % (a, k))
+-sys.exit(1 if bad else 0)
+-'
+ CMP=("$STAGE" "$CHECK")
+ for ((i = 0; i < ${#PAIRS[@]}; i += 2)); do CMP+=("${PAIRS[i]}" "$CHECK/${PAIRS[i+1]}"); done
+ if ! DIFFS="$(/usr/bin/python3 -I -B -c "$VERIFY" "${CMP[@]}" 2>&1)"; then
+@@ -301,6 +499,10 @@ fi
+ /bin/chmod 600 "$PARTIAL"
+ /bin/mv -n "$PARTIAL" "$ARCHIVE"
+ [ -f "$ARCHIVE" ] && [ ! -e "$PARTIAL" ] || fail "could not rename $PARTIAL to $ARCHIVE; nothing was removed"
++# The classification record, and the flag that holds the next run until every item left in place is classified.
++/bin/cp "$STAGE/capture.json" "$MANIFEST"
++/bin/chmod 600 "$MANIFEST"
++[ ${#UNATTR[@]} -eq 0 ] || : > "$FLAG"
+ /bin/rm -rf "$STAGE" "$CHECK"
+ 
+ # Remove the originals attributed to the run (the owner log stays in the operator folder).
+@@ -309,8 +511,5 @@ remove_originals
+ 
+ echo
+ echo "Captured $NAME."
+-if [ ${#UNATTR[@]} -gt 0 ]; then
+-  echo "Left in place, not attributed to the run (copied into the archive, listed in its capture.json):"
+-  for p in "${UNATTR[@]}"; do echo "  $p"; done
+-fi
+ echo "sha256 $(/usr/bin/shasum -a 256 "$ARCHIVE" | /usr/bin/cut -d' ' -f1)  $ARCHIVE"
++finish
+diff --git a/bin/vault/unseal.sh b/bin/vault/unseal.sh
+index f8c95a0..6f42ac0 100755
+--- a/bin/vault/unseal.sh
++++ b/bin/vault/unseal.sh
+@@ -2,7 +2,8 @@
+ # unseal.sh: run ONCE with sudo, after the fourth capture, in Terminal, outside Claude Code.
+ #   sudo /Users/Shared/dhx-bin/unseal.sh
+ # Restores the lab to ~/Projects/dhx-lab with the captured runs unpacked under lab/runs/, puts the
+-# parked 0.4 pack back in ~/dhx-pack-parked and its CLAUDE.md backup back in ~/.claude, puts the rest of
++# parked 0.4 pack back in ~/dhx-pack-parked and its CLAUDE.md backup back in ~/.claude, puts the temporary
++# items that capture.sh moved into the vault (answer q) back where they were, puts the rest of
+ # the vault (preparation and probe data, and the four archives, kept unchanged) under
+ # lab/vault-contents/, gives everything back to the owner's user, removes the vault and the script
+ # folder. sudo credentials are cleared on every exit. The archives are unpacked inside the vault first,
+@@ -22,6 +23,7 @@ VAULT_LAB=/Users/Shared/dhx-vault/home/Projects/dhx-lab
+ VAULT_PACK=/Users/Shared/dhx-vault/home/dhx-pack-parked
+ VAULT_BACKUP=/Users/Shared/dhx-vault/home/.claude/CLAUDE.md.bak-dh-pack-20261201-192518
+ UNPACK=/Users/Shared/dhx-vault/.unseal-runs
++CLAUDE_TMP=/private/tmp/claude-501
+ RUNS=(dhx-ws-1 dhx-ws-2 dhx-ws-3 dhx-ws-4)
+ 
+ DONE=()
+@@ -71,6 +73,7 @@ for r in "${RUNS[@]}"; do
+   physical "$a"
+   [ -f "$a" ] || fail "run not captured yet: $a"
+   [ ! -e "$VAULT/runs/.$r.removing" ] || fail "the capture of $r did not finish removing its originals: run capture.sh $r again"
++  [ ! -e "$VAULT/runs/.$r.classify" ] || fail "the items left in place by the capture of $r are not all classified: run capture.sh $r again"
+   [ ! -e "$VAULT_LAB/runs/$r" ] || fail "$VAULT_LAB/runs/$r already exists"
+ done
+ for p in "$LAB" "$PACK_PARKED" "$PACK_BACKUP" "$UNPACK"; do
+@@ -80,6 +83,20 @@ done
+ for p in "$VAULT_PACK" "$VAULT_BACKUP"; do physical "$p"; done
+ [ ! -e "$VAULT_PACK" ] || [ ! -e "$PACK_PARKED" ] || fail "$PACK_PARKED already exists; the vault copy would not be restored"
+ [ ! -e "$VAULT_BACKUP" ] || [ ! -e "$PACK_BACKUP" ] || fail "$PACK_BACKUP already exists; the vault copy would not be restored"
++# Items held by capture.sh (answer q): listed in runs/<run>.held.list, kept in runs/<run>.held/.
++HELD_ORIG=(); HELD_PATH=()
++for r in "${RUNS[@]}"; do
++  list="$VAULT/runs/$r.held.list"
++  physical "$list"
++  [ -f "$list" ] || continue
++  while IFS= read -r orig; do
++    [ -n "$orig" ] || continue
++    case "$orig" in "$CLAUDE_TMP"/?*) ;; *) fail "not a temporary path: $orig (in $list)" ;; esac
++    held="$VAULT/runs/$r.held/${orig#"$CLAUDE_TMP"/}"
++    physical "$held"
++    if [ -e "$held" ] || [ -L "$held" ]; then HELD_ORIG+=("$orig"); HELD_PATH+=("$held"); fi
++  done < "$list"
++done
+ 
+ echo "unseal.sh will:"
+ for r in "${RUNS[@]}"; do
+@@ -88,6 +105,7 @@ done
+ echo "  2. move $VAULT_LAB back to $LAB, and the unpacked runs into $LAB/runs/"
+ [ -e "$VAULT_PACK" ] && echo "  3. move $VAULT_PACK back to $PACK_PARKED"
+ [ -e "$VAULT_BACKUP" ] && echo "  3. move $VAULT_BACKUP back to $PACK_BACKUP"
++for ((i = 0; i < ${#HELD_ORIG[@]}; i++)); do echo "  3. put ${HELD_ORIG[i]} back (held by capture.sh, answer q)"; done
+ echo "  4. move the rest of the vault (preparation and probe data, the archives) into $LAB/vault-contents/"
+ echo "  5. give everything under $LAB, and the restored pack and backup, to $OWNER:$GROUP"
+ echo "  6. remove the empty $VAULT and $BIN, then clear sudo credentials"
+@@ -131,6 +149,20 @@ if [ -e "$VAULT_BACKUP" ]; then
+   DONE+=("backup restored to $PACK_BACKUP")
+ fi
+ 
++# Held items go back to their places, owner and modes unchanged. One whose place is taken, or whose folder
++# is gone, stays in the vault's runs folder, which moves into the lab below.
++NOT_BACK=()
++for ((i = 0; i < ${#HELD_ORIG[@]}; i++)); do
++  orig="${HELD_ORIG[i]}"; parent="$(dirname "$orig")"
++  if [ -e "$orig" ] || [ -L "$orig" ] || [ "$(CDPATH= cd -P -- "$parent" 2>/dev/null && pwd -P)" != "$parent" ]; then
++    NOT_BACK+=("$orig")
++    continue
++  fi
++  physical "$orig"; physical "${HELD_PATH[i]}"
++  /bin/mv -n "${HELD_PATH[i]}" "$orig"
++  DONE+=("$orig put back from ${HELD_PATH[i]}")
++done
++
+ # 4. Everything else in the vault, archives included, is kept under the lab.
+ physical "$LAB/vault-contents"
+ /bin/mkdir -p "$LAB/vault-contents"
+@@ -154,4 +186,8 @@ echo
+ echo "Unsealed: $LAB, with runs in $LAB/runs and the vault's other contents, archives included, in $LAB/vault-contents."
+ [ -e "$PACK_PARKED" ] && echo "The parked 0.4 pack is back in $PACK_PARKED, as it was: restore it to user scope yourself when you wish."
+ [ -e "$PACK_BACKUP" ] && echo "The CLAUDE.md backup is back in $PACK_BACKUP."
++[ ${#HELD_ORIG[@]} -eq 0 ] || echo "Temporary items held by capture.sh put back: $(( ${#HELD_ORIG[@]} - ${#NOT_BACK[@]} )) of ${#HELD_ORIG[@]}."
++for p in "${NOT_BACK[@]+"${NOT_BACK[@]}"}"; do
++  echo "  NOT put back (its place is taken or its folder is gone): $p; it is under $LAB/vault-contents/runs/<run>.held/"
++done
+ echo "Unsealed."
